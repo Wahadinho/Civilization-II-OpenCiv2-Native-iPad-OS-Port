@@ -47,10 +47,11 @@ tick Classic graphics in Settings (Graphics and screen), or start it with `--hd=
 
 ### Multiplayer
 
-All of the original's multiplayer modes are supported: hot seat on one computer, and network
-games on a local network or over the Internet (Multiplayer Game > Network or Internet). Players
-can mix OpenCiv2 on any system with the original game, and either one can host. Network games
-use TCP port 4993, and UDP port 4994 to find games on a local network.
+Hot seat on one computer, and network games on a local network or over the Internet
+(Multiplayer Game > Network or Internet; the browser version: Internet only). Players can mix
+OpenCiv2 on any system with the original game, and either one can host. Network games are
+TCP/IP only (the original's IPX/SPX and Dial-Up Networking, of Windows 95's day, are not
+offered), and use TCP port 4993, and UDP port 4994 to find games on a local network.
 
 ## Build and run
 

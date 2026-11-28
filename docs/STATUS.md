@@ -844,7 +844,11 @@ message by message and clock event by clock event.
   library, XDaemon.dll, is replaced by src/platform/xdaemon.c over sockets
   in the host layer (src/host/host_net.c, BSD sockets or Winsock), speaking
   its wire protocol (docs/xdaemon-protocol.md: TCP 4993 records, UDP 4994
-  LAN discovery, the id handshake, host relaying).  `tools/xdnet/nettest.py`
+  LAN discovery, the id handshake, host relaying).  TCP/IP only: no IPX/SPX,
+  modem or serial, so the game does not offer them (docs/EXTRAS.md, Network
+  games: no protocol to choose for a Network Game, no Dial-Up Networking,
+  in the browser no Network Game; `CIV2_CLASSIC=1` too; the original's
+  dialogs only in replays and unit tests).  `tools/xdnet/nettest.py`
   plays two (or three) games against each other in containers and checks
   the logs (docs/xdaemon-protocol.md §11.1).  Tested, our side under ASan
   where it says so:
@@ -965,7 +969,8 @@ message by message and clock event by clock event.
   and advance lists ran in the 50-turn game against the original, outside
   the coverage build.  Never run: the modem, serial, IPX and DirectPlay-lobby
   paths (XD_InitializeModem/Serial/SocketsIPXSPX, XD_ShutdownModem/TEN,
-  XD_LobbySendMessage: the library's, dropped), the oversized-message
+  XD_LobbySendMessage: the library's, dropped; the game offers none of them
+  but in replays), the oversized-message
   callback (no message comes near the limit), the atexit destructors;
   dragging a window by its caption (our panels are fixed unless
   CIV2_CLASSIC=1); offers of cities and war declarations (the test's only

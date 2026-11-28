@@ -27,6 +27,8 @@ Gesandtschaft (%s)
 "Vernehmt unsere Botschaft: Die %s betrachten sich nicht länger an ihren Waffenstillstand mit Ihnen gebunden."
 @@openciv2.diplo.you_reply
 Ihre Antwort:
+@@openciv2.net.ip_address
+Bitte geben Sie Ihre IP-Adresse ein
 @@openciv2.options.title
 Einstellungen
 @@openciv2.options.kept

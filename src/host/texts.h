@@ -36,6 +36,10 @@ T("diplo.cancel_peace", "\"Hear now the words of the %s: we no longer consider o
 T("diplo.cancel_ceasefire", "\"Hear now the words of the %s: we no longer consider ourselves bound by our cease fire with you.\"")
 T("diplo.you_reply", "You reply:")
 
+/* Network games: TCP/IP only (docs/EXTRAS.md, Network games): GAME.TXT's
+   @IPADDRESS's title without "or IPX" (src/auto/network_join.cpp) */
+T("net.ip_address", "Type In Your IP Address")
+
 /* The Settings dialog (src/game/options.cpp) */
 T("options.title", "Settings")
 T("options.kept", "Kept in CIV.INI, under [OpenCiv2].")

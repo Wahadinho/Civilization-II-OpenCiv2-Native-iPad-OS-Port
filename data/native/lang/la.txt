@@ -28,6 +28,8 @@ Nuntius (%s)
 "Audi: %s indutiis tecum non iam se teneri ducunt."
 @@openciv2.diplo.you_reply
 Respondes:
+@@openciv2.net.ip_address
+Inscribe inscriptionem IP tuam
 @@openciv2.options.title
 Configuratio
 @@openciv2.options.kept

@@ -295,7 +295,9 @@ tools/webrelay.py --host 0.0.0.0 --listen-host 0.0.0.0   # LAN party: other mach
 - **Hosting:** a game hosted in a browser is joined at the relay's address (the game shows it),
   port 4993.
 - **Only Internet games, by address:** the local network's game lists are found by UDP broadcast,
-  which does not reach a browser.
+  which does not reach a browser, so the browser's *Multiplayer Game* has no *Network Game*: Hot
+  Seat and Internet Game only. Over TCP/IP, as on the desktop, it offers no IPX/SPX or Dial-Up
+  Networking either ([EXTRAS.md](EXTRAS.md#network-games)).
 
 ### The relay's security
 

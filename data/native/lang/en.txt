@@ -28,6 +28,8 @@ Settings
 "Hear now the words of the %s: we no longer consider ourselves bound by our cease fire with you."
 @@openciv2.diplo.you_reply
 You reply:
+@@openciv2.net.ip_address
+Type In Your IP Address
 @@openciv2.options.title
 Settings
 @@openciv2.options.kept

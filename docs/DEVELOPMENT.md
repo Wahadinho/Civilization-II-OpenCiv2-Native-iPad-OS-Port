@@ -464,7 +464,8 @@ builds do not use it.
   from `tools/fetch-toolchain.sh browser`; Linux x86-64) first sets the game up from the made-up
   disc image through the page (its file input, the worker, IndexedDB; the music decoded by the
   browser: 3 s and 2 s), then zips the game folder, gives it to the page
-  through its file input, then plays: the menu, a new game with the default choices, a save
+  through its file input, then plays: the menu, its Multiplayer Game list (no Network Game in the
+  browser: the game's log says so), a new game with the default choices, a save
   (Ctrl+S) kept in IndexedDB, the saves exported from the start screen (a download, checked to
   hold only the player's files), the saved game removed and imported there again from that
   `.zip`, which goes straight into the game, and loaded from the menu; the start screen in Esperanto and Chinese

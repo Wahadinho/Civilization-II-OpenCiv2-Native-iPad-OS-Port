@@ -30,6 +30,8 @@ utf-8
 «Ακούστε: οι %s δεν θεωρούν πλέον ότι δεσμεύονται από την ανακωχή μαζί σας.»
 @@openciv2.diplo.you_reply
 Απαντάτε:
+@@openciv2.net.ip_address
+Εισαγάγετε τη Διεύθυνση IP σας
 @@openciv2.options.title
 Ρυθμίσεις
 @@openciv2.options.kept

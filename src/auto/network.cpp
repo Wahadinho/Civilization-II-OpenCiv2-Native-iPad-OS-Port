@@ -1659,7 +1659,7 @@ i32 NetMsgQueue::enqueue(int sender,NetMsg *msg,uint msg_size)
     if (is_priority == 0) {
       if ((main_head == main_tail) && (main_count != 0)) {
         crt_strcpy(lost_msg_text,str_message_lost_in_enqueuemessage);
-        crt_strcat(lost_msg_text,((char *)&str_nm_datagram) + (int)msg->hdr.msg_type * 0x20);
+        crt_strcat(lost_msg_text,str_nm_datagram[(int)msg->hdr.msg_type]);
         crt_strcat(lost_msg_text,str_from_d_size_d_2);
         dbg_logf_int2((const char *)lost_msg_text,sender,msg_size);
         return 0;
@@ -1694,7 +1694,7 @@ i32 NetMsgQueue::enqueue(int sender,NetMsg *msg,uint msg_size)
     else {
       if ((prio_head == prio_tail) && (prio_count != 0)) {
         crt_strcpy(lost_prio_text,str_message_lost_in_alpha_enqueuemessage);
-        crt_strcat(lost_prio_text,((char *)&str_nm_datagram) + (int)msg->hdr.msg_type * 0x20);
+        crt_strcat(lost_prio_text,str_nm_datagram[(int)msg->hdr.msg_type]);
         crt_strcat(lost_prio_text,str_from_d_size_d);
         dbg_logf_int2((const char *)lost_prio_text,sender,msg_size);
         return 0;

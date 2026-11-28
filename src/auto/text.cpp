@@ -1470,10 +1470,10 @@ void __cdecl text_append_advance_abbrev(int advance,int with_comma)
   size_t len;
   
   if (advance == -2) {
-    crt_strcat(textbuf.buf,((i8 *)&advance_abbrev_no_strs) + ((with_comma != 0) - 1 & 8));
+    crt_strcat(textbuf.buf,comma_word(advance_abbrev_no_strs,with_comma));
   }
   else if (advance == -1) {
-    crt_strcat(textbuf.buf,((i8 *)&advance_abbrev_nil_strs) + ((with_comma != 0) - 1 & 8));
+    crt_strcat(textbuf.buf,comma_word(advance_abbrev_nil_strs,with_comma));
   }
   else if (advance < ADV_COUNT) {
     crt_strcat(textbuf.buf,(const char *)(advances + advance));
@@ -1490,7 +1490,7 @@ void __cdecl text_append_advance_abbrev(int advance,int with_comma)
     text_append_spaces(3 - len);
   }
   else {
-    crt_strcat(textbuf.buf,((i8 *)&advance_abbrev_err_strs) + ((with_comma != 0) - 1 & 8));
+    crt_strcat(textbuf.buf,comma_word(advance_abbrev_err_strs,with_comma));
   }
   return;
 }

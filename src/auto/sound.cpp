@@ -51,7 +51,7 @@ void __cdecl snd_play_effect(int effect,int play_mode,int loop,SoundDoneFn done_
     snd_wave_free_by_id(~effect + 1);
   }
   else if ((((byte)game.game_options & OPT_SOUND) != 0) && (effect < 0x85)) {
-    crt_strcpy(wav_name,((char *)&str_aircombt) + effect * 9);
+    crt_strcpy(wav_name,str_aircombt[effect]);
     result = _strcmp(wav_name,str_cheers);
     if (result == 0) {
       result = rand_range(0,2);
@@ -1200,7 +1200,7 @@ EXTERN_C void snd_log_state(void)
       continue;
     }
     name = ((source->sound_id >= 0) && (source->sound_id < 0x85)) ?
-           ((char *)&str_aircombt) + source->sound_id * 9 : "?";
+           str_aircombt[source->sound_id] : "?";
     if ((source->flags & 4) != 0) loops++;
     n += snprintf(ids + n, sizeof ids - n, " %d(%s%s%s)", (int)source->sound_id, name,
                   ((source->flags & 4) != 0) ? ",loop" : "", ((source->flags & 1) != 0) ? ",ended" : "");

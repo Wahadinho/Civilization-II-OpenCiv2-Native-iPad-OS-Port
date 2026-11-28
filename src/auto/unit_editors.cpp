@@ -169,7 +169,7 @@ void __cdecl unit_sound_editor_pick_wav(int slot)
     attrs = GetFileAttributesA(dest_path);
     if (attrs != 0xffffffff) {
       crt_strcat(dest_path,((i8 *)&unit_sound_path_sep_str));
-      crt_strcat(dest_path,((char *)&str_aircombt) + sprite_picker_sprite_block.unit_sound_effects_by_ctrl[slot] * 9);
+      crt_strcat(dest_path,str_aircombt[sprite_picker_sprite_block.unit_sound_effects_by_ctrl[slot]]);
       crt_strcat(dest_path,((i8 *)&unit_sound_wav_suffix_str));
       ret = file_exists((const char *)dest_path);
       if ((ret == 0) || (ret = crt_remove(dest_path), ret == 0)) {
@@ -228,7 +228,7 @@ void __cdecl unit_sound_editor_redraw(void)
     gfx_draw_bevel_rect(&unit_sound_editor.window,(RECT *)rect,10,10);
     if (-1 < main_frame_bg_surface_block.unit_sound_effects[slot]) {
       text_clear();
-      text_append_str((const char *)(((char *)&str_aircombt) + main_frame_bg_surface_block.unit_sound_effects[slot] * 9));
+      text_append_str(str_aircombt[main_frame_bg_surface_block.unit_sound_effects[slot]]);
       text_append_str((const char *)&str_wav_2);
       text_draw_centered(&unit_sound_editor.window,textbuf.buf,left + col_width / 2,top + 4,0);
     }

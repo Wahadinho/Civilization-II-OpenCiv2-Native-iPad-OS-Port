@@ -4754,10 +4754,10 @@ void __cdecl terrain_editor_append_rule_ref(int terrain,int with_comma)
 
 {
   if (terrain == -1) {
-    crt_strcat(textbuf.buf,((i8 *)&terrain_editor_ctrl_kinds_block.terrain_txt_ref_no_strs) + ((with_comma != 0) - 1 & 8));
+    crt_strcat(textbuf.buf,comma_word(terrain_editor_ctrl_kinds_block.terrain_txt_ref_no_strs,with_comma));
   }
   else if (terrain == -2) {
-    crt_strcat(textbuf.buf,((i8 *)&terrain_editor_ctrl_kinds_block.terrain_txt_ref_yes_strs) + ((with_comma != 0) - 1 & 8));
+    crt_strcat(textbuf.buf,comma_word(terrain_editor_ctrl_kinds_block.terrain_txt_ref_yes_strs,with_comma));
   }
   else if (terrain < TERRAIN_COUNT) {
     crt_strcat(textbuf.buf,(const char *)(terrain_types + terrain));
@@ -4766,7 +4766,7 @@ void __cdecl terrain_editor_append_rule_ref(int terrain,int with_comma)
     }
   }
   else {
-    crt_strcat(textbuf.buf,((i8 *)&terrain_editor_ctrl_kinds_block.terrain_txt_ref_err_strs) + ((with_comma != 0) - 1 & 8));
+    crt_strcat(textbuf.buf,comma_word(terrain_editor_ctrl_kinds_block.terrain_txt_ref_err_strs,with_comma));
   }
   return;
 }

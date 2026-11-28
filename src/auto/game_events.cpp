@@ -3334,7 +3334,7 @@ void __cdecl events_write_actions(FILE *fp,ScenarioEvent *event)
           return;
         }
         _sprintf(line,str_veteran_s,
-                 ((i8 *)&events_veteran_yes_no_strs) + ((event->create_veteran != 0) - 1 & 4));
+                 events_veteran_yes_no_strs[event->create_veteran == 0]);
         rc = _fputs(line,fp);
         if (rc == -1) {
           return;

@@ -629,7 +629,7 @@ void __cdecl events_editor_fill_actions(i32 unused)
           else {
             snprintf(line,sizeof line,str_createunit_s_owner_s_veteran_s_homecity,
                      (i32)event->create_unit_name,(i32)event->create_owner_name,
-                     ((i8 *)&events_editor_yes_no_strs) + ((event->create_veteran != 0) - 1 & 4),
+                     events_editor_yes_no_strs[event->create_veteran == 0],
                      (i32)event->create_homecity);
           }
         }

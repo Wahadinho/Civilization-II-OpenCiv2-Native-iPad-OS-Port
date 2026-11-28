@@ -487,6 +487,16 @@ The rest is in the platform layer (`src/platform/hd.c`):
   background surface, whose colour table had black for that index, took the map's colour.
 * **Text** on a surface with a plane is drawn again there from the glyphs of the same font
   density times as tall (OpenCiv2's own fonts, to 48 pixels), each glyph where the game's is.
+  A glyph is drawn at its own size in the middle of the game's glyph's advance (density
+  times), so that the text keeps the game's layout: never stretched where the finer glyph
+  is narrower (stretching doubled the antialiased edge of a stem, an "r" with two lines),
+  and squeezed only where it is wider by more than two game pixels (a character drawn from
+  another font), its coverage then box-filtered, each pixel the average of the
+  glyph's pixels it covers; a difference of a pixel or two, as a small font's hinting makes
+  (an "l" 3 pixels wide), overlaps the neighbours by up to a pixel, sharp rather than blurred.
+  The fine font is capped at 48 pixels: within an eighth of the size wanted it is drawn at its
+  own size, beyond that scaled up, box-filtered too.  The characters beyond Windows-1252
+  (Greek, Chinese) are squeezed alike both ways, on the baseline.
 * **The platform's shapes** that are not straight lines (the check boxes' marks and the
   radio buttons, the scroll bars' arrows, the combo box's arrow, the caption's close box) are drawn
   again on the plane, antialiased, after the same in the surface's pixels (`hd_dc_disc`,

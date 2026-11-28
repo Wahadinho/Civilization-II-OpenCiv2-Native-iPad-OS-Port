@@ -466,6 +466,16 @@ The rest is in the platform layer (`src/platform/hd.c`):
   diamond, so that none reaches a neighbour, where it was blended again over what a partial
   redraw of the neighbour left), and the game's pixels it covered are taken as shown.  A flag recoloured
   to a civilization (`Sprite::replace_color`) takes the pack's picture in that colour.
+* **Units over the squares below**: the game draws the map a square at a time, row by row,
+  each square's terrain then its units, and a unit's frame reaches down into the two squares
+  of the next row, whose terrain, drawn after, covers it there.  The game's units keep their
+  feet inside their own diamond; the pack's stand lower and wider, and lost the bottom of
+  their legs while standing (whole while moving: the slide draws over the finished map).  The
+  pictures drawn for a square's units (`MapView::draw_tile`, `hd_map_tile`; not its city's) are
+  kept with that square and drawn again on the plane over each square of a lower row drawn
+  after it, inside its diamond, after its terrain and before its own city and units, which
+  still cover them; never over a square above (drawn before the unit's own, which may be drawn
+  next without it: a blinking unit).  The game's pixels are left as it drew them.
 * **Everything else** the game draws (text, fills, lines, sprites without a picture) is found
   by comparing the surface's pixels with the plane's copy, and shown enlarged.  Fills, and
   copies from surfaces without a plane, are shown even where the pixels did not change.

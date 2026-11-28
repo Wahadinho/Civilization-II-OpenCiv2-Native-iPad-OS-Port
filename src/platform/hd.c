@@ -579,8 +579,11 @@ static void block(Bitmap *b, int x, int y, uint32_t c)
             p[i] = c;
 }
 
+static void map_forget(const Bitmap *b);
+
 void hd_bitmap_free(Bitmap *b)
 {
+    map_forget(b);
     free(b->hd);
     free(b->hd_prev);
     free(b->hd_big);
@@ -1756,6 +1759,8 @@ static uint32_t *greyed(const uint32_t *px, int n)
     return g;
 }
 
+static void map_picture_drawn(Bitmap *b, int id, int opaque, int x, int y, int w, int h, int64_t tint, int grey);
+
 int hd_sprite_begin(const void *s, unsigned handle, void *bits, int x, int y, int w, int h)
 {
     Bitmap *b;
@@ -1800,9 +1805,144 @@ void hd_sprite_end(const void *s, unsigned handle, void *bits, int x, int y, int
                 px = grey;
             paint(b, px, pw, ph, px0, py0, pw, ph, clip[0] * d, clip[1] * d, clip[2] * d, clip[3] * d, tint);
             free(grey);
+            map_picture_drawn(b, id, p->opaque, px0, py0, pw, ph, tint, sprite_mode == HD_SPRITES_GREY && tint < 0);
         }
     }
     commit_rect(b, drawn[0], drawn[1], drawn[2], drawn[3]);
+}
+
+/* ---- the map's units over the squares below theirs (hd_map_tile) ----
+
+   The game draws the map square by square, a row at a time, each square's
+   terrain then its units; a unit's frame reaches down into the two squares
+   of the next row, whose terrain, drawn after, covers it there.  The
+   game's own units keep their feet inside their own square's diamond; the
+   pack's are drawn lower and wider, and lost their feet's lower corners
+   (whole while they moved: the slide draws over the finished map).  The
+   pictures drawn for a square's units (the unit, its shield, the fortified
+   overlay ...; not its city's) are kept, with that square (its home), and drawn again over
+   each square of a row below that is drawn again, inside its diamond, once
+   its terrain is drawn and before its own units: a unit lower down still
+   covers them.  (Not over a square above, drawn before the home square,
+   which may be about to be drawn without them: a blinking unit.)
+   Only the plane: the game's pixels are those it drew. */
+typedef struct MapPic {
+    Bitmap *b;
+    int hx, hy, hw, hh;         /* the home square's box (surface pixels) */
+    int id, opaque;             /* the picture */
+    int x, y, w, h;             /* where, physical pixels */
+    int64_t tint;
+    int grey;
+} MapPic;
+static MapPic *map_pics;
+static int map_npics, map_cap;
+static Bitmap *map_tile_b;      /* hd_map_tile: the square last drawn, */
+static int map_home[4];
+static Bitmap *map_home_b;      /* whose units are being drawn (hd_map_units) */
+
+static void map_picture_drawn(Bitmap *b, int id, int opaque, int x, int y, int w, int h, int64_t tint, int grey)
+{
+    MapPic *m;
+    if (!map_home_b || b != map_home_b)
+        return;
+    if (map_npics == map_cap) {
+        int cap = map_cap ? map_cap * 2 : 256;
+        MapPic *n;
+        if (cap > 65536 || !(n = realloc(map_pics, (size_t)cap * sizeof *n)))
+            return;
+        map_pics = n;
+        map_cap = cap;
+    }
+    m = &map_pics[map_npics++];
+    m->b = b;
+    m->hx = map_home[0]; m->hy = map_home[1]; m->hw = map_home[2]; m->hh = map_home[3];
+    m->id = id; m->opaque = opaque;
+    m->x = x; m->y = y; m->w = w; m->h = h;
+    m->tint = tint;
+    m->grey = grey;
+}
+
+static void map_forget(const Bitmap *b)
+{
+    int i, n = 0;
+    for (i = 0; i < map_npics; i++)
+        if (map_pics[i].b != b)
+            map_pics[n++] = map_pics[i];
+    map_npics = n;
+    if (map_home_b == b)
+        map_home_b = NULL;
+    if (map_tile_b == b)
+        map_tile_b = NULL;
+}
+
+void hd_map_forget(void *bits)
+{
+    Bitmap *b;
+    if (hd_on && (b = bmp_of_bits(bits)))
+        map_forget(b);
+}
+
+void hd_map_tile(void *bits, int x, int y, int w, int h, const int *clip)
+{
+    Bitmap *b = bmp_of_bits(bits);
+    int d = hd_density, i, n = 0, synced = 0;
+    int dx = x * d, dy = y * d, dw = w * d, dh = h * d;
+    map_tile_b = map_home_b = NULL;
+    if (!hd_art || !valid(b) || w <= 0 || h <= 0)
+        return;
+    /* the pictures of this square's units are drawn again next (and those
+       of a square drawn at another zoom, which this one covers) */
+    for (i = 0; i < map_npics; i++) {
+        MapPic *m = &map_pics[i];
+        if (m->b == b && m->hx < x + w && x < m->hx + m->hw && m->hy < y + h && y < m->hy + m->hh &&
+            ((m->hx == x && m->hy == y) || m->hw != w || m->hh != h))
+            continue;
+        map_pics[n++] = *m;
+    }
+    map_npics = n;
+    for (i = 0; i < map_npics; i++) {
+        MapPic *m = &map_pics[i];
+        int t, bot, j;
+        const uint32_t *px;
+        uint32_t *grey = NULL;
+        /* (a square above: drawn before this one; those below are drawn
+           after it, their units after its terrain) */
+        if (m->b != b || m->hy >= y)
+            continue;
+        t = m->y > dy ? m->y : dy;
+        bot = m->y + m->h < dy + dh ? m->y + m->h : dy + dh;
+        if (t < clip[1] * d) t = clip[1] * d;
+        if (bot > clip[3] * d) bot = clip[3] * d;
+        if (t >= bot || m->x >= dx + dw || dx >= m->x + m->w || !(px = picture(m->id, m->w, m->h, m->opaque)))
+            continue;
+        if (!synced) {
+            /* (what the game drew there without a picture, first) */
+            sync_rect(b, x, y, x + w, y + h);
+            synced = 1;
+        }
+        if (m->grey && (grey = greyed(px, m->w * m->h)))
+            px = grey;
+        for (j = t; j < bot; j++) {
+            /* the row of the diamond (in_diamond) */
+            int l = dx, r = dx + dw;
+            while (l < r && !in_diamond(l - dx, j - dy, dw, dh))
+                l++;
+            while (r > l && !in_diamond(r - 1 - dx, j - dy, dw, dh))
+                r--;
+            if (l < clip[0] * d) l = clip[0] * d;
+            if (r > clip[2] * d) r = clip[2] * d;
+            if (l < r)
+                paint(b, px, m->w, m->h, m->x, m->y, m->w, m->h, l, j, r, j + 1, m->tint);
+        }
+        free(grey);
+    }
+    map_tile_b = b;
+    map_home[0] = x; map_home[1] = y; map_home[2] = w; map_home[3] = h;
+}
+
+void hd_map_units(int on)
+{
+    map_home_b = on ? map_tile_b : NULL;
 }
 
 /* ---- pictures the game's side composes (hd.h: hd_picture) ---- */

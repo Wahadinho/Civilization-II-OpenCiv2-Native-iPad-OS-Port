@@ -117,6 +117,15 @@ int hd_sprite_as(const void *sprite, unsigned handle, const char *key, int conta
    hd_bits_shown or to show enlarged). */
 enum { HD_SPRITES_GREY = 1, HD_SPRITES_OFF = 2 };
 void hd_sprite_mode(int mode);
+/* The map (MapView::draw_tile): a square (x, y, w x h: its diamond's box)
+   whose terrain has been drawn, clipped (l, t, r, b): the pictures of the
+   units of the squares drawn before it that reach into it are drawn again
+   over it, inside its diamond; those drawn between hd_map_units(1) and
+   hd_map_units(0) are this square's units'.  hd_map_forget: the surface's
+   map drawn anew (none kept). */
+void hd_map_tile(void *bits, int x, int y, int w, int h, const int *clip);
+void hd_map_units(int on);
+void hd_map_forget(void *bits);
 /* The sprite (its data handle) is drawn from a picture of the pack. */
 int hd_sprite_pictured(const void *sprite, unsigned handle);
 /* The game's pixels in the rectangle: into the plane, enlarged where they

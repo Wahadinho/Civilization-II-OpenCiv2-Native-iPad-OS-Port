@@ -453,11 +453,13 @@ static void restore_under(Popup *p)
 }
 
 /* A bar menu's tracking: the bar's titles (screen coordinates), the one
- * open, and (out) the one to open next (-1: none). */
+ * open, and (out) the one to open next (-1: none); hovered: the open one
+ * was opened by the mouse moved onto its title at hx, hy, and has not
+ * moved since (a tap on a touch screen: its move, then its click there). */
 typedef struct {
     Menu *m;
     RECT r[64];
-    int n, cur, next, hovered;
+    int n, cur, next, hovered, hx, hy;
 } Bar;
 
 /* The bar's title at (x, y) with a menu of its own, or -1. */
@@ -505,9 +507,14 @@ static UINT track(HWND owner, HMENU h, int x, int y, Bar *bar)
             if ((i = bar_hit(bar, mx, my)) >= 0 && i != bar->cur) {
                 bar->next = i;
                 bar->hovered = 1;
+                bar->hx = mx;
+                bar->hy = my;
                 done = 1;
                 break;
             }
+            /* the mouse moved on: a click on the title closes the menu */
+            if (bar && bar->hovered && (mx != bar->hx || my != bar->hy))
+                bar->hovered = 0;
             nsel = -1;
             for (i = 0; i < p.n; i++)
                 if (mx >= p.x + p.item[i].left && mx < p.x + p.item[i].right &&
@@ -520,8 +527,10 @@ static UINT track(HWND owner, HMENU h, int x, int y, Bar *bar)
         case WM_NCLBUTTONDOWN: case WM_NCRBUTTONDOWN: case WM_NCMBUTTONDOWN:
             /* (as Windows) a click outside the menu closes it; on another
                bar title, opens that one's.  A click on the title of a menu
-               that the mouse opened by moving onto it leaves it open (a
-               tap on a touch screen: the move to the tap, then its click) */
+               that the mouse opened by moving onto it, where it has not
+               moved since, leaves it open (a tap on a touch screen: the
+               move to the tap, then its click); with a mouse that has moved
+               on over the title, the click closes it, as Windows' */
             if ((i = bar_hit(bar, mx, my)) >= 0) {
                 if (i != bar->cur) {
                     bar->next = i;

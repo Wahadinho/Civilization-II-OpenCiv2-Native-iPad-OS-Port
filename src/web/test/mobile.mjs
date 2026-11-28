@@ -35,7 +35,9 @@
 //     button's;
 //   - the menu bar: the Game menu open, the Kingdom menu opened instead by
 //     the mouse moved onto its title (no button), by Right, by a tap on
-//     its title (its Tax Rate then chosen: its dialog).
+//     its title (its Tax Rate then chosen: its dialog); and the Kingdom
+//     menu opened by the mouse moved onto its title, the mouse moved on
+//     over it, a click there closing it, the next click opening it again.
 // Screenshots in run/web-mobile (look at them).  Needs no copy of the game.
 //
 //   tools/toolchain/node/bin/node src/web/test/mobile.mjs
@@ -611,6 +613,22 @@ async function main() {
                        async () => mouse('mouseMoved', ...await at(...KINGDOM_TITLE)));
         await nextMenu('Right arrow', () => clickDesk(...GAME_TITLE), () => key('ArrowRight', 39));
         await nextMenu('next title tapped', () => tapDesk(...GAME_TITLE), () => tapDesk(...KINGDOM_TITLE));
+        // the mouse moved onto the next title, then on over it, then a click
+        // on it: the click closes the menu (as Windows'), so the next click
+        // opens it again (before: the first click was taken for a tap's and
+        // ignored, and a second one was needed to close it)
+        await nextMenu('mouse moved onto the next title, a click there closing it', () => clickDesk(...GAME_TITLE),
+            async () => {
+                const k = await at(...KINGDOM_TITLE), k2 = await at(KINGDOM_TITLE[0] + 4, KINGDOM_TITLE[1]);
+                await mouse('mouseMoved', ...k);
+                await settle(800, 10000);
+                await mouse('mouseMoved', ...k2);
+                await mouse('mousePressed', ...k2);
+                await mouse('mouseReleased', ...k2);
+                await settle(800, 10000);
+                await shot('09-menu-closed');
+                await clickDesk(KINGDOM_TITLE[0] + 4, KINGDOM_TITLE[1]);
+            });
         check(await running() && !errors.length, 'the game still running, nothing thrown');
         log('ok: ' + OUT);
     } finally {

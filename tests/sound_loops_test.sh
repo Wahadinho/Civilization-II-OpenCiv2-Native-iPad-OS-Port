@@ -11,6 +11,11 @@
 #   noloop    no looping sound playing (MENULOOP, the drums or any other);
 #   drums     the room's drums looping (the test is of something);
 #   theme     the menus' theme looping;
+#   notheme   the menus' theme not playing, nor ever mixed before;
+#   video     a video's sound in the mixer (the opening video's);
+#   novideo   no video's sound in the mixer;
+#   silent    nothing in the mixer, nothing ever mixed, no music track
+#             played;
 #   greeting  the drums not started yet (the greeting still playing);
 #   (none)    only logged.
 # Whatever the label, no looping sound twice in the mixer at once (two
@@ -36,7 +41,13 @@
 #    end before the next);
 #  - the opening video (the CD's Video) ended with a click, a key, or played
 #    to its end (CIV2_REALTIME=1), the theme then looping in the main menu,
-#    stopped once a game is loaded.
+#    stopped once a game is loaded;
+#  - the Game Options' Music and Sound Effects (docs/BUGS.md B41; a CIV2.DAT
+#    with them off, CIV2_TEST_DAT, made here from harness/CIV2.DAT; the
+#    fixes on, CIV2_TEST_FIXES): Music off, the opening video without its
+#    sound and the menus' theme never mixed; both off, nothing mixed from
+#    the start to a game loaded; both on, the video's sound and the theme
+#    as before.
 # Inside the container (make test-sound): sh tests/sound_loops_test.sh
 # (EXE: the build to run, default civ2-linux32; NAMES="case ...": only those)
 # Cases that need what the game folder ($CIV2_GAME, /civ2) lacks (the
@@ -63,12 +74,16 @@ check() {
 import re, sys
 lines = open(sys.argv[1], encoding='latin-1').read().splitlines()
 probs, seen, label = [], 0, None
+mixed, music = set(), False
 # the sounds seen looping; (a loop twice in the mixer at once)
 loop_ids = set(re.findall(r' (\d+)\([^,)]*,loop', '\n'.join(l for l in lines if l.startswith('sound: state:'))))
 twice = set()
 for l in lines:
+    if l.startswith('cdaudio: playing'):
+        music = True
     if l.startswith('sound: mixing'):
         ids = l.split()[2:]
+        mixed.update(i for i in ids if i != 'nothing')
         for i in sorted(set(ids)):
             if ids.count(i) > 1 and i in loop_ids and i not in twice:
                 twice.add(i)
@@ -99,6 +114,15 @@ for l in lines:
             probs.append(f'drums at t={t} ms: the diplomacy room\'s drums not looping: {l}')
         elif what == 'theme' and '(MENULOOP,loop' not in l:
             probs.append(f'theme at t={t} ms: the menus\' theme not looping: {l}')
+        elif what == 'notheme' and ('(MENULOOP' in l or '107' in mixed):
+            probs.append(f'notheme at t={t} ms: the menus\' theme played: {l}')
+        elif what == 'video' and ' video' not in l:
+            probs.append(f'video at t={t} ms: no video\'s sound: {l}')
+        elif what == 'novideo' and ' video' in l:
+            probs.append(f'novideo at t={t} ms: a video\'s sound: {l}')
+        elif what == 'silent' and ('state: none;' not in l or mixed or music):
+            probs.append(f'silent at t={t} ms: something played ({" ".join(sorted(mixed)) or "-"}'
+                         f'{", music" if music else ""}): {l}')
         print(f'  t={t} {what or "-"}: {l[len("sound: state:"):].strip()}')
 if not any(l.startswith('replay: script finished') for l in lines):
     probs.append('the script did not finish')
@@ -154,8 +178,24 @@ case_ talk-herald talk-herald "classic folder save kings video" CIV2_TEST_HD= CI
 case_ opening-click opening-click "classic folder save video" CIV2_TEST_HD= CIV2_KEEP_MEDIA=1
 case_ opening-key opening-key "classic folder save video" CIV2_TEST_HD= CIV2_KEEP_MEDIA=1
 case_ opening-end opening-end "classic folder save video" CIV2_TEST_HD= CIV2_KEEP_MEDIA=1 CIV2_REALTIME=1
+# the Game Options' Music and Sound Effects (B41): CIV2.DATs with them off
+python3 - "$PWD/run" <<'PY'
+import struct, sys
+d = bytearray(open('harness/CIV2.DAT', 'rb').read())
+o = struct.unpack_from('<I', d, 0xe)[0]      # prefs.game_options: OPT_MUSIC 0x8, OPT_SOUND 0x10
+for name, off in (('nomusic', 0x8), ('nosound', 0x18)):
+    struct.pack_into('<I', d, 0xe, o & ~off)
+    open(f'{sys.argv[1]}/CIV2-{name}.DAT', 'wb').write(d)
+PY
+case_ nomusic-classic nomusic "classic folder save video" CIV2_TEST_HD= CIV2_KEEP_MEDIA=1 CIV2_TEST_FIXES=1 \
+    CIV2_TEST_DAT=$PWD/run/CIV2-nomusic.DAT
+case_ nomusic-hd nomusic "hd save" CIV2_TEST_HD=1 CIV2_TEST_FIXES=1 CIV2_TEST_DAT=$PWD/run/CIV2-nomusic.DAT
+case_ nosound-classic nosound "classic folder save video" CIV2_TEST_HD= CIV2_KEEP_MEDIA=1 CIV2_TEST_FIXES=1 \
+    CIV2_TEST_DAT=$PWD/run/CIV2-nosound.DAT
+case_ nosound-hd nosound "hd save" CIV2_TEST_HD=1 CIV2_TEST_FIXES=1 CIV2_TEST_DAT=$PWD/run/CIV2-nosound.DAT
+case_ music-on music-on "classic folder video" CIV2_TEST_HD= CIV2_KEEP_MEDIA=1 CIV2_TEST_FIXES=1
 
 if [ $fail = 0 ]; then
-    echo "PASS sound loops (no looping sound left after the menus, the diplomacy room or the opening video:${passed:- no case ran}${skipped:+; skipped:$skipped})"
+    echo "PASS sound loops (no looping sound left after the menus, the diplomacy room or the opening video; nothing of what the Game Options turn off:${passed:- no case ran}${skipped:+; skipped:$skipped})"
 fi
 exit $fail

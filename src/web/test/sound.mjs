@@ -10,7 +10,10 @@
 //             queued on the page than the game's buffers hold;
 //   drums     the diplomacy room's drums looping;
 //   theme     the menus' theme looping;
-//   greeting  the drums not started yet.
+//   greeting  the drums not started yet;
+//   notheme   the menus' theme not playing, nor ever mixed before;
+//   novideo   no video's sound in the mixer;
+//   silent    nothing in the mixer, nothing ever mixed, no music track.
 // Whatever the label, no looping sound twice in the mixer at once (two
 // copies of one loop: in a `sounds` line, or in the mixer's log of what it
 // mixes, "sound: mixing ID ...", of an ID seen looping).
@@ -25,6 +28,12 @@
 // not mixed again (the game's log, CIV2_LOG_SOUND), and at the first
 // turn's map no more of the game's sound scheduled ahead on the page's
 // WebAudio than its buffers hold (the music, a whole track, not counted).
+// The Game Options' Music and Sound Effects (docs/BUGS.md B41), as the
+// page keeps CIV2.DAT in its store: replayed with a CIV2.DAT with Music
+// off, the menus' theme never mixed; with both off, nothing; and the page
+// started as a player starts it with that CIV2.DAT in the store, nothing
+// mixed at the main menu, the CIV2.DAT the game writes there (a main menu
+// choice) kept in the store with them still off.
 // The game's
 // files given to the page as web-parity.mjs gives them (the store filled
 // as the page's own import keeps them).  Output in run/web-sound/NAME
@@ -61,6 +70,11 @@ const CASES = [
     // start screen's click), a new game set up with the keys
     {name: 'play-newgame-noinstall', play: true, env: {...NOINSTALL}, hd: '1', needs: []},
     {name: 'play-newgame-classic', play: true, env: {}, hd: '0', needs: ['classic']},
+    // the Game Options' Music and Sound Effects off in CIV2.DAT (B41: dat,
+    // the bits cleared)
+    {name: 'nomusic-hd', script: 'nomusic', env: {CIV2_TEST_HD: '1', CIV2_TEST_FIXES: '1'}, dat: 0x8, needs: ['save']},
+    {name: 'nosound-hd', script: 'nosound', env: {CIV2_TEST_HD: '1', CIV2_TEST_FIXES: '1'}, dat: 0x18, needs: ['save']},
+    {name: 'play-nosound-noinstall', play: true, silent: true, env: {...NOINSTALL}, hd: '1', dat: 0x18, needs: []},
 ];
 // (harness/sound/talk-early.txt, an emissary sent away while the greeting
 // plays, is the desktop's only: it needs the keys taken within the
@@ -114,9 +128,16 @@ function gameHas() {
 
 export function checkSounds(text, report = () => {}) {
     const lines = text.split(/\r?\n/), probs = [];
-    let label = null, seen = 0;
+    let label = null, seen = 0, music = false;
+    const mixed = new Set();
     probs.push(...loopsTwice(lines));
     for (const l of lines) {
+        if (l.startsWith('cdaudio: playing'))
+            music = true;
+        if (l.startsWith('sound: mixing'))
+            for (const i of l.split(/\s+/).slice(2))
+                if (i !== 'nothing')
+                    mixed.add(i);
         const m = /^t=(\d+): sounds ?(\S*)/.exec(l);
         if (m) {
             label = [m[2], m[1]];
@@ -142,6 +163,12 @@ export function checkSounds(text, report = () => {}) {
                 probs.push(`drums at t=${t} ms: the diplomacy room's drums not looping: ${l}`);
             else if (what === 'theme' && !l.includes('(MENULOOP,loop'))
                 probs.push(`theme at t=${t} ms: the menus' theme not looping: ${l}`);
+            else if (what === 'notheme' && (l.includes('(MENULOOP') || mixed.has('107')))
+                probs.push(`notheme at t=${t} ms: the menus' theme played: ${l}`);
+            else if (what === 'novideo' && l.includes(' video'))
+                probs.push(`novideo at t=${t} ms: a video's sound: ${l}`);
+            else if (what === 'silent' && (!l.includes('state: none;') || mixed.size || music))
+                probs.push(`silent at t=${t} ms: something played (${[...mixed].join(' ') || '-'}${music ? ', music' : ''}): ${l}`);
         }
     }
     if (!lines.some((l) => l.startsWith('replay: script finished')))
@@ -229,7 +256,10 @@ async function main() {
             mkdirSync(out, {recursive: true});
             let probs;
             try {
-                if (c.play) {
+                if (c.silent) {
+                    log(`${c.name} (the page started with CIV2.DAT's Music and Sound Effects off):`);
+                    probs = await silentCase(c, out);
+                } else if (c.play) {
                     log(`${c.name} (a new game played, ${JSON.stringify(c.env)}, ?hd=${c.hd}):`);
                     probs = await playCase(c, out);
                 } else {
@@ -268,8 +298,18 @@ async function main() {
     // audio -> its hook.log
     // The page's store filled with the case's files (as its own import
     // keeps them), the start screen shown
-    async function fillStore(env) {
+    async function fillStore(env, dat = 0) {
         const files = gameFiles(env);
+        // (dat: the Game Options' bits cleared in CIV2.DAT's prefs.game_options,
+        // at 0xe: OPT_MUSIC 0x8, OPT_SOUND 0x10)
+        if (dat) {
+            const at = files.findIndex(([n]) => n === 'CIV2.DAT');
+            const d = readFileSync(files[at][1]);
+            d.writeUInt32LE(d.readUInt32LE(0xe) & ~dat, 0xe);
+            const path = join(OUT, 'CIV2-' + dat + '.DAT');
+            writeFileSync(path, d);
+            files[at] = ['CIV2.DAT', path];
+        }
         served = new Map(files.map(([, p], i) => [String(i), p]));
         await send('Page.navigate', {url});
         await waitFor('window.civ2Start', 30000, 'the start screen');
@@ -301,7 +341,7 @@ async function main() {
 
     async function runCase(c, out) {
         const env = c.env;
-        await fillStore(env);
+        await fillStore(env, c.dat);
         const vars = {CIV2_SCRIPT: '/replay/script.txt', CIV2_SHOT_DIR: '/replay/out', CIV2_SEED: '7',
                       CIV2_RAND_LOG: '/replay/out/rand.log', CIV2_HOOK_LOG: '/replay/out/hook.log',
                       CIV2_WINDIR: '/tmp/g', CIV2_WINE_TEXT: '1', CIV2_TEST_AUDIO: '1'};
@@ -450,6 +490,64 @@ async function main() {
         probs.push(...loopsTwice(mixing, ['107']));
         if (ahead * 1000 > QUEUED_MAX_MS)
             probs.push(`${Math.round(ahead * 1000)} ms scheduled ahead on the page at the map (at most ${QUEUED_MAX_MS})`);
+        return probs;
+    }
+
+    // The page started as a player starts it with CIV2.DAT's Music and
+    // Sound Effects off (c.dat) in its store, the game's log of what it
+    // mixes (CIV2_LOG_SOUND): nothing mixed at the main menu, no music
+    // track; then a main menu choice (the game writes CIV2.DAT, as it does
+    // when the Game Options change): the store's CIV2.DAT the game's, its
+    // Music and Sound Effects still off -> the problems
+    async function silentCase(c, out) {
+        await fillStore(c.env, c.dat);
+        if (script)
+            await send('Page.removeScriptToEvaluateOnNewDocument', {identifier: script});
+        ({identifier: script} = await send('Page.addScriptToEvaluateOnNewDocument', {source: `
+            window.civ2Test = async (fs, env) => {
+                fs.mkdirs('/play');
+                Object.assign(env, {CIV2_LOG_SOUND: '1', CIV2_HOOK_LOG: '/play/hook.log'});
+            };`}));
+        const stored = () => evaluate(`(async () => {
+            const {openStore} = await import('/store.js');
+            const e = await (await openStore()).get('CIV2.DAT');
+            const d = e && (e.data || e);
+            return d ? {options: new DataView(d.buffer, d.byteOffset).getUint32(0xe, true), mtime: e.mtime || 0} : null;
+        })()`);
+        const before = await stored();
+        await send('Page.navigate', {url: url + '?hd=' + c.hd});
+        await clickPlay(send);
+        await waitFor('/Starting/.test(window.civ2Status || "")', 300000, 'the start');
+        await waitFor('window.civ2Timing && window.civ2Timing.frame', 60000, 'the first frame');
+        await sleep(15000);
+        const text = await evaluate(`(() => { const d = window.civ2Fs && window.civ2Fs.get('/play/hook.log');
+            return d ? new TextDecoder('latin1').decode(d) : ''; })()`);
+        const r = await send('Page.captureScreenshot', {format: 'png'});
+        writeFileSync(join(out, 'menu.png'), Buffer.from(r.data, 'base64'));
+        // (Begin a New Game: the game writes CIV2.DAT; kept at once)
+        await evaluate('document.getElementById("screen").focus()');
+        for (const type of ['rawKeyDown', 'keyUp'])
+            await send('Input.dispatchKeyEvent', {type, code: 'Enter', key: 'Enter', windowsVirtualKeyCode: 13});
+        await sleep(5000);
+        await evaluate('window.civ2Flush && window.civ2Flush()');
+        const after = await stored();
+        writeFileSync(join(out, 'hook.log'), text);
+        await send('Page.navigate', {url: 'about:blank'});
+        const mixing = text.split('\n').filter((l) => l.startsWith('sound: mixing') && l !== 'sound: mixing nothing');
+        log(`  at the main menu: ${mixing.length ? mixing.join(' / ') : 'nothing mixed'}; the store's CIV2.DAT: ` +
+            `options ${before && before.options.toString(16)}, after the game wrote it ${after && after.options.toString(16)}` +
+            `${after && before && after.mtime !== before.mtime ? ' (written again)' : ' (not written)'}`);
+        const probs = [];
+        if (!text.length)
+            probs.push('no log of the game');
+        if (mixing.length)
+            probs.push('mixed at the main menu: ' + mixing.join(' / '));
+        if (text.split('\n').some((l) => l.startsWith('cdaudio: playing')))
+            probs.push('a music track played');
+        if (!after || !before || after.mtime === before.mtime)
+            probs.push('the store\'s CIV2.DAT not written again by the game');
+        else if (after.options & c.dat)
+            probs.push(`the store's CIV2.DAT with Music or Sound Effects on: ${after.options.toString(16)}`);
         return probs;
     }
 }

@@ -41,6 +41,12 @@ void __cdecl snd_play_effect(int effect,int play_mode,int loop,SoundDoneFn done_
   replay_log_sound(effect,play_mode,loop);
   prefs_main_menu_choice_block.snd_last_effect_id = effect;
   prefs_main_menu_choice_block.snd_last_effect_arg = play_mode;
+  /* B41: the Game Options' Music off silences the menus' theme too (and its
+     end), as it does the music; the original plays them as sound effects */
+  if (((effect == SND_MENULOOP) || (effect == SND_MENUEND)) && bugfix_ui(41) &&
+      (((byte)game.game_options & OPT_MUSIC) == 0)) {
+    return;
+  }
   if (effect < 0) {
     snd_wave_free_by_id(~effect + 1);
   }
@@ -2724,6 +2730,13 @@ int __cdecl avi_open_file(AviPlayer *player,const char *filename)
     result = AVIFileGetStream(avi_play.file[0],((PAVISTREAM *)&avi_play.video_stream),0x73646976,0);
     if (result == 0) {
       value = 0;
+      /* B41: a video without its sound with the Game Options' Sound Effects
+         off, the opening video with Music off too (its soundtrack leads
+         into the menus' theme); the original plays it whatever they say */
+      if (bugfix_ui(41) && ((((byte)game.game_options & OPT_SOUND) == 0) ||
+          ((player == intro.video_player) && (((byte)game.game_options & OPT_MUSIC) == 0)))) {
+        player->has_audio = 0;
+      }
       if (player->has_audio != 0) {
         result = AVIFileGetStream(avi_play.file[0],((PAVISTREAM *)&avi_play.audio_stream),0x73647561,0);
         if (result == 0) {

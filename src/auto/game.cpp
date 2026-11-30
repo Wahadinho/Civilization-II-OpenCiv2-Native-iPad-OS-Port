@@ -1816,7 +1816,7 @@ void __cdecl game_autosave(int civ)
     text_clear();
     leader_name = civ_leader_name(civ);
     text_append(leader_name);
-    textbuf.buf[2] = 0;
+    textbuf.buf[u8_prefix(textbuf.buf, 2)] = 0;   /* (port) whole characters: UTF-8 */
     str_trim((char *)&textbuf.buf);
     text_append((const char *)&str_empty_99);
     text_append_label(0x5c);

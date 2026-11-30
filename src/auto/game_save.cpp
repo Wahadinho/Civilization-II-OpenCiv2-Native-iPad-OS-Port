@@ -843,7 +843,7 @@ void __cdecl game_save_dialog(int is_scenario)
       str_clear((file_name_buf + 1));
       leader_name = (i32)(civ_leader_name(human_civ[0]));
       crt_strcat(file_name_buf + 1,(const char *)((const void *)leader_name));
-      file_name_buf[3] = 0;
+      file_name_buf[1 + u8_prefix(file_name_buf + 1, 2)] = 0;   /* (port) whole characters: UTF-8 */
       str_append((file_name_buf + 1),(const char *)&str_empty_96);
       str_ptr = file_name_buf;
       while (str_ptr = str_ptr + 1, *str_ptr != '\0') {

@@ -256,6 +256,10 @@ without, 179 MB with sharp text alone); showing a whole 2560x1600 frame takes ab
 machine), so only the frame's rows that changed since the last one are put on the canvas (`hd_frame_changed`,
 `host_present_hd`'s `top` and `bottom`): a unit's slide, 17 frames 15 ms apart in the original, changes a band of
 some 100 rows of each, and moves at the original's speed rather than half of it (`src/web/test/perf.mjs`).
+The whole frame is still put on the canvas at least twice a second (`plat_present`): on some phones (Android's
+Chrome, iOS's Brave) rows the frame had changed stayed as they were on the screen until it was (the Choose
+Difficulty Level dialog showing every level tapped as chosen, until the phone was turned), which no emulated
+phone showed.
 
 ## Saved games
 

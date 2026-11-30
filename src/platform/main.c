@@ -26,6 +26,8 @@ extern unsigned char plat_color_lut[256];
 
 static int window_open;
 static uint64_t last_present, present_cost;
+/* (when the whole HD frame was last given to the host: plat_present) */
+static uint64_t last_whole;
 static uint32_t shown_sig;
 
 /* What the composed screen is made of: what was drawn (plat_draw_gen), and
@@ -81,8 +83,14 @@ void plat_present(void)
         if (frame) {
             /* (only the rows that changed uploaded again; all of them
                after a popup menu drawn on the screen itself) */
-            int top, bottom;
-            hd_frame_changed(&top, &bottom, plat_overlay);
+            /* (and all of them at least twice a second: on some phones
+               (Android's Chrome, iOS's Brave) rows the frame changed
+               stayed as they were on the screen, a dialog's radio button
+               left set, until the whole frame was given again) */
+            int top, bottom, whole = plat_overlay || now - last_whole >= 500000;
+            if (whole)
+                last_whole = now;
+            hd_frame_changed(&top, &bottom, whole);
             host_present_hd(frame, screen_w * hd_density * 4, hd_density, top, bottom);
         }
         else

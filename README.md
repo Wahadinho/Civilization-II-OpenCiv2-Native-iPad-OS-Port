@@ -150,11 +150,9 @@ Details: [STATUS.md](docs/STATUS.md) (progress and verification) and
 
 | | |
 | --- | --- |
-| ![Main menu](docs/screenshots/menu.png) | ![A city](docs/screenshots/city.png) |
-| ![The World War II scenario](docs/screenshots/europe-1940.png) | ![The Top Five Cities](docs/screenshots/top5.png) |
-| ![A foreign leader receiving an envoy](docs/screenshots/diplomacy.png) | ![London's city view](docs/screenshots/city-view.png) |
 | ![The map with the HD graphics](docs/screenshots/hd-map.png) | ![A city with the HD graphics](docs/screenshots/hd-city.png) |
+| ![The Russian herald in the diplomacy room](docs/screenshots/hd-herald.png) | ![The Pyramids' wonder movie](docs/screenshots/hd-pyramids.png) |
 
-*The native build: the main menu, a city, the World War II scenario, the Top Five Cities, a foreign
-leader receiving an envoy and London's city view with its wonders; last, the map and a city with
-the optional HD graphics.*
+*The optional HD graphics (OpenCiv2's own art): the map (the Rise of Rome scenario), a city, the
+Russians' emissary, OpenCiv2's own animated herald, in the diplomacy room, and the Pyramids' own
+wonder movie.*

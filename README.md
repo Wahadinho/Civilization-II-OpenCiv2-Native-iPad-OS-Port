@@ -3,11 +3,7 @@
 A reconstruction of the source of *Sid Meier's Civilization II: Multiplayer Gold Edition* (1998)
 as portable C++ that builds and runs natively on Linux, macOS and Windows, and in web browsers.
 
-**[▶ Play OpenCiv2 in your browser](https://openciv2.github.io/openciv2/)** (no copy of the game
-needed: HD graphics and OpenCiv2's own texts, music and sounds; your copy, for Classic graphics, is
-chosen in Settings).
-**[⬇ Download for Windows, macOS or Linux](https://github.com/openciv2/openciv2/releases/tag/latest)**
-(the latest build of every commit: [below](#download-and-play)).
+**[▶ Play OpenCiv2 in your browser](https://openciv2.github.io/openciv2/)** or **[⬇ Download for Windows, macOS or Linux](https://github.com/openciv2/openciv2/releases/tag/latest)**.
 
 <p>
 <img src="docs/screenshots/hd-map.png" width="400" alt="The map with the HD graphics (the Rise of Rome scenario)">

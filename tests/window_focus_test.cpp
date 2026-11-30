@@ -36,6 +36,7 @@ void api_trace(const char *, void *) {}
 void wnd_host_sync(Window *) {}
 void timers_window_destroyed(HWND) {}
 void msg_window_destroyed(HWND) {}
+void dc_window_destroyed(Window *) {}
 void obj_free(Handle) {}
 void rgn_free(Region *) {}
 

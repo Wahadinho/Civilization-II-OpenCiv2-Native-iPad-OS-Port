@@ -1,11 +1,22 @@
 # OpenCiv2
 
-Goal: reconstruct the source of *Sid Meier's Civilization II: Multiplayer Gold Edition*
-(1998) as portable C++ that builds and runs natively on Linux, macOS and Windows.
+A reconstruction of the source of *Sid Meier's Civilization II: Multiplayer Gold Edition* (1998)
+as portable C++ that builds and runs natively on Linux, macOS and Windows, and in web browsers.
+
+**[▶ Play OpenCiv2 in your browser](https://openciv2.github.io/openciv2/)** (no copy of the game
+needed: HD graphics and OpenCiv2's own texts, music and sounds; your copy, for Classic graphics, is
+chosen in Settings).
+**[⬇ Download for Windows, macOS or Linux](https://github.com/openciv2/openciv2/releases/tag/latest)**
+(the latest build of every commit: [below](#download-and-play)).
+
+<p>
+<img src="docs/screenshots/hd-map.png" width="400" alt="The map with the HD graphics (the Rise of Rome scenario)">
+<img src="docs/screenshots/hd-city.png" width="400" alt="A city with the HD graphics">
+<img src="docs/screenshots/hd-herald.png" width="400" alt="The Russians' emissary: OpenCiv2's own animated herald in the diplomacy room">
+<img src="docs/screenshots/hd-pyramids.png" width="400" alt="The Pyramids' own wonder movie">
+</p>
 
 ## Download and play
-
-**In your browser:** play at https://openciv2.github.io/openciv2/
 
 Download the program for your system:
 
@@ -148,10 +159,3 @@ That completes step 6 of the clean-up.
 Details: [STATUS.md](docs/STATUS.md) (progress and verification) and
 [DEVELOPMENT.md](docs/DEVELOPMENT.md) (the code's layout, the approach and the tooling).
 
-| | |
-| --- | --- |
-| ![The map with the HD graphics](docs/screenshots/hd-map.png) | ![A city with the HD graphics](docs/screenshots/hd-city.png) |
-| ![The Russian herald in the diplomacy room](docs/screenshots/hd-herald.png) | ![The Pyramids' wonder movie](docs/screenshots/hd-pyramids.png) |
-
-*The map (the Rise of Rome scenario), a city, the Russians' emissary, OpenCiv2's own animated herald, in the diplomacy room, and the Pyramids' own
-wonder movie.*

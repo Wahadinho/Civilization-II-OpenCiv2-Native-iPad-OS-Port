@@ -240,3 +240,62 @@ export async function clickPlay(send, ms = 60000) {
     }
     throw new Error('no start screen (its Click to play)');
 }
+
+// The page's picture: a hash of its canvas's pixels (every 7th), 0 before
+// it has one.
+export const FRAME = '(() => { const c = document.getElementById("screen"); if (!c || !c.width) return 0;' +
+    ' const d = new Uint32Array(c.getContext("2d").getImageData(0, 0, c.width, c.height).data.buffer);' +
+    ' let h = 0; for (let i = 0; i < d.length; i += 7) h = (h * 31 + d[i]) | 0; return h; })()';
+
+// The tests' settle(quiet, most): the ms until the game's picture settled,
+// -1 if it had not within `most` ms (sampled each `step` ms; evaluate: the
+// page's).  Settled: the picture unchanged for `quiet` ms, or, for the last
+// `quiet` ms, only flipping between the same two pictures and back again
+// (two flips at least: a picture changed once and left is not settled), with the game in its own code (civ2Stats.busyMs,
+// host.js) for at most a quarter of that time: the active unit blinking on
+// the map, a caret, which never let the picture be still, settle() then
+// waiting its whole `most`.  A game at work (building the world, a unit
+// moving, a video, the computer players' turns) draws more than two
+// pictures, or none, and is waited for as before.
+export function settler(evaluate, step = 250) {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const sample = async () => {
+        const v = await evaluate('[' + FRAME + ', (window.civ2Stats || {}).busyMs || 0]') || [0, 0];
+        return {t: performance.now(), f: v[0], busy: v[1]};
+    };
+    return async (quiet, most) => {
+        const start = performance.now();
+        const hist = [await sample()];
+        let since = start;
+        while (performance.now() - start < most) {
+            await sleep(step);
+            const s = await sample(), prev = hist[hist.length - 1];
+            hist.push(s);
+            if (s.f !== prev.f)
+                since = s.t;
+            else if (s.t - since >= quiet)
+                return Math.round(since - start);
+            // (the samples of the last `quiet` ms, and the one before them)
+            let j = hist.length - 1;
+            while (j > 0 && s.t - hist[j].t < quiet)
+                j--;
+            if (s.t - hist[j].t < quiet)
+                continue;
+            hist.splice(0, j);
+            const pics = new Set(hist.map((h) => h.f));
+            let flips = 0;
+            for (let k = 1; k < hist.length; k++)
+                flips += hist[k].f !== hist[k - 1].f;
+            const busy = (s.busy - hist[0].busy) / (s.t - hist[0].t);
+            if (process.env.CIV2_SETTLE_LOG && pics.size === 2)
+                console.log(`settle: two pictures, ${flips} flips, busy ${(busy * 100).toFixed(0)}% of the last ${Math.round(s.t - hist[0].t)} ms`);
+            if (pics.size === 2 && flips >= 2 && busy <= 0.25)
+                return Math.round(s.t - start);
+        }
+        if (process.env.CIV2_SETTLE_LOG) {
+            const pics = new Set(hist.map((h) => h.f));
+            console.log(`settle: ran out (${most} ms): ${pics.size} pictures in the last ${Math.round(hist[hist.length - 1].t - hist[0].t)} ms, ${hist.length} samples, ${new Error().stack.split('\n')[2].trim()}`);
+        }
+        return -1;
+    };
+}

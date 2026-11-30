@@ -153,6 +153,5 @@ Details: [STATUS.md](docs/STATUS.md) (progress and verification) and
 | ![The map with the HD graphics](docs/screenshots/hd-map.png) | ![A city with the HD graphics](docs/screenshots/hd-city.png) |
 | ![The Russian herald in the diplomacy room](docs/screenshots/hd-herald.png) | ![The Pyramids' wonder movie](docs/screenshots/hd-pyramids.png) |
 
-*The optional HD graphics (OpenCiv2's own art): the map (the Rise of Rome scenario), a city, the
-Russians' emissary, OpenCiv2's own animated herald, in the diplomacy room, and the Pyramids' own
+*The map (the Rise of Rome scenario), a city, the Russians' emissary, OpenCiv2's own animated herald, in the diplomacy room, and the Pyramids' own
 wonder movie.*

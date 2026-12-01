@@ -6,7 +6,7 @@
 import {MemFS} from './wasi.js';
 import {runGame, smallScreen} from './host.js';
 import {openStore} from './store.js';
-import {unzip} from './zip.js';
+import {unzip, unzipBlob} from './zip.js';
 import {exportSaves, importSaves} from './saves.js';
 import {findDisc} from './setup_run.js';
 import {hdWanted, hasOriginalPictures, iniGet, iniSet} from './options.js';
@@ -177,8 +177,9 @@ function setupFromDisc(store, files, disc, into = null) {
         stop.onclick = () => end(false, t('web.setup_stopped'));
         status(t(disc.kind === 'cd' ? 'web.setting_up_cd' : 'web.setting_up_image'));
         langFile(pageLang).then((lang) =>
-            worker.postMessage({files: files.map((f) => ({name: f.name, file: f.file || new Blob([f.data])})),
-                                source: disc.source, lang}));
+            Promise.all(files.map(async (f) => ({name: f.name, file: f.file instanceof Blob ? f.file
+                : new Blob([f.data || await f.file.arrayBuffer()])})))
+                .then((list) => worker.postMessage({files: list, source: disc.source, lang})));
     });
 }
 
@@ -338,7 +339,8 @@ function showChosen(files) {
 
 async function zipFiles(file) {
     status(t('web.reading', file.name));
-    return (await unzip(await file.arrayBuffer())).map((f) => ({name: f.name, data: f.data}));
+    // (each file read from the archive when it is kept: unzipBlob)
+    return unzipBlob(file);
 }
 
 async function fetchGz(url) {
@@ -672,7 +674,10 @@ function loadsFrac() {
 // The game's files kept in this browser (the store's), read once until it
 // changes (preloadStore)
 let keptP = null;
-const keptFiles = (store) => keptP || (keptP = mark('files', store.all()));
+// (the game's movies and music, most of its size, without their bytes:
+// read when the game opens one, host_file_ready; wasi.js, putLazy)
+const lazyFile = (k) => /\.avi$/i.test(k) || /^music\//i.test(k);
+const keptFiles = (store) => keptP || (keptP = mark('files', store.allButLazy(lazyFile)));
 const keptChanged = () => {
     keptP = null;
 };
@@ -917,8 +922,12 @@ async function play(store) {
     const [entries, [fonts, fontsAa]] = await Promise.all([keptFiles(store), site.fonts]);
     // (read again at a next start: the game writes into these files)
     keptChanged();
-    for (const [k, v] of entries)
-        fs.put(GAME + '/' + k, v.data, v.mtime);
+    for (const [k, v] of entries) {
+        if (v.lazy)
+            fs.putLazy(GAME + '/' + k, v.size, v.mtime, () => store.get(k).then((r) => r.data));
+        else
+            fs.put(GAME + '/' + k, v.data, v.mtime);
+    }
     fs.mkdirs(GAME);
     // ?lang=CODE: the game's language too, as its Settings have it
     // (CIV.INI [OpenCiv2] Language=, in the game's files; kept in this

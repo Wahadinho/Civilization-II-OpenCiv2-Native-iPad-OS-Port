@@ -129,6 +129,17 @@ the page's `window.civ2Timing` has each step's time). The page asks the browser 
 disk space runs low. Clearing the site's data in the browser's settings removes it all (the saved
 games among it); the next visit then starts again without a copy.
 
+The game's movies and music (`*.AVI`, `Music/*`: 550 of its 640 MB) stay in that storage until
+the game plays one: a start reads the other files into memory and of those only their sizes
+(kept in the store's `meta` as `sizes`; `store.js`: `allButLazy`, `wasi.js`: `MemFS.putLazy`);
+the game, about to open a movie (`video.c`: `AVIFileOpenA`) or a track (`sound.c`), waits on
+`host_file_ready` while the page reads it, and the page lets it go once the game has closed it
+(the game keeps its own copy while it plays); whether one exists is asked without opening it
+(`stat`).  The copy made from a `.zip` reads each file from the archive only as it is stored
+(`zip.js`: `unzipBlob`), never the archive whole.  So the page holds about half what it did:
+Chrome's page for `src/web/test/hd.mjs` (the game at 2560 x 1600) peaks at about 1.1 GB, was
+1.2 to 1.7 GB; the other browser tests 0.6 to 1.2 GB.
+
 Music: with HD graphics OpenCiv2's own (`data/music/trackNN.ogg` on the site, 29 MB, fetched
 by `make own-assets`: [NO-INSTALL.md](NO-INSTALL.md#music)), the game folder's
 (`Music/TrackNN.ogg`) only for a track OpenCiv2 lacks; with Classic graphics the game folder's,

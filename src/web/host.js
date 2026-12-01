@@ -772,6 +772,15 @@ export async function runGame(opts) {
         // set-up page's choice (opts.addOriginal, main.js), the game waiting
         // for it; 1 added, 0 not, -1 not here
         host_add_original: () => (opts.addOriginal ? opts.addOriginal().then((r) => () => r) : -1),
+        // A lazy file (the game's movies and music: wasi.js, putLazy) read
+        // from the store before the game opens it; 1, 0 no such file
+        host_file_ready: (path) => {
+            const p = fs.ready(cstr(path));
+            return p.then((r) => () => r, (e) => {
+                console.warn('OpenCiv2: ' + cstr(path) + ': ' + e);
+                return () => 0;
+            });
+        },
         host_message_box: (icon, title, text, n, labels, ids, enter, escape) => {
             const l = [], id = [];
             for (let i = 0; i < Math.min(n, 8); i++) {

@@ -11,8 +11,10 @@
  */
 #include <math.h>
 #include <time.h>
+#include <sys/stat.h>
 #include "plat.h"
 #include "plat_files.h"
+#include "../host/host.h"
 #include "../third_party/indeo4/iv41.h"
 #include "hd.h"
 
@@ -347,16 +349,16 @@ HRESULT WINAPI AVIFileOpenA(PAVIFILE *pf, LPCSTR name, UINT mode, LPCLSID handle
     *pf = 0;
     if ((wonder = wonder_number(name)) >= 0) {
         int installed;
+        struct stat st;
         plat_host_path(name, host, sizeof host, 0);
-        installed = (f = fopen(host, "rb")) != NULL;
-        if (f)
-            fclose(f);
+        installed = stat(host, &st) == 0;   /* (not opened: in the browser that reads it: host_file_ready) */
         if (hd_wonder_find(wonder, installed, &ww, &wh, own, sizeof own))
             return open_own_wonder(pf, name, ww, wh, own);
     }
     if (herald_code(name, code) && hd_herald_find(code, &herald, own, sizeof own))
         return open_own_herald(pf, name, &herald, own);
     plat_host_path(name, host, sizeof host, 0);
+    host_file_ready(host);              /* (the browser reads a movie from its store only now) */
     f = fopen(host, "rb");
     if (!f) {
         plat_log("AVIFileOpen(%s): cannot open %s\n", name, host);

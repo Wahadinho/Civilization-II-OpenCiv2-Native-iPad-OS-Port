@@ -327,7 +327,9 @@ async function main() {
         const opened = performance.now();
         const said0 = await waitFor('(() => { const l = document.getElementById("loading");' +
                                     ' return l && !l.hidden && l.textContent || window.civ2Timing && window.civ2Timing.frame; })()',
-                                    1000, 'a word from the page at once');
+                                    // (3 s: 1 s timed out on a loaded machine, the page
+                                    // there still loading its script)
+                                    3000, 'a word from the page at once');
         await waitFor('window.civ2Timing && window.civ2Timing.frame', START_MS, `the first frame within ${START_MS} ms`);
         const timing = await evaluate('window.civ2Timing');
         log(`a later start: "${said0}" ${Math.round(performance.now() - opened)} ms; ${JSON.stringify(timing)}`);

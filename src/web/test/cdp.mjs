@@ -5,7 +5,7 @@
 
 import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
-import {readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, mkdtempSync, rmSync, statfsSync} from 'node:fs';
+import {readFileSync, writeFileSync, openSync, writeSync, closeSync, readdirSync, statSync, existsSync, mkdirSync, mkdtempSync, rmSync, statfsSync} from 'node:fs';
 import {join, relative, extname, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -28,7 +28,9 @@ function crc32(b) {
     return (c ^ -1) >>> 0;
 }
 export function zipFolder(dir, out) {
-    const parts = [], central = [];
+    // (written file by file: the game's folder, some 600 MB with its Music
+    // and Video, held in memory twice over had taken 1.3 GB)
+    const fd = openSync(out, 'w'), central = [];
     let at = 0;
     const walk = (d) => {
         for (const name of readdirSync(d).sort()) {
@@ -45,19 +47,23 @@ export function zipFolder(dir, out) {
                 c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(10, 6); c.writeUInt32LE(crc, 16);
                 c.writeUInt32LE(data.length, 20); c.writeUInt32LE(data.length, 24); c.writeUInt16LE(fname.length, 28);
                 c.writeUInt32LE(at, 42);
-                parts.push(h, fname, data);
+                writeSync(fd, h); writeSync(fd, fname); writeSync(fd, data);
                 central.push(c, fname);
                 at += 30 + fname.length + data.length;
             }
         }
     };
-    walk(dir);
-    const cd = Buffer.concat(central), n = central.length / 2;
-    const e = Buffer.alloc(22);
-    e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(n, 8); e.writeUInt16LE(n, 10);
-    e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(at, 16);
-    writeFileSync(out, Buffer.concat([...parts, cd, e]));
-    return n;
+    try {
+        walk(dir);
+        const cd = Buffer.concat(central), n = central.length / 2;
+        const e = Buffer.alloc(22);
+        e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(n, 8); e.writeUInt16LE(n, 10);
+        e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(at, 16);
+        writeSync(fd, cd); writeSync(fd, e);
+        return n;
+    } finally {
+        closeSync(fd);
+    }
 }
 
 // ---- the site ----

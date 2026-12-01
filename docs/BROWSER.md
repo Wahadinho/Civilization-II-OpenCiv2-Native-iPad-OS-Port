@@ -259,7 +259,9 @@ some 100 rows of each, and moves at the original's speed rather than half of it 
 The whole frame is still put on the canvas at least twice a second (`plat_present`): on some phones (Android's
 Chrome, iOS's Brave) rows the frame had changed stayed as they were on the screen until it was (the Choose
 Difficulty Level dialog showing every level tapped as chosen, until the phone was turned), which no emulated
-phone showed.
+phone showed.  That left the old choice showing for up to half a second, so the page also puts its whole image on
+the canvas again 60 ms after rows alone were put, once they stop changing (`present` in `host.js`: the image
+already holds every row, so nothing is converted again, and an animation's frames, closer together, put none).
 
 ## Saved games
 

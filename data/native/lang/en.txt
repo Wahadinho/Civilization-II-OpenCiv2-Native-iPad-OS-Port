@@ -453,6 +453,9 @@ Keeping the game in this browser, %s of %s files
 The first visit only: the game is then kept in this browser.
 @@openciv2.web.loading_hd
 Loading graphics ...
+@@openciv2.wonder.effect.00
+Counts as a granary
+in each city
 @@openciv2.web.starting_title
 Starting the game ...
 @@openciv2.web.start_download

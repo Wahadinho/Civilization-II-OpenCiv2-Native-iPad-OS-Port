@@ -452,6 +452,9 @@ Das Spiel wird in diesem Browser gespeichert, %s von %s Dateien
 Nur beim ersten Besuch: danach bleibt das Spiel in diesem Browser.
 @@openciv2.web.loading_hd
 Die Grafiken werden geladen ...
+@@openciv2.wonder.effect.00
+Wirkt wie ein Kornspeicher
+in jeder Stadt
 @@openciv2.web.starting_title
 Das Spiel wird gestartet ...
 @@openciv2.web.start_download

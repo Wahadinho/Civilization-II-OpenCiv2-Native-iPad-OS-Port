@@ -458,6 +458,9 @@ Konservante la ludon en æi tiu retumilo, %s el %s dosieroj
 Nur æe la unua vizito: poste la ludo restas en æi tiu retumilo.
 @@openciv2.web.loading_hd
 Þargante la grafikon ...
+@@openciv2.wonder.effect.00
+Validas kiel grenejo
+en æiu urbo
 @@openciv2.web.starting_title
 Lanæante la ludon ...
 @@openciv2.web.start_download

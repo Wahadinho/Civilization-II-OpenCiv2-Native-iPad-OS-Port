@@ -173,7 +173,8 @@ def write_languages():
     names = sorted(os.path.basename(f) for f in glob.glob(os.path.join(ROOT, 'data', 'native', 'fonts', '*.[ot]tf')))
     with open(os.path.join(fonts, 'index.json'), 'w') as f:
         json.dump(names, f)
-    shutil.copy(os.path.join(ROOT, 'data', 'native', 'fonts', 'OFL.txt'), os.path.join(fonts, 'OFL.txt'))
+    for n in glob.glob(os.path.join(ROOT, 'data', 'native', 'fonts', 'OFL*.txt')):
+        shutil.copy(n, os.path.join(fonts, os.path.basename(n)))
     # (the serifs as they are, for the page's own texts too: index.html's
     # @font-face, fetched only where the system has no font for a character)
     for n in names:

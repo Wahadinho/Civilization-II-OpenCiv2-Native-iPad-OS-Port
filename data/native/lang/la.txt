@@ -453,6 +453,9 @@ Ludus in hoc navigatro servatur, %s ex %s fasciculis
 Primo tantum aditu: deinde ludus in hoc navigatro servatur.
 @@openciv2.web.loading_hd
 Graphica onerantur ...
+@@openciv2.wonder.effect.00
+Pro horreo valet
+in omni urbe
 @@openciv2.web.starting_title
 Ludus incipit ...
 @@openciv2.web.start_download

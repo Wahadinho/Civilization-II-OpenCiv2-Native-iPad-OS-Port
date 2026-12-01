@@ -1017,6 +1017,14 @@ void WonderMovieWindow::play()
       char own[1400];
       int own_w, own_h;
       if (hd_wonder_find(wonder_index, found, &own_w, &own_h, own, sizeof own)) {
+        /* (its caption, drawn over it: the wonder's name and effect in
+           the game's language; video.c: hd_wonder_caption) */
+        char key[24];
+        const char *effect;
+        snprintf(key, sizeof key, "wonder.effect.%02d", wonder_index);
+        effect = extras_text(key);
+        hd_wonder_caption(label_string(improvements[wonder_index + IMP_FIRST_WONDER].name),
+                          effect != key && strcmp(effect, key) ? effect : "");
         found = 1;
         wonder_movie_w = own_w;
         wonder_movie_h = own_h;

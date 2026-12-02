@@ -13,38 +13,6 @@
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl minimap_window_global_init(void)
-
-{
-  minimap_window_static_init();
-  minimap_window_reg_atexit();
-  return;
-}
-
-/* 00406a9a auto */
-void __cdecl minimap_window_static_init(void)
-
-{
-  ((FrameWindow *)((i8 *)&minimap_state.window))->FrameWindow::construct();
-  return;
-}
-
-/* 00406ab4 auto */
-void __cdecl minimap_window_reg_atexit(void)
-
-{
-  _atexit(minimap_window_atexit_dtor);
-  return;
-}
-
-/* 00406ad1 auto */
-void __cdecl minimap_window_atexit_dtor(void)
-
-{
-  ((FrameWindow *)((i8 *)&minimap_state.window))->FrameWindow::destruct();
-  return;
-}
-
 /* 00406aeb auto */
 void __cdecl minimap_on_minimize(void)
 

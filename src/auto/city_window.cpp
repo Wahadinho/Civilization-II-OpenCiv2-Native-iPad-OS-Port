@@ -13,38 +13,6 @@
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl city_window_font_global_init(void)
-
-{
-  city_window_font_static_init();
-  city_window_font_reg_atexit();
-  return;
-}
-
-/* 00500e1a auto */
-void __cdecl city_window_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&city_window_font))->init(0,0x10);
-  return;
-}
-
-/* 00500e38 auto */
-void __cdecl city_window_font_reg_atexit(void)
-
-{
-  _atexit(city_window_font_atexit_dtor);
-  return;
-}
-
-/* 00500e55 auto */
-void __cdecl city_window_font_atexit_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&city_window_font))->destroy();
-  return;
-}
-
 /* 00500e6f auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -55,38 +23,6 @@ void __cdecl city_window_font_atexit_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl city_window_small_font_global_init(void)
-
-{
-  city_window_small_font_static_init();
-  city_window_small_font_reg_atexit();
-  return;
-}
-
-/* 00500e89 auto */
-void __cdecl city_window_small_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&city_window_small_font))->init(0,10);
-  return;
-}
-
-/* 00500ea7 auto */
-void __cdecl city_window_small_font_reg_atexit(void)
-
-{
-  _atexit(city_window_small_font_atexit_dtor);
-  return;
-}
-
-/* 00500ec4 auto */
-void __cdecl city_window_small_font_atexit_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&city_window_small_font))->destroy();
-  return;
-}
-
 /* 00500ede auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -95,38 +31,6 @@ void __cdecl city_window_small_font_atexit_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl city_window_global_init(void)
-
-{
-  city_window_static_init();
-  city_window_reg_atexit();
-  return;
-}
-
-/* 00500ef8 auto */
-void __cdecl city_window_static_init(void)
-
-{
-  new (&city_wnd.window, GameNewAt()) CityWindow;
-  return;
-}
-
-/* 00500f12 auto */
-void __cdecl city_window_reg_atexit(void)
-
-{
-  _atexit(city_window_atexit_dtor);
-  return;
-}
-
-/* 00500f2f auto */
-void __cdecl city_window_atexit_dtor(void)
-
-{
-  ((CityWindow *)((i8 *)&city_wnd.window))->~CityWindow();
-  return;
-}
 
 /* 00500f49 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -137,38 +41,6 @@ void __cdecl city_window_atexit_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl city_window_bg_surface_global_init(void)
-
-{
-  city_window_bg_surface_static_init();
-  city_window_bg_surface_reg_atexit();
-  return;
-}
-
-/* 00500f63 auto */
-void __cdecl city_window_bg_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&city_window_bg_surface));
-  return;
-}
-
-/* 00500f7d auto */
-void __cdecl city_window_bg_surface_reg_atexit(void)
-
-{
-  _atexit(city_window_bg_surface_atexit_dtor);
-  return;
-}
-
-/* 00500f9a auto */
-void __cdecl city_window_bg_surface_atexit_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&city_window_bg_surface));
-  return;
-}
-
 /* 00500fb4 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -177,38 +49,6 @@ void __cdecl city_window_bg_surface_atexit_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl city_tile_pick_surface_global_init(void)
-
-{
-  city_tile_pick_surface_static_init();
-  city_tile_pick_surface_reg_atexit();
-  return;
-}
-
-/* 00500fce auto */
-void __cdecl city_tile_pick_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&city_tile_pick_surface));
-  return;
-}
-
-/* 00500fe8 auto */
-void __cdecl city_tile_pick_surface_reg_atexit(void)
-
-{
-  _atexit(city_tile_pick_surface_atexit_dtor);
-  return;
-}
-
-/* 00501005 auto */
-void __cdecl city_tile_pick_surface_atexit_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&city_tile_pick_surface));
-  return;
-}
 
 /* 0050101f auto */
 void __cdecl city_window_load_background(void)

@@ -99,38 +99,6 @@ EditorWindow::~EditorWindow()
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl editor_unit_backdrop_sprite_global_init(void)
-
-{
-  editor_unit_backdrop_sprite_static_init();
-  editor_unit_backdrop_sprite_reg_atexit();
-  return;
-}
-
-/* 00447fdc auto */
-void __cdecl editor_unit_backdrop_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&editor_unit_backdrop_sprite));
-  return;
-}
-
-/* 00447ff6 auto */
-void __cdecl editor_unit_backdrop_sprite_reg_atexit(void)
-
-{
-  _atexit(editor_unit_backdrop_sprite_static_dtor);
-  return;
-}
-
-/* 00448013 auto */
-void __cdecl editor_unit_backdrop_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&editor_unit_backdrop_sprite));
-  return;
-}
-
 /* 0044802d auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -139,38 +107,6 @@ void __cdecl editor_unit_backdrop_sprite_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl editor_tile_backdrop_sprite_global_init(void)
-
-{
-  editor_tile_backdrop_sprite_static_init();
-  editor_tile_backdrop_sprite_reg_atexit();
-  return;
-}
-
-/* 00448047 auto */
-void __cdecl editor_tile_backdrop_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&editor_tile_backdrop_sprite_block.editor_tile_backdrop_sprite));
-  return;
-}
-
-/* 00448061 auto */
-void __cdecl editor_tile_backdrop_sprite_reg_atexit(void)
-
-{
-  _atexit(editor_tile_backdrop_sprite_static_dtor);
-  return;
-}
-
-/* 0044807e auto */
-void __cdecl editor_tile_backdrop_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&editor_tile_backdrop_sprite_block.editor_tile_backdrop_sprite));
-  return;
-}
 
 /* 004a3060 auto */
 void __cdecl tribe_editor_load_tables(void)
@@ -1205,38 +1141,6 @@ void __cdecl tribe_editor_run(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl editor_text_dlg_wnd_global_init(void)
-
-{
-  editor_text_dlg_wnd_static_init();
-  editor_text_dlg_wnd_reg_atexit();
-  return;
-}
-
-/* 004cc90a auto */
-void __cdecl editor_text_dlg_wnd_static_init(void)
-
-{
-  ((FrameWindow *)((i8 *)&editor_text_dlg.wnd))->FrameWindow::construct();
-  return;
-}
-
-/* 004cc924 auto */
-void __cdecl editor_text_dlg_wnd_reg_atexit(void)
-
-{
-  _atexit(editor_text_dlg_wnd_static_dtor);
-  return;
-}
-
-/* 004cc941 auto */
-void __cdecl editor_text_dlg_wnd_static_dtor(void)
-
-{
-  ((FrameWindow *)((i8 *)&editor_text_dlg.wnd))->FrameWindow::destruct();
-  return;
-}
-
 /* 004cc95b auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -1245,38 +1149,6 @@ void __cdecl editor_text_dlg_wnd_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl editor_text_edit_global_init(void)
-
-{
-  editor_text_edit_static_init();
-  editor_text_edit_reg_atexit();
-  return;
-}
-
-/* 004cc975 auto */
-void __cdecl editor_text_edit_static_init(void)
-
-{
-  edit_ctor((EditControl *)((i8 *)&editor_text_edit_block.editor_text_edit));
-  return;
-}
-
-/* 004cc98f auto */
-void __cdecl editor_text_edit_reg_atexit(void)
-
-{
-  _atexit(editor_text_edit_static_dtor);
-  return;
-}
-
-/* 004cc9ac auto */
-void __cdecl editor_text_edit_static_dtor(void)
-
-{
-  edit_dtor((EditControl *)((i8 *)&editor_text_edit_block.editor_text_edit));
-  return;
-}
 
 /* 004cc9c6 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -1287,38 +1159,6 @@ void __cdecl editor_text_edit_static_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl editor_font_global_init(void)
-
-{
-  editor_font_static_init();
-  editor_font_reg_atexit();
-  return;
-}
-
-/* 004cc9e0 auto */
-void __cdecl editor_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&editor_font_block.editor_font))->init(0,0x10);
-  return;
-}
-
-/* 004cc9fe auto */
-void __cdecl editor_font_reg_atexit(void)
-
-{
-  _atexit(editor_font_static_dtor);
-  return;
-}
-
-/* 004cca1b auto */
-void __cdecl editor_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&editor_font_block.editor_font))->destroy();
-  return;
-}
 
 /* 004cd8a6 auto */
 i32 __cdecl tribe_editor_update_city_file(void)

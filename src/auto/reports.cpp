@@ -34,39 +34,6 @@ void __cdecl leaders_fixup_names(void)
   return;
 }
 
-/* 0042a380 auto */
-void __cdecl credits_font_global_init(void)
-
-{
-  credits_font_static_init();
-  credits_font_reg_atexit();
-  return;
-}
-
-/* 0042a39a auto */
-void __cdecl credits_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&credits_font_block.credits_font))->init_styled(0,0x18,1);
-  return;
-}
-
-/* 0042a3ba auto */
-void __cdecl credits_font_reg_atexit(void)
-
-{
-  _atexit(credits_font_static_dtor);
-  return;
-}
-
-/* 0042a3d7 auto */
-void __cdecl credits_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&credits_font_block.credits_font))->destroy();
-  return;
-}
-
 /* 0042a3f1 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -76,104 +43,6 @@ void __cdecl credits_font_static_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl advisor_font_global_init(void)
-
-{
-  advisor_font_static_init();
-  advisor_font_reg_atexit();
-  return;
-}
-
-/* 0042a40b auto */
-void __cdecl advisor_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_font_block.advisor_font))->init(0,0x12);
-  return;
-}
-
-/* 0042a429 auto */
-void __cdecl advisor_font_reg_atexit(void)
-
-{
-  _atexit(advisor_font_static_dtor);
-  return;
-}
-
-/* 0042a446 auto */
-void __cdecl advisor_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_font_block.advisor_font))->destroy();
-  return;
-}
-
-/* 0042a460 auto */
-void __cdecl hall_of_fame_font_global_init(void)
-
-{
-  hall_of_fame_font_static_init();
-  hall_of_fame_font_reg_atexit();
-  return;
-}
-
-/* 0042a47a auto */
-void __cdecl hall_of_fame_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_window_block.hall_of_fame_font))->init_styled(0,0x10,1);
-  return;
-}
-
-/* 0042a49a auto */
-void __cdecl hall_of_fame_font_reg_atexit(void)
-
-{
-  _atexit(hall_of_fame_font_static_dtor);
-  return;
-}
-
-/* 0042a4b7 auto */
-void __cdecl hall_of_fame_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_window_block.hall_of_fame_font))->destroy();
-  return;
-}
-
-/* 0042a4d1 auto */
-void __cdecl advisor_bold_font_global_init(void)
-
-{
-  advisor_bold_font_static_init();
-  advisor_bold_font_reg_atexit();
-  return;
-}
-
-/* 0042a4eb auto */
-void __cdecl advisor_bold_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_bold_font))->init_styled(0,0xe,1);
-  return;
-}
-
-/* 0042a50b auto */
-void __cdecl advisor_bold_font_reg_atexit(void)
-
-{
-  _atexit(advisor_bold_font_static_dtor);
-  return;
-}
-
-/* 0042a528 auto */
-void __cdecl advisor_bold_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_bold_font))->destroy();
-  return;
-}
 
 /* 0042a5b3 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -185,38 +54,6 @@ void __cdecl advisor_bold_font_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl advisor_button_font_global_init(void)
-
-{
-  advisor_button_font_static_init();
-  advisor_button_font_reg_atexit();
-  return;
-}
-
-/* 0042a5cd auto */
-void __cdecl advisor_button_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_button_font_block.advisor_button_font))->init(0,0x10);
-  return;
-}
-
-/* 0042a5eb auto */
-void __cdecl advisor_button_font_reg_atexit(void)
-
-{
-  _atexit(advisor_button_font_static_dtor);
-  return;
-}
-
-/* 0042a608 auto */
-void __cdecl advisor_button_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&advisor_button_font_block.advisor_button_font))->destroy();
-  return;
-}
-
 /* 0042a622 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -226,38 +63,6 @@ void __cdecl advisor_button_font_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl advisor_window_global_init(void)
-
-{
-  advisor_window_static_init();
-  advisor_window_reg_atexit();
-  return;
-}
-
-/* 0042a63c auto */
-void __cdecl advisor_window_static_init(void)
-
-{
-  new (&advisor_state.window, GameNewAt()) PictureWindow;
-  return;
-}
-
-/* 0042a656 auto */
-void __cdecl advisor_window_reg_atexit(void)
-
-{
-  _atexit(advisor_window_static_dtor);
-  return;
-}
-
-/* 0042a673 auto */
-void __cdecl advisor_window_static_dtor(void)
-
-{
-  ((PictureWindow *)((i8 *)&advisor_state.window))->~PictureWindow();
-  return;
-}
-
 /* 0042a68d auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -266,38 +71,6 @@ void __cdecl advisor_window_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl casualty_window_global_init(void)
-
-{
-  casualty_window_static_init();
-  casualty_window_reg_atexit();
-  return;
-}
-
-/* 0042a6a7 auto */
-void __cdecl casualty_window_static_init(void)
-
-{
-  new (&casualty.window, GameNewAt()) PictureWindow;
-  return;
-}
-
-/* 0042a6c1 auto */
-void __cdecl casualty_window_reg_atexit(void)
-
-{
-  _atexit(casualty_window_static_dtor);
-  return;
-}
-
-/* 0042a6de auto */
-void __cdecl casualty_window_static_dtor(void)
-
-{
-  ((PictureWindow *)((i8 *)&casualty.window))->~PictureWindow();
-  return;
-}
 
 /* 0042ac4e auto */
 void __cdecl advisor_on_close_clicked(void)
@@ -3281,22 +3054,6 @@ void __cdecl hall_of_fame_add_entry(int civ)
   } while( true );
 }
 
-/* 004371b3 auto */
-void __cdecl credits_text_global_init(void)
-
-{
-  credits_text_static_init();
-  return;
-}
-
-/* 004371c8 auto */
-void __cdecl credits_text_static_init(void)
-
-{
-  ((MemBlock *)((i8 *)&advisor_window_block.credits_text_block))->construct();
-  return;
-}
-
 /* 004371e2 auto */
 void __cdecl credits_text_init(uint capacity)
 
@@ -5906,38 +5663,6 @@ foreign_minister_draw_civ_city(i32 ctx,DibSurface *surface,int civ,byte flags,in
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl destroyed_civs_text_bg_global_init(void)
-
-{
-  destroyed_civs_text_bg_static_init();
-  destroyed_civs_text_bg_reg_atexit();
-  return;
-}
-
-/* 00514e2a auto */
-void __cdecl destroyed_civs_text_bg_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&destroyed_civs_text_bg));
-  return;
-}
-
-/* 00514e44 auto */
-void __cdecl destroyed_civs_text_bg_reg_atexit(void)
-
-{
-  _atexit(destroyed_civs_text_bg_atexit_dtor);
-  return;
-}
-
-/* 00514e61 auto */
-void __cdecl destroyed_civs_text_bg_atexit_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&destroyed_civs_text_bg));
-  return;
-}
 
 /* 00514e7b auto */
 void __cdecl destroyed_civs_show(int killer_civ)

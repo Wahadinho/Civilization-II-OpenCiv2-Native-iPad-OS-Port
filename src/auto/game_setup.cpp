@@ -216,38 +216,6 @@ i32 __cdecl setup_hotseat_game(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl setup_backdrop_surface_global_init(void)
-
-{
-  setup_backdrop_surface_static_init();
-  setup_backdrop_surface_reg_atexit();
-  return;
-}
-
-/* 00419c3a auto */
-void __cdecl setup_backdrop_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface));
-  return;
-}
-
-/* 00419c54 auto */
-void __cdecl setup_backdrop_surface_reg_atexit(void)
-
-{
-  _atexit(setup_backdrop_surface_atexit_dtor);
-  return;
-}
-
-/* 00419c71 auto */
-void __cdecl setup_backdrop_surface_atexit_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface));
-  return;
-}
-
 /* 0041d417 auto */
 i32 __cdecl setup_choose_map_size(void)
 
@@ -3370,38 +3338,6 @@ i32 __cdecl setup_join_pick_civ(int player_idx)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl setup_picwnd_global_init(void)
-
-{
-  setup_picwnd_static_init();
-  setup_picwnd_reg_atexit();
-  return;
-}
-
-/* 00559c3a auto */
-void __cdecl setup_picwnd_static_init(void)
-
-{
-  new (&setup_picwnd_state.window, GameNewAt()) SetupPicWindow;
-  return;
-}
-
-/* 00559c54 auto */
-void __cdecl setup_picwnd_reg_atexit(void)
-
-{
-  _atexit(setup_picwnd_static_dtor);
-  return;
-}
-
-/* 00559c71 auto */
-void __cdecl setup_picwnd_static_dtor(void)
-
-{
-  ((SetupPicWindow *)((i8 *)&setup_picwnd_state.window))->~SetupPicWindow();
-  return;
-}
-
 /* 00559c8b auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -3410,38 +3346,6 @@ void __cdecl setup_picwnd_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl setup_picwnd_surface_global_init(void)
-
-{
-  setup_picwnd_surface_static_init();
-  setup_picwnd_surface_reg_atexit();
-  return;
-}
-
-/* 00559ca5 auto */
-void __cdecl setup_picwnd_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&setup_picwnd_state.surface));
-  return;
-}
-
-/* 00559cbf auto */
-void __cdecl setup_picwnd_surface_reg_atexit(void)
-
-{
-  _atexit(setup_picwnd_surface_static_dtor);
-  return;
-}
-
-/* 00559cdc auto */
-void __cdecl setup_picwnd_surface_static_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&setup_picwnd_state.surface));
-  return;
-}
 
 /* 00559cf6 auto */
 void __cdecl setup_picwnd_load_image(i32 width,i32 height)

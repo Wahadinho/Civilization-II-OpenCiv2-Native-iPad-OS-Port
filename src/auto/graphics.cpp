@@ -296,105 +296,6 @@ Sprite *Sprite::scalar_destruct(uint flags)
   return this;
 }
 
-/* 00447f40 auto */
-void __cdecl sprite_editor_tool_sprites_global_init(void)
-
-{
-  sprite_editor_tool_sprites_static_init();
-  sprite_editor_tool_sprites_reg_atexit();
-  return;
-}
-
-/* 00447f5a auto */
-void __cdecl sprite_editor_tool_sprites_static_init(void)
-
-{
-  crt_vector_ctor_iterator(&caption_zoom_out_button_sprite_block.sprite_editor_tool_sprites[0],0x3c,0xf,sprite_init,sprite_destroy);
-  return;
-}
-
-/* 00447f82 auto */
-void __cdecl sprite_editor_tool_sprites_reg_atexit(void)
-
-{
-  _atexit(sprite_editor_tool_sprites_static_dtor);
-  return;
-}
-
-/* 00447f9f auto */
-void __cdecl sprite_editor_tool_sprites_static_dtor(void)
-
-{
-  crt_vector_dtor_iterator(&caption_zoom_out_button_sprite_block.sprite_editor_tool_sprites[0],0x3c,0xf,sprite_destroy);
-  return;
-}
-
-/* 004483f8 auto */
-void __cdecl small_citizen_sprites_global_init(void)
-
-{
-  small_citizen_sprites_static_init();
-  small_citizen_sprites_reg_atexit();
-  return;
-}
-
-/* 00448412 auto */
-void __cdecl small_citizen_sprites_static_init(void)
-
-{
-  crt_vector_ctor_iterator(&government_sprites_block.small_citizen_sprites[0],0x3c,0xb,sprite_init,sprite_destroy);
-  return;
-}
-
-/* 0044843a auto */
-void __cdecl small_citizen_sprites_reg_atexit(void)
-
-{
-  _atexit(small_citizen_sprites_static_dtor);
-  return;
-}
-
-/* 00448457 auto */
-void __cdecl small_citizen_sprites_static_dtor(void)
-
-{
-  crt_vector_dtor_iterator(&government_sprites_block.small_citizen_sprites[0],0x3c,0xb,sprite_destroy);
-  return;
-}
-
-/* 0044857e auto */
-void __cdecl small_resource_icon_sprites_global_init(void)
-
-{
-  small_resource_icon_sprites_static_init();
-  small_resource_icon_sprites_reg_atexit();
-  return;
-}
-
-/* 00448598 auto */
-void __cdecl small_resource_icon_sprites_static_init(void)
-
-{
-  crt_vector_ctor_iterator(&small_resource_icon_sprites_block.small_resource_icon_sprites[0],0x3c,3,sprite_init,sprite_destroy);
-  return;
-}
-
-/* 004485c0 auto */
-void __cdecl small_resource_icon_sprites_reg_atexit(void)
-
-{
-  _atexit(small_resource_icon_sprites_static_dtor);
-  return;
-}
-
-/* 004485dd auto */
-void __cdecl small_resource_icon_sprites_static_dtor(void)
-
-{
-  crt_vector_dtor_iterator(&small_resource_icon_sprites_block.small_resource_icon_sprites[0],0x3c,3,sprite_destroy);
-  return;
-}
-
 /* 00448682 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -403,71 +304,6 @@ void __cdecl small_resource_icon_sprites_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl small_unhappy_icon_sprite_global_init(void)
-
-{
-  small_unhappy_icon_sprite_static_init();
-  small_unhappy_icon_sprite_reg_atexit();
-  return;
-}
-
-/* 0044869c auto */
-void __cdecl small_unhappy_icon_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&small_unhappy_icon_sprite));
-  return;
-}
-
-/* 004486b6 auto */
-void __cdecl small_unhappy_icon_sprite_reg_atexit(void)
-
-{
-  _atexit(small_unhappy_icon_sprite_static_dtor);
-  return;
-}
-
-/* 004486d3 auto */
-void __cdecl small_unhappy_icon_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&small_unhappy_icon_sprite));
-  return;
-}
-
-/* 0044885c auto */
-void __cdecl icon_misc_sprites_global_init(void)
-
-{
-  icon_misc_sprites_static_init();
-  icon_misc_sprites_reg_atexit();
-  return;
-}
-
-/* 00448876 auto */
-void __cdecl icon_misc_sprites_static_init(void)
-
-{
-  crt_vector_ctor_iterator(&icon_misc_sprites_block.icon_misc_sprites[0],0x3c,6,sprite_init,sprite_destroy);
-  return;
-}
-
-/* 0044889e auto */
-void __cdecl icon_misc_sprites_reg_atexit(void)
-
-{
-  _atexit(icon_misc_sprites_static_dtor);
-  return;
-}
-
-/* 004488bb auto */
-void __cdecl icon_misc_sprites_static_dtor(void)
-
-{
-  crt_vector_dtor_iterator(&icon_misc_sprites_block.icon_misc_sprites[0],0x3c,6,sprite_destroy);
-  return;
-}
 
 /* 004488de auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -478,71 +314,6 @@ void __cdecl icon_misc_sprites_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl icons_unused_tall_sprite_global_init(void)
-
-{
-  icons_unused_tall_sprite_static_init();
-  icons_unused_tall_sprite_reg_atexit();
-  return;
-}
-
-/* 004488f8 auto */
-void __cdecl icons_unused_tall_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&icons_unused_tall_sprite));
-  return;
-}
-
-/* 00448912 auto */
-void __cdecl icons_unused_tall_sprite_reg_atexit(void)
-
-{
-  _atexit(icons_unused_tall_sprite_static_dtor);
-  return;
-}
-
-/* 0044892f auto */
-void __cdecl icons_unused_tall_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&icons_unused_tall_sprite));
-  return;
-}
-
-/* 00448b3a auto */
-void __cdecl icons_pair_sprites_global_init(void)
-
-{
-  icons_pair_sprites_static_init();
-  icons_pair_sprites_reg_atexit();
-  return;
-}
-
-/* 00448b54 auto */
-void __cdecl icons_pair_sprites_static_init(void)
-
-{
-  crt_vector_ctor_iterator(((i8 *)&icons_pair_sprites_block.icons_pair_sprites),0x3c,4,sprite_init,sprite_destroy);
-  return;
-}
-
-/* 00448b7c auto */
-void __cdecl icons_pair_sprites_reg_atexit(void)
-
-{
-  _atexit(icons_pair_sprites_static_dtor);
-  return;
-}
-
-/* 00448b99 auto */
-void __cdecl icons_pair_sprites_static_dtor(void)
-
-{
-  crt_vector_dtor_iterator(((i8 *)&icons_pair_sprites_block.icons_pair_sprites),0x3c,4,sprite_destroy);
-  return;
-}
-
 /* 00448f27 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -551,38 +322,6 @@ void __cdecl icons_pair_sprites_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl gfx_sheet_surface_global_init(void)
-
-{
-  gfx_sheet_surface_static_init();
-  gfx_sheet_surface_reg_atexit();
-  return;
-}
-
-/* 00448f41 auto */
-void __cdecl gfx_sheet_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&gfx_sheet_surface_block.gfx_sheet_surface));
-  return;
-}
-
-/* 00448f5b auto */
-void __cdecl gfx_sheet_surface_reg_atexit(void)
-
-{
-  _atexit(gfx_sheet_surface_static_dtor);
-  return;
-}
-
-/* 00448f78 auto */
-void __cdecl gfx_sheet_surface_static_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&gfx_sheet_surface_block.gfx_sheet_surface));
-  return;
-}
 
 /* 00449030 auto */
 void __cdecl gfx_load_terrain_sprites(void)
@@ -1330,38 +1069,6 @@ i32 Sprite::get_height()
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl grey_palette_global_init(void)
-
-{
-  grey_palette_static_init();
-  grey_palette_reg_atexit();
-  return;
-}
-
-/* 0046e9ea auto */
-void __cdecl grey_palette_static_init(void)
-
-{
-  ((GamePalette *)((i8 *)&grey_palette_block.grey_palette))->init();
-  return;
-}
-
-/* 0046ea04 auto */
-void __cdecl grey_palette_reg_atexit(void)
-
-{
-  _atexit(grey_palette_atexit_dtor);
-  return;
-}
-
-/* 0046ea21 auto */
-void __cdecl grey_palette_atexit_dtor(void)
-
-{
-  ((GamePalette *)((i8 *)&grey_palette_block.grey_palette))->destroy();
-  return;
-}
 
 /* 0046ea3b auto */
 void __cdecl gfx_build_grey_remap(void)
@@ -2336,39 +2043,6 @@ i32 Sprite::width()
   return width;
 }
 
-/* 004b3ca0 auto */
-void __cdecl font_size16_bold_global_init(void)
-
-{
-  font_size16_bold_static_init();
-  font_size16_bold_reg_atexit();
-  return;
-}
-
-/* 004b3cba auto */
-void __cdecl font_size16_bold_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size16_bold_block.font_size16_bold))->init_styled(0,0x10,1);
-  return;
-}
-
-/* 004b3cda auto */
-void __cdecl font_size16_bold_reg_atexit(void)
-
-{
-  _atexit(font_size16_bold_static_dtor);
-  return;
-}
-
-/* 004b3cf7 auto */
-void __cdecl font_size16_bold_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size16_bold_block.font_size16_bold))->destroy();
-  return;
-}
-
 /* 004b3d11 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -2378,38 +2052,6 @@ void __cdecl font_size16_bold_static_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl font_size20_global_init(void)
-
-{
-  font_size20_static_init();
-  font_size20_reg_atexit();
-  return;
-}
-
-/* 004b3d2b auto */
-void __cdecl font_size20_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size20))->init(0,0x14);
-  return;
-}
-
-/* 004b3d49 auto */
-void __cdecl font_size20_reg_atexit(void)
-
-{
-  _atexit(font_size20_static_dtor);
-  return;
-}
-
-/* 004b3d66 auto */
-void __cdecl font_size20_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size20))->destroy();
-  return;
-}
 
 /* 004b3d80 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -2421,38 +2063,6 @@ void __cdecl font_size20_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl font_size14_global_init(void)
-
-{
-  font_size14_static_init();
-  font_size14_reg_atexit();
-  return;
-}
-
-/* 004b3d9a auto */
-void __cdecl font_size14_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size14))->init(0,0xe);
-  return;
-}
-
-/* 004b3db8 auto */
-void __cdecl font_size14_reg_atexit(void)
-
-{
-  _atexit(font_size14_static_dtor);
-  return;
-}
-
-/* 004b3dd5 auto */
-void __cdecl font_size14_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size14))->destroy();
-  return;
-}
-
 /* 004b3def auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -2462,71 +2072,6 @@ void __cdecl font_size14_static_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl font_size16_global_init(void)
-
-{
-  font_size16_static_init();
-  font_size16_reg_atexit();
-  return;
-}
-
-/* 004b3e09 auto */
-void __cdecl font_size16_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size16))->init(0,0x10);
-  return;
-}
-
-/* 004b3e27 auto */
-void __cdecl font_size16_reg_atexit(void)
-
-{
-  _atexit(font_size16_static_dtor);
-  return;
-}
-
-/* 004b3e44 auto */
-void __cdecl font_size16_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size16))->destroy();
-  return;
-}
-
-/* 004b3e5e auto */
-void __cdecl font_size24_bold_global_init(void)
-
-{
-  font_size24_bold_static_init();
-  font_size24_bold_reg_atexit();
-  return;
-}
-
-/* 004b3e78 auto */
-void __cdecl font_size24_bold_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size24_bold))->init_styled(0,0x18,1);
-  return;
-}
-
-/* 004b3e98 auto */
-void __cdecl font_size24_bold_reg_atexit(void)
-
-{
-  _atexit(font_size24_bold_static_dtor);
-  return;
-}
-
-/* 004b3eb5 auto */
-void __cdecl font_size24_bold_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size24_bold))->destroy();
-  return;
-}
 
 /* 004b3ecf auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -2538,38 +2083,6 @@ void __cdecl font_size24_bold_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl font_size30_global_init(void)
-
-{
-  font_size30_static_init();
-  font_size30_reg_atexit();
-  return;
-}
-
-/* 004b3ee9 auto */
-void __cdecl font_size30_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size30))->init(0,0x1e);
-  return;
-}
-
-/* 004b3f07 auto */
-void __cdecl font_size30_reg_atexit(void)
-
-{
-  _atexit(font_size30_static_dtor);
-  return;
-}
-
-/* 004b3f24 auto */
-void __cdecl font_size30_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size30))->destroy();
-  return;
-}
-
 /* 004b3f3e auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -2580,38 +2093,6 @@ void __cdecl font_size30_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl font_size21_global_init(void)
-
-{
-  font_size21_static_init();
-  font_size21_reg_atexit();
-  return;
-}
-
-/* 004b3f58 auto */
-void __cdecl font_size21_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size21))->init(0,0x15);
-  return;
-}
-
-/* 004b3f76 auto */
-void __cdecl font_size21_reg_atexit(void)
-
-{
-  _atexit(font_size21_static_dtor);
-  return;
-}
-
-/* 004b3f93 auto */
-void __cdecl font_size21_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size21))->destroy();
-  return;
-}
-
 /* 004b3fad auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -2621,38 +2102,6 @@ void __cdecl font_size21_static_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl font_size24_global_init(void)
-
-{
-  font_size24_static_init();
-  font_size24_reg_atexit();
-  return;
-}
-
-/* 004b3fc7 auto */
-void __cdecl font_size24_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&font_size24))->init(0,0x18);
-  return;
-}
-
-/* 004b3fe5 auto */
-void __cdecl font_size24_reg_atexit(void)
-
-{
-  _atexit(font_size24_static_dtor);
-  return;
-}
-
-/* 004b4002 auto */
-void __cdecl font_size24_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&font_size24))->destroy();
-  return;
-}
 
 /* 004bb540 auto */
 i32 Sprite::height()

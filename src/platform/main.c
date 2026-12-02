@@ -14,8 +14,7 @@
 
 void gamedata_init(void);
 int gamedata_check_layout(void);
-extern void (*const civ2_c_inits[])(void);
-extern void (*const civ2_cpp_inits[])(void);
+void game_statics_construct(void);   /* src/auto/statics.cpp */
 int __stdcall win_main(int inst, int prev, int cmdline, int show);   /* WinMain */
 void replay_init(void);
 void resources_init(void);
@@ -261,7 +260,7 @@ static void set_dirs(const char *argv0, const char *gamedir)
 int main(int argc, char **argv)
 {
     const char *scale = getenv("CIV2_SCALE");
-    int i, full = 0;
+    int full = 0;
     char cmdline[1] = "";
 #ifdef CIV2_UNITTEST
     /* The unit tests' runner (tests/unit_run.c): the game's data and
@@ -396,14 +395,11 @@ int main(int argc, char **argv)
     extras_load();
     fixes_load();
     pointer_init(screen_w / 2, screen_h / 2);      /* where the X server puts it */
-    /* The game's static data, then the C and C++ initializers the MSVC
-     * runtime ran before WinMain. */
+    /* The game's static data, then its objects in static data, which the
+     * MSVC runtime's initializers built before WinMain. */
     gamedata_init();
     gamedata_check_layout();
-    for (i = 0; civ2_c_inits[i]; i++)
-        civ2_c_inits[i]();
-    for (i = 0; civ2_cpp_inits[i]; i++)
-        civ2_cpp_inits[i]();
+    game_statics_construct();
 #ifdef CIV2_UNITTEST
     {
         int unit_run_main(int argc, char **argv);

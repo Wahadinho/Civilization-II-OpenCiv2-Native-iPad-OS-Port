@@ -71,6 +71,7 @@ make test-media      # opt-in: the CD's videos and music (harness/media), where 
 make test-sound      # OpenCiv2's own sound effects: with Classic graphics without the game's Sound folder, with HD graphics first (skipped without data/native/sound); then no looping sound (the menus' theme, the diplomacy room's drums) left after the menus, a game loaded, the room closed, and never one loop twice at once; with the Game Options' Music off in CIV2.DAT no menus' theme or opening video's sound, with Sound Effects off too nothing (docs/BUGS.md B41) (tests/sound_loops_test.sh, harness/sound)
 make test-music      # OpenCiv2's own music without the game's Music folder, and the game's own with it
 make test-wonder     # OpenCiv2's own wonder movie (the Pyramids'), picture and sound: with HD graphics first, with Classic graphics without the game's Video folder (skipped without data/native/wonders)
+make test-exit       # the objects in static data destroyed at exit, as when a player quits: four replays ended with exit(0) on the AddressSanitizer build, no memory error (tests/exit_test.sh)
 make unit-record     # record those cases again from the replays (needs the game and run/ref-*)
 ```
 
@@ -116,7 +117,7 @@ installed game (no `civ2.exe`, `RULES.TXT` or `CIV2.DAT`) is a failure, not a pa
    `build_port.py`'s own tests (`tests/test_replay_harness.py`, `tests/test_build_port.py`);
    `make test`.
 2. The builds: `make port`, `make native`, `make web` (without `GAME`, as CI and the release).
-3. `make test-sound`, `test-music`, `test-wonder`, `test-extras`, `test-media`, then
+3. `make test-sound`, `test-music`, `test-wonder`, `test-exit`, `test-extras`, `test-media`, then
    `harness/hd/hd-portraits.sh` (the HD script with expected results).
 4. The browser version's tests (`make web-test`'s, each its own step): unit, setup, net, start,
    smoke, hd, sound, mobile, and perf (advisory only: WARN, never a failure).

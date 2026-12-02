@@ -11,38 +11,6 @@
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl status_window_global_init(void)
-
-{
-  status_window_static_init();
-  status_window_reg_atexit();
-  return;
-}
-
-/* 00568b1a auto */
-void __cdecl status_window_static_init(void)
-
-{
-  ((FrameWindow *)((i8 *)&status_wnd.window))->FrameWindow::construct();
-  return;
-}
-
-/* 00568b34 auto */
-void __cdecl status_window_reg_atexit(void)
-
-{
-  _atexit(status_window_static_dtor);
-  return;
-}
-
-/* 00568b51 auto */
-void __cdecl status_window_static_dtor(void)
-
-{
-  ((FrameWindow *)((i8 *)&status_wnd.window))->FrameWindow::destruct();
-  return;
-}
-
 /* 00568b6b auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -52,38 +20,6 @@ void __cdecl status_window_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl status_info_font_global_init(void)
-
-{
-  status_info_font_static_init();
-  status_info_font_reg_atexit();
-  return;
-}
-
-/* 00568b85 auto */
-void __cdecl status_info_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&status_wnd.info_font))->init_empty();
-  return;
-}
-
-/* 00568b9f auto */
-void __cdecl status_info_font_reg_atexit(void)
-
-{
-  _atexit(status_info_font_static_dtor);
-  return;
-}
-
-/* 00568bbc auto */
-void __cdecl status_info_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&status_wnd.info_font))->destroy();
-  return;
-}
-
 /* 00568bd6 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -92,38 +28,6 @@ void __cdecl status_info_font_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl status_font_global_init(void)
-
-{
-  status_font_static_init();
-  status_font_reg_atexit();
-  return;
-}
-
-/* 00568bf0 auto */
-void __cdecl status_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&status_font_block.status_font))->init_empty();
-  return;
-}
-
-/* 00568c0a auto */
-void __cdecl status_font_reg_atexit(void)
-
-{
-  _atexit(status_font_static_dtor);
-  return;
-}
-
-/* 00568c27 auto */
-void __cdecl status_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&status_font_block.status_font))->destroy();
-  return;
-}
 
 /* 00568c41 auto */
 void __cdecl status_wnd_on_minimize(void)

@@ -714,38 +714,6 @@ i32 __cdecl endian_from_le(i32 value)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl dbg_log_file_global_init(void)
-
-{
-  dbg_log_file_static_init();
-  dbg_log_file_reg_atexit();
-  return;
-}
-
-/* 005d220a auto */
-void __cdecl dbg_log_file_static_init(void)
-
-{
-  dbg_log_file_ctor(((i8 *)&default_draw_font_obj_block.dbg_log_file));
-  return;
-}
-
-/* 005d2224 auto */
-void __cdecl dbg_log_file_reg_atexit(void)
-
-{
-  _atexit(dbg_log_file_atexit_dtor);
-  return;
-}
-
-/* 005d2241 auto */
-void __cdecl dbg_log_file_atexit_dtor(void)
-
-{
-  dbg_log_close();
-  return;
-}
-
 /* 005d225b auto */
 i8 __cdecl dbg_log(const char *text)
 
@@ -864,38 +832,6 @@ i8 __thiscall dbg_log_write(void *self,const char *text)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl err_report_ctx_global_init(void)
-
-{
-  err_report_ctx_static_init();
-  err_report_ctx_reg_atexit();
-  return;
-}
-
-/* 005dae1a auto */
-void __cdecl err_report_ctx_static_init(void)
-
-{
-  new (&err_report_ctx_block.err_report_ctx, GameNewAt()) ErrorContext;
-  return;
-}
-
-/* 005dae34 auto */
-void __cdecl err_report_ctx_reg_atexit(void)
-
-{
-  _atexit(err_report_ctx_atexit_dtor);
-  return;
-}
-
-/* 005dae51 auto */
-void __cdecl err_report_ctx_atexit_dtor(void)
-
-{
-  ((ErrorContext *)((i8 *)&err_report_ctx_block.err_report_ctx))->~ErrorContext();
-  return;
-}
 
 /* 005dae6b auto */
 void ErrorContext::report(i32 code,const char *text,const char *file,i32 line)

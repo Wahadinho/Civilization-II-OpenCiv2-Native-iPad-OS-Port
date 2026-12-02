@@ -1317,38 +1317,6 @@ void PediaWindow::show_id_list(i32 count,const i32 *ids)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl pedia_window_global_init(void)
-
-{
-  pedia_window_static_init();
-  pedia_window_reg_atexit();
-  return;
-}
-
-/* 004f3f9a auto */
-void __cdecl pedia_window_static_init(void)
-
-{
-  new (&pedia_wnd.window, GameNewAt()) PediaWindow;
-  return;
-}
-
-/* 004f3fb4 auto */
-void __cdecl pedia_window_reg_atexit(void)
-
-{
-  _atexit(pedia_window_static_dtor);
-  return;
-}
-
-/* 004f3fd1 auto */
-void __cdecl pedia_window_static_dtor(void)
-
-{
-  ((PediaWindow *)((i8 *)&pedia_wnd.window))->~PediaWindow();
-  return;
-}
-
 /* 004f3feb auto */
 PediaWindow::PediaWindow()
 
@@ -3507,39 +3475,6 @@ void PediaWindow::init_government_list(RECT *unused_arg)
   return;
 }
 
-/* 005190d0 auto */
-void __cdecl notice_dlg_global_init(void)
-
-{
-  notice_dlg_static_init();
-  notice_dlg_reg_atexit();
-  return;
-}
-
-/* 005190ea auto */
-void __cdecl notice_dlg_static_init(void)
-
-{
-  new (&game_section_dialog_block.game_section_dialog, GameNewAt()) Dialog(0x4000);
-  return;
-}
-
-/* 00519109 auto */
-void __cdecl notice_dlg_reg_atexit(void)
-
-{
-  _atexit(notice_dlg_static_dtor);
-  return;
-}
-
-/* 00519126 auto */
-void __cdecl notice_dlg_static_dtor(void)
-
-{
-  ((Dialog *)((i8 *)&game_section_dialog_block.game_section_dialog))->~Dialog();
-  return;
-}
-
 /* 005261a0 auto */
 void PediaWindow::init_wonder_list(RECT *unused_arg)
 
@@ -4501,38 +4436,6 @@ void PediaWindow::draw_tree_stub(i32 x,int y)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl shared_palette_global_init(void)
-
-{
-  shared_palette_static_init();
-  shared_palette_reg_atexit();
-  return;
-}
-
-/* 005680ba auto */
-void __cdecl shared_palette_static_init(void)
-
-{
-  ((GamePalette *)((i8 *)&art_palette))->init();
-  return;
-}
-
-/* 005680d4 auto */
-void __cdecl shared_palette_reg_atexit(void)
-
-{
-  _atexit(shared_palette_static_dtor);
-  return;
-}
-
-/* 005680f1 auto */
-void __cdecl shared_palette_static_dtor(void)
-
-{
-  ((GamePalette *)((i8 *)&art_palette))->destroy();
-  return;
-}
 
 /* 00599a20 auto */
 void PediaWindow::init_improvement_list(RECT *unused_arg)

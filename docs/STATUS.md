@@ -583,9 +583,11 @@ message by message and clock event by clock event.
   gone: 228 -> 110); a heap object is `game_new<T>(args)` (scoped.h: the
   game's operator_new, the constructor only if it succeeded, as MSVC's
   `new`), freed by its scalar_destruct, which runs the destructor; an object
-  in static data is still built by the original's start-up initializer and
-  destroyed by its atexit function, now by placement new and an explicit
-  `~T()` call, so nothing runs at another time (no object file has a C++
+  in static data is still built in the original's start-up order and
+  destroyed at exit in the reverse order (src/auto/statics.cpp, which since
+  2026-12-02 holds what the 135 start-up functions and their constructor,
+  atexit and destructor functions did: 530 functions), by placement new and
+  an explicit `~T()` call, so nothing runs at another time (no object file has a C++
   dynamic initializer or `__cxa_atexit` registration but lang.cpp's, as
   before); a member that a constructor builds between other calls stays a
   variant member built the same way.  Where a destructor's members and
@@ -979,7 +981,7 @@ message by message and clock event by clock event.
   paths (XD_InitializeModem/Serial/SocketsIPXSPX, XD_ShutdownModem/TEN,
   XD_LobbySendMessage: the library's, dropped; the game offers none of them
   but in replays), the oversized-message
-  callback (no message comes near the limit), the atexit destructors;
+  callback (no message comes near the limit);
   dragging a window by its caption (our panels are fixed unless
   CIV2_CLASSIC=1); offers of cities and war declarations (the test's only
   city to give is a capital, and its civilizations meet no third one);

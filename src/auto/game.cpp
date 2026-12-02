@@ -789,38 +789,6 @@ i32 __cdecl game_profile_popup(int is_join)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl tutorial_icon_sprite_global_init(void)
-
-{
-  tutorial_icon_sprite_static_init();
-  tutorial_icon_sprite_reg_atexit();
-  return;
-}
-
-/* 00448e00 auto */
-void __cdecl tutorial_icon_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&tutorial_icon_sprite_block.tutorial_icon_sprite));
-  return;
-}
-
-/* 00448e1a auto */
-void __cdecl tutorial_icon_sprite_reg_atexit(void)
-
-{
-  _atexit(tutorial_icon_sprite_static_dtor);
-  return;
-}
-
-/* 00448e37 auto */
-void __cdecl tutorial_icon_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&tutorial_icon_sprite_block.tutorial_icon_sprite));
-  return;
-}
-
 /* 00453f90 auto */
 void __cdecl registry_load_default_language(void)
 
@@ -918,38 +886,6 @@ i8 * __cdecl registry_read_value(const char *key_path,const char *value_name,DWO
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl main_frame_wnd_global_init(void)
-
-{
-  main_frame_wnd_static_init();
-  main_frame_wnd_reg_atexit();
-  return;
-}
-
-/* 0046763a auto */
-void __cdecl main_frame_wnd_static_init(void)
-
-{
-  main_frame_wnd_block.main_frame_wnd.ModalMenuWindow::construct();
-  return;
-}
-
-/* 00467654 auto */
-void __cdecl main_frame_wnd_reg_atexit(void)
-
-{
-  _atexit(main_frame_wnd_atexit_dtor);
-  return;
-}
-
-/* 00467671 auto */
-void __cdecl main_frame_wnd_atexit_dtor(void)
-
-{
-  main_frame_wnd_block.main_frame_wnd.ModalMenuWindow::destruct();
-  return;
-}
 
 /* 0046da40 auto */
 void __cdecl intro_play_opening_video(void)
@@ -1080,38 +1016,6 @@ void __cdecl intro_video_on_click(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl scenario_title_surface_global_init(void)
-
-{
-  scenario_title_surface_static_init();
-  scenario_title_surface_reg_atexit();
-  return;
-}
-
-/* 00472f2a auto */
-void __cdecl scenario_title_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&scenario_title_surface_block.scenario_title_surface));
-  return;
-}
-
-/* 00472f44 auto */
-void __cdecl scenario_title_surface_reg_atexit(void)
-
-{
-  _atexit(scenario_title_surface_atexit_dtor);
-  return;
-}
-
-/* 00472f61 auto */
-void __cdecl scenario_title_surface_atexit_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&scenario_title_surface_block.scenario_title_surface));
-  return;
-}
 
 /* 0048237d auto */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -3687,39 +3591,6 @@ void __cdecl game_init_new(void)
   return;
 }
 
-/* 004e0140 auto */
-void __cdecl main_menu_global_init(void)
-
-{
-  main_menu_static_init();
-  main_menu_reg_atexit();
-  return;
-}
-
-/* 004e015a auto */
-void __cdecl main_menu_static_init(void)
-
-{
-  ((GameMenu *)((i8 *)&main_menu_block.main_menu))->construct(0x1000);
-  return;
-}
-
-/* 004e0179 auto */
-void __cdecl main_menu_reg_atexit(void)
-
-{
-  _atexit(main_menu_static_dtor);
-  return;
-}
-
-/* 004e0196 auto */
-void __cdecl main_menu_static_dtor(void)
-
-{
-  ((GameMenu *)((i8 *)&main_menu_block.main_menu))->destruct();
-  return;
-}
-
 /* (port) A game is being played: it has units or cities.  The intro, the
    main menu and a new game's set-up have none (the main loop clears both
    before its menu). */
@@ -3833,38 +3704,6 @@ void __cdecl game_quit_or_retire(int retire)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl game_palette_global_init(void)
-
-{
-  game_palette_static_init();
-  game_palette_reg_atexit();
-  return;
-}
-
-/* 004fa1da auto */
-void __cdecl game_palette_static_init(void)
-
-{
-  ((GamePalette *)((i8 *)&game_palette_block.game_palette))->init();
-  return;
-}
-
-/* 004fa1f4 auto */
-void __cdecl game_palette_reg_atexit(void)
-
-{
-  _atexit(game_palette_atexit_dtor);
-  return;
-}
-
-/* 004fa211 auto */
-void __cdecl game_palette_atexit_dtor(void)
-
-{
-  ((GamePalette *)((i8 *)&game_palette_block.game_palette))->destroy();
-  return;
-}
-
 /* 0056b810: written by hand in src/game/regargs.cpp */
 
 /* 005899f0 auto */
@@ -3875,38 +3714,6 @@ void __cdecl game_palette_atexit_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl main_frame_bg_surface_global_init(void)
-
-{
-  main_frame_bg_surface_init();
-  main_frame_bg_surface_atexit();
-  return;
-}
-
-/* 00589a0a auto */
-void __cdecl main_frame_bg_surface_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&main_frame_bg_surface_block.main_frame_bg_surface));
-  return;
-}
-
-/* 00589a24 auto */
-void __cdecl main_frame_bg_surface_atexit(void)
-
-{
-  _atexit(main_frame_bg_surface_static_dtor);
-  return;
-}
-
-/* 00589a41 auto */
-void __cdecl main_frame_bg_surface_static_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&main_frame_bg_surface_block.main_frame_bg_surface));
-  return;
-}
 
 /* 00589a5b auto */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

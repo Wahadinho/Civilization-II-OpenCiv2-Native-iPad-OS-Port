@@ -638,38 +638,6 @@ void Button::enable()
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl scrollbar_66c728_global_init(void)
-
-{
-  scrollbar_66c728_static_init();
-  scrollbar_66c728_reg_atexit();
-  return;
-}
-
-/* 00479dc2 auto */
-void __cdecl scrollbar_66c728_static_init(void)
-
-{
-  ((Scrollbar *)((i8 *)&static_scrollbar_1))->construct();
-  return;
-}
-
-/* 00479ddc auto */
-void __cdecl scrollbar_66c728_reg_atexit(void)
-
-{
-  _atexit(scrollbar_66c728_atexit_dtor);
-  return;
-}
-
-/* 00479df9 auto */
-void __cdecl scrollbar_66c728_atexit_dtor(void)
-
-{
-  ((Scrollbar *)((i8 *)&static_scrollbar_1))->destruct();
-  return;
-}
-
 /* 00479e13 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -678,38 +646,6 @@ void __cdecl scrollbar_66c728_atexit_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl scrollbar_66c768_global_init(void)
-
-{
-  scrollbar_66c768_static_init();
-  scrollbar_66c768_reg_atexit();
-  return;
-}
-
-/* 00479e2d auto */
-void __cdecl scrollbar_66c768_static_init(void)
-
-{
-  ((Scrollbar *)((i8 *)&static_scrollbar_2))->construct();
-  return;
-}
-
-/* 00479e47 auto */
-void __cdecl scrollbar_66c768_reg_atexit(void)
-
-{
-  _atexit(scrollbar_66c768_atexit_dtor);
-  return;
-}
-
-/* 00479e64 auto */
-void __cdecl scrollbar_66c768_atexit_dtor(void)
-
-{
-  ((Scrollbar *)((i8 *)&static_scrollbar_2))->destruct();
-  return;
-}
 
 /* 00492ab0 auto */
 i32 EditControl::get_sel_end()

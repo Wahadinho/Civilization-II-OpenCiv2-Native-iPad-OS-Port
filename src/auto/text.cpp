@@ -374,22 +374,6 @@ i32 __cdecl text_set_label_arg(i32 index,i32 label_id)
   return result;
 }
 
-/* 004289e0 auto */
-void __cdecl strpool_block_global_init(void)
-
-{
-  strpool_block_static_init();
-  return;
-}
-
-/* 004289f5 auto */
-void __cdecl strpool_block_static_init(void)
-
-{
-  ((MemBlock *)((i8 *)&strpool_block_block.strpool_block))->construct();
-  return;
-}
-
 /* 00428a0f auto */
 void __cdecl strpool_init(uint pool_size)
 
@@ -1581,22 +1565,6 @@ void __cdecl str_trim(char *str)
   }
   crt_strcpy(buf,start);
   crt_strcpy((char *)((void *)str),(const char *)((void *)buf));
-  return;
-}
-
-/* 004db210 auto */
-void __cdecl text_section_index_global_init(void)
-
-{
-  text_section_index_static_init();
-  return;
-}
-
-/* 004db225 auto */
-void __cdecl text_section_index_static_init(void)
-
-{
-  ((MemBlock *)((i8 *)&text_section_index_pool_block.text_section_index_pool))->construct();
   return;
 }
 

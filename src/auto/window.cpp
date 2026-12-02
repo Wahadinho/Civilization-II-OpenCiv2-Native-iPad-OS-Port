@@ -967,38 +967,6 @@ i32 __cdecl dlg_game_txt_with_unit(const char *section,int unit)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl caption_close_button_sprite_global_init(void)
-
-{
-  caption_close_button_sprite_static_init();
-  caption_close_button_sprite_reg_atexit();
-  return;
-}
-
-/* 00447c56 auto */
-void __cdecl caption_close_button_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&caption_close_button_sprite_block.caption_close_button_sprite));
-  return;
-}
-
-/* 00447c70 auto */
-void __cdecl caption_close_button_sprite_reg_atexit(void)
-
-{
-  _atexit(caption_close_button_sprite_atexit_dtor);
-  return;
-}
-
-/* 00447c8d auto */
-void __cdecl caption_close_button_sprite_atexit_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&caption_close_button_sprite_block.caption_close_button_sprite));
-  return;
-}
-
 /* 00447ca7 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -1007,38 +975,6 @@ void __cdecl caption_close_button_sprite_atexit_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl caption_zoom_out_sprite_global_init(void)
-
-{
-  caption_zoom_out_sprite_static_init();
-  caption_zoom_out_sprite_reg_atexit();
-  return;
-}
-
-/* 00447cc1 auto */
-void __cdecl caption_zoom_out_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&caption_zoom_out_sprite));
-  return;
-}
-
-/* 00447cdb auto */
-void __cdecl caption_zoom_out_sprite_reg_atexit(void)
-
-{
-  _atexit(caption_zoom_out_sprite_atexit_dtor);
-  return;
-}
-
-/* 00447cf8 auto */
-void __cdecl caption_zoom_out_sprite_atexit_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&caption_zoom_out_sprite));
-  return;
-}
 
 /* 00447d12 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -1049,38 +985,6 @@ void __cdecl caption_zoom_out_sprite_atexit_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl caption_zoom_out_btn_sprite_global_init(void)
-
-{
-  caption_zoom_out_btn_sprite_static_init();
-  caption_zoom_out_btn_sprite_reg_atexit();
-  return;
-}
-
-/* 00447d2c auto */
-void __cdecl caption_zoom_out_btn_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&caption_zoom_out_button_sprite_block.caption_zoom_out_button_sprite));
-  return;
-}
-
-/* 00447d46 auto */
-void __cdecl caption_zoom_out_btn_sprite_reg_atexit(void)
-
-{
-  _atexit(caption_zoom_out_btn_sprite_atexit_dtor);
-  return;
-}
-
-/* 00447d63 auto */
-void __cdecl caption_zoom_out_btn_sprite_atexit_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&caption_zoom_out_button_sprite_block.caption_zoom_out_button_sprite));
-  return;
-}
-
 /* 00447d7d auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -1089,38 +993,6 @@ void __cdecl caption_zoom_out_btn_sprite_atexit_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl caption_view_mode_btn_sprite_global_init(void)
-
-{
-  caption_view_mode_btn_sprite_static_init();
-  caption_view_mode_btn_sprite_reg_atexit();
-  return;
-}
-
-/* 00447d97 auto */
-void __cdecl caption_view_mode_btn_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&caption_view_mode_button_sprite));
-  return;
-}
-
-/* 00447db1 auto */
-void __cdecl caption_view_mode_btn_sprite_reg_atexit(void)
-
-{
-  _atexit(caption_view_mode_button_sprite_static_dtor);
-  return;
-}
-
-/* 00447dce auto */
-void __cdecl caption_view_mode_button_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&caption_view_mode_button_sprite));
-  return;
-}
 
 /* 00447de8 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -1131,38 +1003,6 @@ void __cdecl caption_view_mode_button_sprite_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl scroll_up_button_sprite_global_init(void)
-
-{
-  scroll_up_button_sprite_static_init();
-  scroll_up_button_sprite_reg_atexit();
-  return;
-}
-
-/* 00447e02 auto */
-void __cdecl scroll_up_button_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&scroll_up_button_sprite));
-  return;
-}
-
-/* 00447e1c auto */
-void __cdecl scroll_up_button_sprite_reg_atexit(void)
-
-{
-  _atexit(scroll_up_button_sprite_static_dtor);
-  return;
-}
-
-/* 00447e39 auto */
-void __cdecl scroll_up_button_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&scroll_up_button_sprite));
-  return;
-}
-
 /* 00448d7b auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -1171,38 +1011,6 @@ void __cdecl scroll_up_button_sprite_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl popup_info_icon_sprite_global_init(void)
-
-{
-  popup_info_icon_sprite_static_init();
-  popup_info_icon_sprite_reg_atexit();
-  return;
-}
-
-/* 00448d95 auto */
-void __cdecl popup_info_icon_sprite_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&popup_info_icon_sprite));
-  return;
-}
-
-/* 00448daf auto */
-void __cdecl popup_info_icon_sprite_reg_atexit(void)
-
-{
-  _atexit(popup_info_icon_sprite_static_dtor);
-  return;
-}
-
-/* 00448dcc auto */
-void __cdecl popup_info_icon_sprite_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&popup_info_icon_sprite));
-  return;
-}
 
 /* 00448e51 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -1213,38 +1021,6 @@ void __cdecl popup_info_icon_sprite_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl window_border_tile_surface_global_init(void)
-
-{
-  window_border_tile_surface_static_init();
-  window_border_tile_surface_reg_atexit();
-  return;
-}
-
-/* 00448e6b auto */
-void __cdecl window_border_tile_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&window_border_tile_surface));
-  return;
-}
-
-/* 00448e85 auto */
-void __cdecl window_border_tile_surface_reg_atexit(void)
-
-{
-  _atexit(window_border_tile_surface_static_dtor);
-  return;
-}
-
-/* 00448ea2 auto */
-void __cdecl window_border_tile_surface_static_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&window_border_tile_surface));
-  return;
-}
-
 /* 00448ebc auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E26
@@ -1253,38 +1029,6 @@ void __cdecl window_border_tile_surface_static_dtor(void)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl panel_texture_surface_global_init(void)
-
-{
-  panel_texture_surface_static_init();
-  panel_texture_surface_reg_atexit();
-  return;
-}
-
-/* 00448ed6 auto */
-void __cdecl panel_texture_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&panel_texture_surface));
-  return;
-}
-
-/* 00448ef0 auto */
-void __cdecl panel_texture_surface_reg_atexit(void)
-
-{
-  _atexit(panel_texture_surface_static_dtor);
-  return;
-}
-
-/* 00448f0d auto */
-void __cdecl panel_texture_surface_static_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&panel_texture_surface));
-  return;
-}
 
 /* 0044c5a0 auto */
 SurfaceWindow *SurfaceWindow::construct()
@@ -1576,38 +1320,6 @@ WndKeyFn WndHandlers::set_keydown_pre_handler(WndKeyFn handler)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl menu_handle_654fd4_global_init(void)
-
-{
-  menu_handle_654fd4_static_init();
-  menu_handle_654fd4_reg_atexit();
-  return;
-}
-
-/* 004676a5 auto */
-void __cdecl menu_handle_654fd4_static_init(void)
-
-{
-  ((GameMenu *)((i8 *)&civ_saved_cursor_x_block.secondary_menu_handle))->handle_construct();
-  return;
-}
-
-/* 004676bf auto */
-void __cdecl menu_handle_654fd4_reg_atexit(void)
-
-{
-  _atexit(menu_handle_654fd4_atexit_dtor);
-  return;
-}
-
-/* 004676dc auto */
-void __cdecl menu_handle_654fd4_atexit_dtor(void)
-
-{
-  ((GameMenu *)((i8 *)&civ_saved_cursor_x_block.secondary_menu_handle))->handle_destruct();
-  return;
-}
 
 /* 0046e287 auto */
 void __cdecl ui_delay_ticks(int ticks)
@@ -2425,38 +2137,6 @@ i32 __cdecl popup_debug_ex(const char *section,i32 arg2,i32 arg3)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl caption_font_global_init(void)
-
-{
-  caption_font_static_init();
-  caption_font_reg_atexit();
-  return;
-}
-
-/* 00551eba auto */
-void __cdecl caption_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&caption_font_block.caption_font))->init(0,0x10);
-  return;
-}
-
-/* 00551ed8 auto */
-void __cdecl caption_font_reg_atexit(void)
-
-{
-  _atexit(caption_font_static_dtor);
-  return;
-}
-
-/* 00551ef5 auto */
-void __cdecl caption_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&caption_font_block.caption_font))->destroy();
-  return;
-}
-
 /* 00551f0f auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -2467,38 +2147,6 @@ void __cdecl caption_font_static_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl caption_small_font_global_init(void)
-
-{
-  caption_small_font_static_init();
-  caption_small_font_reg_atexit();
-  return;
-}
-
-/* 00551f29 auto */
-void __cdecl caption_small_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&caption_small_font_block.caption_small_font))->init(0,10);
-  return;
-}
-
-/* 00551f47 auto */
-void __cdecl caption_small_font_reg_atexit(void)
-
-{
-  _atexit(caption_small_font_static_dtor);
-  return;
-}
-
-/* 00551f64 auto */
-void __cdecl caption_small_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&caption_small_font_block.caption_small_font))->destroy();
-  return;
-}
-
 /* 00551f7e auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -2508,38 +2156,6 @@ void __cdecl caption_small_font_static_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl ui_text_font_global_init(void)
-
-{
-  ui_text_font_static_init();
-  ui_text_font_reg_atexit();
-  return;
-}
-
-/* 00551f98 auto */
-void __cdecl ui_text_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&ui_text_font))->init(0,0x10);
-  return;
-}
-
-/* 00551fb6 auto */
-void __cdecl ui_text_font_reg_atexit(void)
-
-{
-  _atexit(ui_text_font_static_dtor);
-  return;
-}
-
-/* 00551fd3 auto */
-void __cdecl ui_text_font_static_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&ui_text_font))->destroy();
-  return;
-}
 
 /* 00551fed auto */
 void __cdecl ui_init_screen_metrics(void)
@@ -3096,38 +2712,6 @@ WndNotifyFn WndHandlers::set_drag_end_callback(WndNotifyFn callback)
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl frame_texture_surface_global_init(void)
-
-{
-  frame_texture_surface_static_init();
-  frame_texture_surface_reg_atexit();
-  return;
-}
-
-/* 00568125 auto */
-void __cdecl frame_texture_surface_static_init(void)
-
-{
-  surface_ctor((DibSurface *)((i8 *)&frame_texture_surface_block.frame_texture_surface));
-  return;
-}
-
-/* 0056813f auto */
-void __cdecl frame_texture_surface_reg_atexit(void)
-
-{
-  _atexit(frame_texture_surface_static_dtor);
-  return;
-}
-
-/* 0056815c auto */
-void __cdecl frame_texture_surface_static_dtor(void)
-
-{
-  surface_dtor((DibSurface *)((i8 *)&frame_texture_surface_block.frame_texture_surface));
-  return;
-}
 
 /* 005681c9 auto */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -5414,38 +4998,6 @@ u8 Wnd::keyboard_nav_enabled()
     _$E354
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl default_draw_font_static_init(void)
-
-{
-  default_draw_font_ctor();
-  default_draw_font_reg_dtor();
-  return;
-}
-
-/* 005cbeea auto */
-void __cdecl default_draw_font_ctor(void)
-
-{
-  ((GameFont *)((i32 *)&default_draw_font_obj_block.default_draw_font_obj))->init_empty();
-  return;
-}
-
-/* 005cbf04 auto */
-void __cdecl default_draw_font_reg_dtor(void)
-
-{
-  _atexit(default_draw_font_static_dtor);
-  return;
-}
-
-/* 005cbf21 auto */
-void __cdecl default_draw_font_static_dtor(void)
-
-{
-  ((GameFont *)((i32 *)&default_draw_font_obj_block.default_draw_font_obj))->destroy();
-  return;
-}
 
 /* 005d2550 auto */
 void __cdecl ui_set_ctrl_text_color(i32 color_index)

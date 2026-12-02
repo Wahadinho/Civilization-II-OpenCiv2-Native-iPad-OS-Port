@@ -11,38 +11,6 @@
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl unit_sound_editor_global_init(void)
-
-{
-  unit_sound_editor_static_init();
-  unit_sound_editor_reg_atexit();
-  return;
-}
-
-/* 0058a5ca auto */
-void __cdecl unit_sound_editor_static_init(void)
-
-{
-  ((FrameWindow *)((i8 *)&unit_sound_editor.window))->FrameWindow::construct();
-  return;
-}
-
-/* 0058a5e4 auto */
-void __cdecl unit_sound_editor_reg_atexit(void)
-
-{
-  _atexit(unit_sound_editor_static_dtor);
-  return;
-}
-
-/* 0058a601 auto */
-void __cdecl unit_sound_editor_static_dtor(void)
-
-{
-  ((FrameWindow *)((i8 *)&unit_sound_editor.window))->FrameWindow::destruct();
-  return;
-}
-
 /* 0058a61b auto */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

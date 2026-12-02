@@ -3,39 +3,6 @@
 #include "auto_common.h"
 #include "hd_game.h"
 
-/* 0059d190 auto */
-void __cdecl dialog_text_font_global_init(void)
-
-{
-  dialog_text_font_static_init();
-  dialog_text_font_reg_atexit();
-  return;
-}
-
-/* 0059d1aa auto */
-void __cdecl dialog_text_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_text_font_obj_block.dialog_text_font_obj))->init_styled(0,0x10,1);
-  return;
-}
-
-/* 0059d1ca auto */
-void __cdecl dialog_text_font_reg_atexit(void)
-
-{
-  _atexit(dialog_text_font_atexit_dtor);
-  return;
-}
-
-/* 0059d1e7 auto */
-void __cdecl dialog_text_font_atexit_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_text_font_obj_block.dialog_text_font_obj))->destroy();
-  return;
-}
-
 /* 0059d201 auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -45,38 +12,6 @@ void __cdecl dialog_text_font_atexit_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl dialog_title_font_global_init(void)
-
-{
-  dialog_title_font_static_init();
-  dialog_title_font_reg_atexit();
-  return;
-}
-
-/* 0059d21b auto */
-void __cdecl dialog_title_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_title_font_obj_block.dialog_title_font_obj))->init(0,0x10);
-  return;
-}
-
-/* 0059d239 auto */
-void __cdecl dialog_title_font_reg_atexit(void)
-
-{
-  _atexit(dialog_title_font_atexit_dtor);
-  return;
-}
-
-/* 0059d256 auto */
-void __cdecl dialog_title_font_atexit_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_title_font_obj_block.dialog_title_font_obj))->destroy();
-  return;
-}
 
 /* 0059d270 auto */
 /* Library Function - Multiple Matches With Different Base Names
@@ -88,38 +23,6 @@ void __cdecl dialog_title_font_atexit_dtor(void)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl dialog_list_font_global_init(void)
-
-{
-  dialog_list_font_static_init();
-  dialog_list_font_reg_atexit();
-  return;
-}
-
-/* 0059d28a auto */
-void __cdecl dialog_list_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_list_font_obj))->init(1,0xe);
-  return;
-}
-
-/* 0059d2a8 auto */
-void __cdecl dialog_list_font_reg_atexit(void)
-
-{
-  _atexit(dialog_list_font_atexit_dtor);
-  return;
-}
-
-/* 0059d2c5 auto */
-void __cdecl dialog_list_font_atexit_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_list_font_obj))->destroy();
-  return;
-}
-
 /* 0059d2df auto */
 /* Library Function - Multiple Matches With Different Base Names
     _$E41
@@ -129,54 +32,6 @@ void __cdecl dialog_list_font_atexit_dtor(void)
      6 names - too many to list
    
    Library: Visual Studio 1998 Debug */
-
-void __cdecl dialog_plain_font_global_init(void)
-
-{
-  dialog_plain_font_static_init();
-  dialog_plain_font_reg_atexit();
-  return;
-}
-
-/* 0059d2f9 auto */
-void __cdecl dialog_plain_font_static_init(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_plain_font_obj_block.dialog_plain_font_obj))->init(0,0x10);
-  return;
-}
-
-/* 0059d317 auto */
-void __cdecl dialog_plain_font_reg_atexit(void)
-
-{
-  _atexit(dialog_plain_font_atexit_dtor);
-  return;
-}
-
-/* 0059d334 auto */
-void __cdecl dialog_plain_font_atexit_dtor(void)
-
-{
-  ((GameFont *)((i8 *)&dialog_plain_font_obj_block.dialog_plain_font_obj))->destroy();
-  return;
-}
-
-/* 0059d34e auto */
-void __cdecl active_dialog_global_init(void)
-
-{
-  active_dialog_static_init();
-  return;
-}
-
-/* 0059d363 auto */
-void __cdecl active_dialog_static_init(void)
-
-{
-  dialog_state.active = (Dialog *)dlg_style.stack[0];
-  return;
-}
 
 /* 0059d37d auto */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

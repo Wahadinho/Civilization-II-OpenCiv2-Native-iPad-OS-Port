@@ -2343,38 +2343,6 @@ void __cdecl net_unlock_map(int civ,int wait_reply)
    
    Library: Visual Studio 1998 Debug */
 
-void __cdecl net_session_global_init(void)
-
-{
-  net_session_static_init();
-  net_session_reg_atexit();
-  return;
-}
-
-/* 0059a86a auto */
-void __cdecl net_session_static_init(void)
-
-{
-  net.construct();
-  return;
-}
-
-/* 0059a884 auto */
-void __cdecl net_session_reg_atexit(void)
-
-{
-  _atexit(net_session_static_dtor);
-  return;
-}
-
-/* 0059a8a1 auto */
-void __cdecl net_session_static_dtor(void)
-
-{
-  net.destruct();
-  return;
-}
-
 /* 0059a8bb auto */
 NetSession *NetSession::construct()
 

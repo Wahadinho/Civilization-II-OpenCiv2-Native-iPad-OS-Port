@@ -3,47 +3,6 @@
 #include "auto_common.h"
 #include "hd_game.h"
 
-/* 00448cc0 auto */
-void __cdecl diplo_status_icons_global_init(void)
-
-{
-  diplo_status_icons_static_init();
-  diplo_status_icons_reg_atexit();
-  return;
-}
-
-/* 00448cda auto */
-void __cdecl diplo_status_icons_static_init(void)
-
-{
-  sprite_init((Sprite *)((i8 *)&ceasefire_icon_sprite));
-  sprite_init((Sprite *)((i8 *)&peace_treaty_icon_sprite_block.peace_treaty_icon_sprite));
-  sprite_init((Sprite *)((i8 *)&war_icon_sprite_block.war_icon_sprite));
-  sprite_init((Sprite *)((i8 *)&signal_allied_icon_sprite));
-  sprite_init((Sprite *)((i8 *)&diplo_popup_portrait_sprite));
-  return;
-}
-
-/* 00448d1c auto */
-void __cdecl diplo_status_icons_reg_atexit(void)
-
-{
-  _atexit(diplo_status_icons_static_dtor);
-  return;
-}
-
-/* 00448d39 auto */
-void __cdecl diplo_status_icons_static_dtor(void)
-
-{
-  sprite_destroy((Sprite *)((i8 *)&diplo_popup_portrait_sprite));
-  sprite_destroy((Sprite *)((i8 *)&signal_allied_icon_sprite));
-  sprite_destroy((Sprite *)((i8 *)&war_icon_sprite_block.war_icon_sprite));
-  sprite_destroy((Sprite *)((i8 *)&peace_treaty_icon_sprite_block.peace_treaty_icon_sprite));
-  sprite_destroy((Sprite *)((i8 *)&ceasefire_icon_sprite));
-  return;
-}
-
 /* 00456f8b auto */
 int __cdecl diplo_patience_limit(int civ2,int civ)
 

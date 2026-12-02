@@ -121,7 +121,7 @@ graphics (above).  Without the art too the game does not start: it says what is 
 | `Sound\*.WAV` (78) | the sound effects (below) | replaced: OpenCiv2's own (`data/native/sound`) |
 | `Music\Track02`-`12.wav` (11) | the CD's music | replaced: OpenCiv2's own (`data/native/music`, below) |
 | `Video\*.AVI` (37), `KINGS\*.AVI` (21), `LOSER.AVI` | the opening, the High Council, the wonders, the launch, the heralds, the defeat | out of scope: the game runs without them; with HD graphics a tribe's herald of OpenCiv2's own plays without `KINGS` (the Russians': `data/native/heralds`, made by `make own-assets`; [HD-GRAPHICS.md](HD-GRAPHICS.md), *Your own heralds*); a wonder's movie of OpenCiv2's own plays without `Video` (the Pyramids': `data/native/wonders`; *Wonder movies* below) |
-| `SCENARIO\`, `*.SCN`, `*.MP`, `ROME.TXT`, `WWII.TXT`, `ALEXANDR.TXT` | scenarios and premade maps | out of scope |
+| `SCENARIO\`, `*.SCN`, `*.MP`, `ROME.TXT`, `WWII.TXT`, `ALEXANDR.TXT` | scenarios and premade maps | scenarios out of scope; premade maps: OpenCiv2 carries ten of Freeciv's (`data/native/maps`; [EXTRAS.md](EXTRAS.md), *Premade worlds*) |
 | `CIV2FANW.TXT`, `CIV2FAQ.TXT`, `PATCH.TXT`, `README.TXT`, `Readmev13.txt`, `LEADERS.TXT`, `MISC.TXT`, `SC.TXT`, `TUTORIAL.SAV`, `Civ2Map.exe`, `Uninst.isu`, `Vfwfix.reg`, `smeds.log`, `XDaemon.log`, `EReg\` (8 files) | read by no part of the game (documents, the installer, the map editor's program, logs, registration) | droppable |
 
 ## The pictures made from the art

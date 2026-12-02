@@ -117,7 +117,7 @@ hd-art:                       ## the HD graphics' art in data/native/hd from the
 # openciv2/openciv2-assets pinned in data/own-assets.json (OWN_ASSETS above;
 # fetched once, about 55 MB, and copied; FORCE=1: made again, whatever is
 # there or in the cache).
-own-assets:                   ## OpenCiv2's own music, sound effects, heralds, leaders' portraits and wonder movies in data/native/music, sound, heralds, portraits, wonders, fetched from the pinned commit of openciv2/openciv2-assets and copied (tools/build_own_assets.py; at once when up to date)
+own-assets:                   ## OpenCiv2's own music, sound effects, heralds, leaders' portraits and wonder movies in data/native/music, sound, heralds, portraits, wonders, fetched from the pinned commit of openciv2/openciv2-assets and copied (tools/build_own_assets.py; at once when up to date); then Freeciv's maps as premade worlds in data/native/maps (tools/freeciv_maps.py, data/freeciv-maps.json)
 	python3 tools/build_own_assets.py $(if $(FORCE),--force)
 
 images:                       ## build the Docker images (wine/mingw/python/SDL2/wasi-sdk; Ghidra)

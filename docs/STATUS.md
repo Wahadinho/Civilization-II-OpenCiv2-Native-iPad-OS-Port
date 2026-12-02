@@ -831,7 +831,7 @@ message by message and clock event by clock event.
   replay each empty check of the message queue lets 10 ms of virtual time pass (as
   the harness's hook does for the original, so that the two keep time alike), and
   the script's next action runs there.  The map view checks the queue after each
-  square it draws (MapView::draw_tile -> win_flush_pending_msgs), so redrawing the
+  square it draws (MapView::draw_tile -> win_dispatch_custom_msgs), so redrawing the
   map takes 10 ms per square: about 10 s for the 800x600 map (less on smaller
   ones), during which the window or dialog the
   game is about to paint stays as it was and screenshots and clicks see the old

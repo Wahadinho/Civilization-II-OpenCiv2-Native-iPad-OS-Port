@@ -221,10 +221,10 @@ void __cdecl status_draw_civ_color(int civ)
     rect.top = status_wnd.client_bottom - 6;
     color = civ_color_primary(civ);
     gfx_fill_rect(&status_wnd.window,&rect,color);
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     ((DibSurface *)((i8 *)&status_wnd.window))->wnd_blit_surface_rect((RECT *)&rect.left);
     ((DibSurface *)((i8 *)&status_wnd.window))->reset_clip();
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
   }
   return;
 }
@@ -265,10 +265,10 @@ void __cdecl status_draw_end_of_turn(int blit)
     text_append_label(0x1c);
     text_append_rparen();
     gfx_draw_text((const char *)&textbuf.buf,text_x,text_y + line_height - 1);
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     if (blit != 0) {
       ((DibSurface *)((i8 *)&status_wnd.window))->wnd_blit_surface_rect((RECT *)&frame_texture_surface_block.status_end_turn_rect);
-      win_flush_pending_msgs();
+      win_dispatch_custom_msgs();
     }
     ((DibSurface *)((i8 *)&status_wnd.window))->reset_clip();
   }
@@ -464,9 +464,9 @@ void __cdecl status_draw_info(int full_redraw)
   gfx_reset_zoom_scale();
   ((DibSurface *)((i8 *)&status_wnd.window))->reset_clip();
   if (full_redraw != 0) {
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     ((DibSurface *)((i8 *)&status_wnd.window))->wnd_blit_surface_rect((RECT *)&frame_texture_surface_block.status_upper_rect);
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
   }
   return;
 }
@@ -919,14 +919,14 @@ void __cdecl status_wnd_repaint(void)
     gfx_set_draw_target(&status_wnd.window);
     rect_set_xywh((RECT *)&frame_texture_surface_block.status_upper_rect,(uint)(*(byte *)&status_font_block.status_panel_x),0,status_font_block.status_panel_width,status_wnd.upper_panel_height);
     rect_set_xywh((RECT *)&status_wnd.lower_rect,(uint)(*(byte *)&status_font_block.status_panel_x),0,status_font_block.status_panel_width,status_font_block.status_lower_panel_height);
-    rect_offset((RECT *)&frame_texture_surface_block.status_upper_rect,status_wnd.client_x,status_wnd.client_y);
-    rect_offset((RECT *)&status_wnd.lower_rect,status_wnd.client_x,(uint)(*(byte *)&status_wnd.panel_gap) + frame_texture_surface_block.status_upper_rect_bottom);
+    OffsetRect((RECT *)&frame_texture_surface_block.status_upper_rect,status_wnd.client_x,status_wnd.client_y);
+    OffsetRect((RECT *)&status_wnd.lower_rect,status_wnd.client_x,(uint)(*(byte *)&status_wnd.panel_gap) + frame_texture_surface_block.status_upper_rect_bottom);
     status_redraw(0);
     ((FrameWindow *)((i8 *)&status_wnd.window))->FrameWindow::draw_caption();
     ((DibSurface *)((i8 *)&status_wnd.window))->reset_clip();
     if (status_font_block.status_lower_panel_height != 0) {
-      rect_set(&bevel_rect,frame_texture_surface_block.status_upper_rect,frame_texture_surface_block.status_upper_rect_bottom,frame_texture_surface_block.status_upper_rect_right,status_wnd.lower_rect_top);
-      rect_inflate(&bevel_rect,ui_metrics.bevel_width,0);
+      SetRect(&bevel_rect,frame_texture_surface_block.status_upper_rect,frame_texture_surface_block.status_upper_rect_bottom,frame_texture_surface_block.status_upper_rect_right,status_wnd.lower_rect_top);
+      InflateRect(&bevel_rect,ui_metrics.bevel_width,0);
       inner_rect.left = bevel_rect.left;
       inner_rect.top = bevel_rect.top;
       inner_rect.right = bevel_rect.right;
@@ -940,7 +940,7 @@ void __cdecl status_wnd_repaint(void)
       bevel_rect.bottom = bevel_rect.top + ui_metrics.bevel_width;
       gfx_fill_rect(&status_wnd.window,&bevel_rect,ui_metrics.highlight_color);
       inner_height = rect_height(&inner_rect);
-      rect_offset(&bevel_rect,0,ui_metrics.bevel_width + inner_height);
+      OffsetRect(&bevel_rect,0,ui_metrics.bevel_width + inner_height);
       gfx_fill_rect(&status_wnd.window,&bevel_rect,ui_metrics.shadow_color);
     }
     ((DibSurface *)((i8 *)&status_wnd.window))->wnd_blit_surface();
@@ -1114,11 +1114,11 @@ void __cdecl status_draw_timer_bar(int percent,int color)
         width = rect_width(&bar_rect);
         bar_rect.right = bar_rect.left + (percent * width) / 100;
         gfx_fill_rect(&status_wnd.window,&bar_rect,color);
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         ((DibSurface *)((i8 *)&status_wnd.window))->wnd_blit_surface_rect(&bar_rect);
       }
       ((DibSurface *)((i8 *)&status_wnd.window))->reset_clip();
-      win_flush_pending_msgs();
+      win_dispatch_custom_msgs();
     }
   }
   return;

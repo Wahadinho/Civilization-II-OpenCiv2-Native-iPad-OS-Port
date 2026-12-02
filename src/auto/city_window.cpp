@@ -1869,7 +1869,7 @@ void CityWindow::draw_food_box(int blit)
     arg_y = scale(0xf);
     arg_x = scale(6);
     rect_set_xywh(&box_rect,arg_x,arg_y,box_w,box_h);
-    rect_offset(&box_rect,food_box_rect,
+    OffsetRect(&box_rect,food_box_rect,
                        food_box_rect_top);
     arg_y = scale(3);
     arg_x = scale(3);
@@ -1898,7 +1898,7 @@ void CityWindow::draw_food_box(int blit)
       extent = rect_height(&box_rect);
       box_rect.bottom -= (extent - icon_x);
     }
-    rect_inflate(&box_rect,3,3);
+    InflateRect(&box_rect,3,3);
     city_draw_bevel_rect(&box_rect,0x2c,0x39);
     rect_deflate(&box_rect,1,1);
     rect_deflate(&box_rect,2,2);
@@ -2036,7 +2036,7 @@ void CityWindow::draw_production(int blit)
       arg_y = scale(0x28);
       arg_x = scale(6);
       rect_set_xywh((RECT *)&box_rect.left,arg_x,arg_y,arg_w,arg_h);
-      rect_offset((RECT *)&box_rect.left,production_rect,
+      OffsetRect((RECT *)&box_rect.left,production_rect,
                          production_rect_top);
       arg_y = scale(3);
       arg_x = scale(3);
@@ -2063,7 +2063,7 @@ void CityWindow::draw_production(int blit)
         scaled = rect_width((RECT *)&box_rect.left);
         pad_x2 = scaled - row_width >> 1;
       }
-      rect_inflate((RECT *)&box_rect.left,3,3);
+      InflateRect((RECT *)&box_rect.left,3,3);
       city_draw_bevel_rect((RECT *)&box_rect.left,0x51,0x5d);
       rect_deflate((RECT *)&box_rect.left,1,1);
       rect_deflate((RECT *)&box_rect.left,pad_x2 + 2,2);
@@ -3711,7 +3711,7 @@ void CityWindow::open(int city)
       }
       while (((redraw_suspended == 0 && (is_closed == 0))
              && (city_wnd_state.exit_requested == 0))) {
-        win_pump_one_message();
+        win_dispatch_one_message();
       }
     }
   }
@@ -4042,7 +4042,7 @@ static void city_button_change_advice(Dialog &unit_dialog,Dialog &improvement_di
       text_set_label_arg(0,unit_types[unit_type].name);
       unit_dialog.load_text((const char *)&str_advice_2,(const char *)&str_military,8);
       str_clear((char *)caption);
-      str_append((char *)caption,(const char *)&str_empty_145);
+      crt_strcat((char *)caption,(const char *)&str_empty_145);
       str_append_max((char *)caption,advice_name("rules.unit.%d",unit_type,unit_types[unit_type].name),sizeof caption);
       unit_dialog.add_sprite(&pollution_sprite_block.unit_sprites[unit_type],0,0);
       city = unit_dialog.load_text((const char *)&str_advice_3,(const char *)caption,0x8000)
@@ -4054,7 +4054,7 @@ static void city_button_change_advice(Dialog &unit_dialog,Dialog &improvement_di
     }
     if (improvement != 999) {
       str_clear((char *)caption);
-      str_append((char *)caption,(const char *)&str_empty_146);
+      crt_strcat((char *)caption,(const char *)&str_empty_146);
       improvement_dialog.load_text((const char *)&str_advice_5,(const char *)&str_domestic,8);
       if (improvement < 0) {
         city = -improvement;
@@ -4066,7 +4066,7 @@ static void city_button_change_advice(Dialog &unit_dialog,Dialog &improvement_di
                      (ui_metrics.large_screen == 0) - 1 & 8,0);
         }
         else {
-          str_append((char *)caption,(const char *)&str_wonder);
+          crt_strcat((char *)caption,(const char *)&str_wonder);
           improvement_dialog.add_sprite(
                      (&caption_close_button_sprite_block.improvement_icon_sprites[improvement]),
                      (ui_metrics.large_screen == 0) - 1 & 8,0);
@@ -5040,7 +5040,7 @@ void CityWindow::create_exit_button(int show)
   dy = scale(0x19);
   scaled = scale(0x3a);
   top = scale(0x3a);
-  rect_offset((RECT *)rect,scaled + top,dy);
+  OffsetRect((RECT *)rect,scaled + top,dy);
   height = (iptr)label_string(label_table.string_ids[0x25 + (-(uint)(notice_mode == 2) & 0xcc)]);
   exit_button->create((Wnd *)&city_wnd.wnd,8,(RECT *)rect,(const char *)height);
   exit_button->set_cancel_button();
@@ -5105,7 +5105,7 @@ void CityWindow::create_change_button(int show)
     rect_set_xywh((RECT *)rect,origin_x + cx + origin_y,top,width,height);
     dy = 0;
     dx = scale(0x73);
-    rect_offset((RECT *)rect,dx,dy);
+    OffsetRect((RECT *)rect,dx,dy);
     height = (iptr)label_string(label_table.string_ids[0x144 + (-(uint)(auto_mode == '\0') & 0xfffffee0)]);
     change_button->create((Wnd *)&city_wnd.wnd,2,(RECT *)rect,(const char *)height);
     change_button->set_callback(city_button_change);
@@ -5276,7 +5276,7 @@ void CityWindow::create_controls()
   spritebtn_create_icon_button((WndBase *)&city_wnd.wnd,9,(SpriteButton *)prev_city_button,(Sprite *)&scroll_up_button_sprite,(RECT *)rect);
   ((SpriteButton *)prev_city_button)->set_click_handler(city_button_prev_city);
   offset = scale(0x19);
-  rect_offset((RECT *)rect,0,offset);
+  OffsetRect((RECT *)rect,0,offset);
   icon_char = 0x76;
   spritebtn_create_icon_button((WndBase *)&city_wnd.wnd,10,(SpriteButton *)next_city_button,(Sprite *)&city_down_arrow_sprite_block.city_down_arrow_sprite,(RECT *)rect);
   ((SpriteButton *)next_city_button)->set_click_handler(city_button_next_city);
@@ -5291,26 +5291,26 @@ void CityWindow::create_controls()
   ((Button *)info_button)->set_callback(city_button_info);
   offset2 = 0;
   offset = scale(0x3a);
-  rect_offset((RECT *)rect,offset,offset2);
+  OffsetRect((RECT *)rect,offset,offset2);
   height = (iptr)label_string(label_table.string_ids[0x29]);
   ((Button *)map_button)->create((Wnd *)&city_wnd.wnd,4,(RECT *)rect,(const char *)height);
   ((Button *)map_button)->set_callback(city_button_map);
   offset2 = 0;
   offset = scale(0x3a);
-  rect_offset((RECT *)rect,offset,offset2);
+  OffsetRect((RECT *)rect,offset,offset2);
   height = (iptr)label_string(label_table.string_ids[0x2a]);
   ((Button *)rename_button)->create((Wnd *)&city_wnd.wnd,5,(RECT *)rect,(const char *)height);
   ((Button *)rename_button)->set_callback(city_button_rename);
   offset = scale(0x19);
   top = scale(0xffffffc6);
   left_offset = scale(0xffffffc6);
-  rect_offset((RECT *)rect,top + left_offset,offset);
+  OffsetRect((RECT *)rect,top + left_offset,offset);
   height = (iptr)label_string(label_table.string_ids[0x28]);
   ((Button *)happy_button)->create((Wnd *)&city_wnd.wnd,6,(RECT *)rect,(const char *)height);
   ((Button *)happy_button)->set_callback(city_button_happy);
   offset2 = 0;
   offset = scale(0x3a);
-  rect_offset((RECT *)rect,offset,offset2);
+  OffsetRect((RECT *)rect,offset,offset2);
   height = (iptr)label_string(label_table.string_ids[0x26]);
   ((Button *)view_button)->create((Wnd *)&city_wnd.wnd,7,(RECT *)rect,(const char *)height);
   ((Button *)view_button)->set_callback(city_button_view);

@@ -276,7 +276,7 @@ void WndBase::handle_show_raise()
 void __cdecl ui_pump_messages_net(void)
 
 {
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (2 < game.multiplayer) {
     net.process_messages(1,0);
   }
@@ -561,10 +561,7 @@ NativeWindow *WndBase::get_window()
 void WndBase::release_capture()
 
 {
-  NativeWindow *hwnd;
-  
-  hwnd = get_window();
-  wnd_obj_release_capture(hwnd);
+  ReleaseCapture();
   return;
 }
 
@@ -619,14 +616,6 @@ i32 __cdecl popup_text_ex(const char *filename,const char *section,i32 dlg_flags
   
   result = popup_text_run(filename,section,dlg_flags,0,0,0,flags);
   return result;
-}
-
-/* 00419b80 auto */
-void __cdecl wnd_flush_paint(void)
-
-{
-  win_dispatch_all_paints();
-  return;
 }
 
 /* 00419ba0 auto */
@@ -784,7 +773,7 @@ void PictureWindow::open(uint resource_id,u32 report,u32 style,u32 img_width,u32
   }
   image_width = img_width;
   image_height = img_height;
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (resource_id == 10000) {
     surface.load_gif_file((const char *)&str_scredits_gif,10,0xc0,&palette)
     ;
@@ -792,7 +781,7 @@ void PictureWindow::open(uint resource_id,u32 report,u32 style,u32 img_width,u32
   else {
     surface.load_gif_resource(resource_id,10,0xc0,&palette);
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if ((int)img_width < 1) {
     wnd_w = surface.surface_width();
     image_width = wnd_w;
@@ -1547,14 +1536,6 @@ Hotspot *Hotspot::scalar_destruct(uint flags)
   return this;
 }
 
-/* 00453af0 auto */
-void __cdecl ui_pump_messages(void)
-
-{
-  win_dispatch_all_messages();
-  return;
-}
-
 /* 00453ba0 auto */
 void __thiscall hotspot_dtor(Hotspot *self)
 
@@ -1637,7 +1618,7 @@ void __cdecl ui_delay_ticks(int ticks)
   
   start_tick = timeGetTime();
   do {
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     now_tick = timeGetTime();
     if (2 < game.multiplayer) {
       net.process_messages(1,0);
@@ -1660,7 +1641,7 @@ void __cdecl ui_blit_all_windows(void)
   ((DibSurface *)((i8 *)&minimap_state.window))->wnd_blit_surface();
   ((DibSurface *)((i8 *)&status_wnd.window))->wnd_blit_surface();
   ((DibSurface *)((i8 *)&city_wnd.window))->wnd_blit_surface();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   return;
 }
 
@@ -1713,11 +1694,11 @@ void __cdecl ui_flush_input(void)
 
 {
   if (net.mp_simultaneous_moves == '\0') {
-    input_flush_events();
+    win_drain_input_msgs();
   }
-  win_flush_pending_msgs();
-  wnd_flush_paint();
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
+  win_dispatch_all_paints();
+  win_dispatch_custom_msgs();
   return;
 }
 
@@ -2896,7 +2877,7 @@ void FrameWindow::layout()
   rect_set_xywh((RECT *)&frame_rect,0,0,width,height);
   rect_set_xywh((RECT *)&client_rect,0,0,width + border_width * -2,
                      height - (caption_height + border_width));
-  rect_offset((RECT *)&client_rect,border_width,caption_height);
+  OffsetRect((RECT *)&client_rect,border_width,caption_height);
   client_x = client_rect;
   client_y = client_top_u;
   size = rect_width((RECT *)&client_rect);
@@ -3176,7 +3157,7 @@ void __cdecl frame_texture_load(void)
   ON_SCOPE_EXIT(sprite_destroy(&sprite));
   frame_texture_loaded_i32 = 1;
   str_clear((char *)path);
-  str_append((char *)path,(const char *)&str_civ2_civ2art_dll_4);
+  crt_strcat((char *)path,(const char *)&str_civ2_civ2art_dll_4);
   ok = file_resolve_path((const char *)path);
   if (ok == 0) {
     ((DibSurface *)((i8 *)&frame_texture_surface_block.frame_texture_surface))->DibSurface::create(0x40,0x20);
@@ -4983,14 +4964,6 @@ void __cdecl wnd_obj_set_capture(NativeWindow *wnd)
   return;
 }
 
-/* 005bd550 auto */
-void __cdecl wnd_obj_release_capture(NativeWindow *wnd)
-
-{
-  ReleaseCapture();
-  return;
-}
-
 /* 005bd566: written by hand in src/game/retvals.cpp */
 
 /* 005bd610 auto */
@@ -5233,7 +5206,7 @@ void ModalMenuWindow::run_modal_loop()
     wnd = get_window();
     wnd_obj_disable_owner(wnd,owner2);
     while (modal_running != 0) {
-      win_pump_one_message();
+      win_dispatch_one_message();
       if (on_modal_idle != 0) {
         on_modal_idle();
       }
@@ -5438,14 +5411,6 @@ u8 Wnd::keyboard_nav_enabled()
 
 {
   return keyboard_nav;
-}
-
-/* 005cbeb0 auto */
-void __cdecl ui_wait_ticks(i32 ticks)
-
-{
-  timer_busy_wait_ticks(ticks);
-  return;
 }
 
 /* 005cbed0 auto */

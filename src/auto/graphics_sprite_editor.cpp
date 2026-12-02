@@ -1921,7 +1921,7 @@ void __cdecl sprite_editor_run(Sprite *sprite,const char *title,i32 sheet_mode,S
   ((SurfaceWindow *)((i8 *)&sprite_editor.window))->SurfaceWindow::show();
   ((ModalMenuWindow *)((i8 *)&sprite_editor.wnd))->run_modal_loop();
   while (sprite_editor.running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   dlg_set_parent_window(0);
   ((FrameWindow *)((i8 *)&sprite_editor.window))->FrameWindow::close();
@@ -2632,7 +2632,7 @@ void SpritePicker::run()
   show();
   ((ModalMenuWindow *)&window)->run_modal_loop();
   while (sprite_editor.sprite_picker_running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   close();
   return;

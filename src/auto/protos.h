@@ -23,8 +23,6 @@ void __cdecl minimap_window_create(void); /* 004079a6 */
 void __cdecl minimap_window_destroy(void); /* 00407b31 */
 int __cdecl rect_width(RECT *rect); /* 00407f90 */
 int __cdecl rect_height(RECT *rect); /* 00407fc0 */
-void __cdecl win_flush_pending_msgs(void); /* 00407ff0 */
-void __cdecl rect_set(RECT *rect,int left,int top,int right,int bottom); /* 00408680 */
 void __cdecl rect_set_xywh(RECT *rect,int x,int y,int width,int height); /* 004086c0 */
 void __cdecl gfx_target_frame_rect(RECT *rect,i32 color); /* 00408700 */
 void __cdecl gfx_fill_draw_target(i32 color); /* 00408750 */
@@ -60,7 +58,6 @@ void __cdecl taxrate_dialog_show(int civ); /* 0040ddc6 */
 void __cdecl taxrate_enforce_max_rate(int civ); /* 0040decc */
 void __cdecl menu_find_city(void); /* 0040e017 */
 void __cdecl menu_revolution(void); /* 0040e3b1 */
-void __cdecl win_pump_one_message(void); /* 0040ef50 */
 Button * __thiscall button_ctor(Button *self); /* 0040f3e0 */
 i32 __thiscall ctrl_dtor(Button *self); /* 0040f570 */
 Checkbox * __thiscall checkbox_elem_ctor(Checkbox *self); /* 0040f8b0 */
@@ -138,7 +135,6 @@ i32 __cdecl popup_text(const char *filename,const char *section); /* 004190d0 */
 i32 __cdecl popup_text_flags(const char *filename,const char *section,i32 flags); /* 00419100 */
 i32 __cdecl popup_text_ex(const char *filename,const char *section,i32 dlg_flags,i32 flags); /* 00419130 */
 i32 __cdecl setup_hotseat_game(void); /* 00419170 */
-void __cdecl wnd_flush_paint(void); /* 00419b80 */
 void __cdecl setup_backdrop_surface_global_init(void); /* 00419c20 */
 void __cdecl setup_backdrop_surface_static_init(void); /* 00419c3a */
 void __cdecl setup_backdrop_surface_reg_atexit(void); /* 00419c54 */
@@ -172,7 +168,6 @@ void __cdecl game_session_begin(void); /* 0041f69f */
 void __cdecl game_session_end(void); /* 0041f878 */
 void __cdecl game_main(void); /* 0041f8d9 */
 i32 __cdecl timer_ticks(void); /* 00421bb0 */
-void __cdecl input_flush_events(void); /* 00421bd0 */
 void __cdecl text_append_comma(void); /* 00421d30 */
 i32 __cdecl text_set_string_arg_b(int index,const char *text); /* 00421d60 */
 i32 __cdecl text_set_number_arg(int index,i32 value); /* 00421da0 */
@@ -324,10 +319,8 @@ void __cdecl casualty_scrollbar_on_scroll(i32 scroll_pos); /* 00437ccd */
 void __cdecl casualty_timeline_draw(void); /* 00437cea */
 void __cdecl casualty_timeline_show(int civ); /* 0043856b */
 void __cdecl casualty_timeline_on_dblclick(i32 click_x,int click_y); /* 004386b8 */
-void __cdecl rect_offset(RECT *rect,int dx,int dy); /* 0043c790 */
 void __cdecl gfx_draw_rect_frame(DibSurface *surface,RECT *rect,i32 color); /* 0043c7c0 */
 void __cdecl text_append_period(void); /* 0043c810 */
-void __cdecl str_append(char *dest,const char *src); /* 0043c840 */
 char * __cdecl str_copy_max(char *dest,const char *src,size_t size);
 int __cdecl text_format_matches(const char *fmt,const char *want);
 char * __cdecl str_append_max(char *dest,const char *src,size_t size);
@@ -649,7 +642,6 @@ void __cdecl pedia_link_on_click_improvement(int control_id); /* 0045323a */
 void __cdecl pedia_link_on_click_wonder(int control_id); /* 004532bc */
 void __cdecl pedia_link_on_click_unit(int control_id); /* 0045333e */
 void __cdecl pedia_link_on_click_terrain(int control_id); /* 004533c0 */
-void __cdecl ui_pump_messages(void); /* 00453af0 */
 void __thiscall hotspot_dtor(Hotspot *self); /* 00453ba0 */
 i32 __cdecl wonder_is_expired(int wonder); /* 00453da0 */
 int __cdecl wonder_get_city(int wonder); /* 00453e18 */
@@ -805,7 +797,6 @@ MapView * __thiscall mapview_ctor(MapView *self); /* 0047dce0 */
 void __thiscall mapview_dtor(MapView *self); /* 0047de10 */
 void __cdecl gfx_set_zoom_scale(int zoom); /* 0047df20 */
 void __cdecl gfx_reset_zoom_scale(void); /* 0047df50 */
-void __cdecl rect_intersect_into(LPRECT dest,RECT *rect_a,RECT *rect_b); /* 0047df80 */
 i32 __cdecl mapviews_tile_visible(int x,int y); /* 0047e030 */
 int __cdecl net_stacked_draw_push(int kind,i32 *args,const void *unit_data); /* 0047e0e5 */
 int __cdecl net_stacked_draw_run_next(void); /* 0047e2b3 */
@@ -985,7 +976,6 @@ void __cdecl str_append_rparen(char *dest); /* 004af03b */
 void __cdecl str_append_plus(char *dest); /* 004af09e */
 void __cdecl str_append_string_id(char *dest,i32 string_id); /* 004af122 */
 void __cdecl str_append_label(char *dest,int label_id); /* 004af14b */
-void __cdecl str_concat(char *dest,const char *src); /* 004af174 */
 i32 __cdecl str_append_int(char *dest,int value); /* 004af1d5 */
 void __cdecl str_append_long(char *dest,long value); /* 004af284 */
 void __cdecl str_append_gold(char *dest,i32 gold); /* 004af2b9 */
@@ -1080,7 +1070,6 @@ void __cdecl chat_clear_button_on_click(void); /* 004b95e1 */
 i32 __cdecl parley_edit_escape_filter(i32 control,int key); /* 004b9635 */
 i32 __cdecl chat_input_on_key(i32 control,int key); /* 004b968a */
 void __cdecl rect_deflate(RECT *rect,int dx,int dy); /* 004bb800 */
-void __cdecl rect_inflate(RECT *rect,int dx,int dy); /* 004bb840 */
 int __cdecl mem_handle_alloc_tracked(i32 size); /* 004bb870 */
 void __cdecl wonder_show_movie(int wonder); /* 004bb8e0 */
 void __cdecl wonder_movie_on_video_end(void); /* 004bc193 */
@@ -1115,7 +1104,6 @@ int __cdecl civ_research_cost(int civ); /* 004c2788 */
 void __cdecl civ_add_research_points(uptr civ,int points); /* 004c2b73 */
 void __cdecl text_set_number_arg_u8(int index,uint value); /* 004c4210 */
 void __cdecl popup_game_with_advance(const char *section,int advance,i32 sprite_flags); /* 004c4240 */
-void __cdecl game_main_entry(void); /* 004c4280 */
 void __cdecl unit_do_terrain_work(int unit,int order); /* 004c42a0 */
 void __cdecl unit_set_fortified(int unit); /* 004c4ada */
 void __cdecl unit_found_city(int unit,int city,const char *city_name); /* 004c4d1e */
@@ -1310,7 +1298,6 @@ void __cdecl pedia_list_on_key(i32 key); /* 004f76ce */
 void __cdecl pedia_list_on_click(void); /* 004f7a30 */
 i8 * __cdecl pedia_lookup_text(PediaListNode *list_head,int item_id); /* 004f8a9b */
 void __cdecl pedia_modal_idle(void); /* 004f8d04 */
-void __cdecl pedia_end_modal(void); /* 004f8d51 */
 void __cdecl game_palette_global_init(void); /* 004fa1c0 */
 void __cdecl game_palette_static_init(void); /* 004fa1da */
 void __cdecl game_palette_reg_atexit(void); /* 004fa1f4 */
@@ -2088,7 +2075,6 @@ int __cdecl input_poll_modifier(int modifier); /* 005bd39e */
 void __cdecl wnd_obj_get_cursor_pos(NativeWindow *wnd,LONG *out_x,LONG *out_y); /* 005bd48f */
 uint __cdecl input_lbutton_down(void); /* 005bd4cd */
 void __cdecl wnd_obj_set_capture(NativeWindow *wnd); /* 005bd533 */
-void __cdecl wnd_obj_release_capture(NativeWindow *wnd); /* 005bd550 */
 void __cdecl wnd_obj_set_topmost_child(NativeWindow *parent_obj,NativeWindow *child_obj); /* 005bd566, hand-written */
 DibSurface * __thiscall surface_ctor(DibSurface *self); /* 005bd630 */
 DibSurface * __thiscall surface_dtor(DibSurface *self); /* 005bd915 */
@@ -2098,7 +2084,6 @@ i32 __cdecl endian_from_le(i32 value); /* 005c54d0 */
 void __cdecl res_free(i32 handle); /* 005c5520 */
 i32 __cdecl res_load(const char *res_type,i32 res_name); /* 005c5540 */
 i32 __cdecl res_lock(i32 handle); /* 005c5560 */
-void __cdecl res_unlock(i32 handle); /* 005c5580 */
 int __cdecl dib_row_align4(int width); /* 005c55a0 */
 i32 __cdecl wnd_get_active_child(void); /* 005c62ee */
 i32 __cdecl wnd_set_active_child(iptr child); /* 005c6303 */
@@ -2114,7 +2099,6 @@ void __cdecl hwnd_hide(HWND hwnd); /* 005c8b58 */
 HWND __cdecl hotspot_create_hwnd(int *rect,Control *ctrl); /* 005c8be1 */
 void __cdecl region_dispose(int region); /* 005c8c83 */
 i32 __stdcall hotspot_wndproc(HWND hwnd,i32 msg,i32 wparam,uint lparam); /* 005c8caf, hand-written */
-void __cdecl ctrl_hwnd_set_focus(HWND hwnd); /* 005c90b0 */
 void __cdecl ctrl_paint_parent_bkgnd(PAINTSTRUCT *paint,HWND hwnd); /* 005c90ca */
 void __cdecl ctrl_parse_hotkey(Control *ctrl,const char *text); /* 005c9222 */
 LRESULT __stdcall ctrl_default_wndproc(HWND hwnd,uint msg,WPARAM wparam,LPARAM lparam); /* 005c9307 */
@@ -2129,7 +2113,6 @@ i32 __stdcall button_wndproc(HWND hwnd,uint msg,WPARAM wparam,uint lparam); /* 0
 HWND __cdecl spritebtn_create_hwnd(int x,int y,int width,int height,Control *ctrl,int visible); /* 005cb601 */
 void __cdecl spritebtn_hwnd_cleanup_stub(i32 hwnd); /* 005cb6db */
 i32 __stdcall spritebtn_wndproc(HWND hwnd,uint msg,WPARAM wparam,uint lparam); /* 005cb6eb, hand-written */
-void __cdecl ui_wait_ticks(i32 ticks); /* 005cbeb0 */
 void __cdecl default_draw_font_static_init(void); /* 005cbed0 */
 void __cdecl default_draw_font_ctor(void); /* 005cbeea */
 void __cdecl default_draw_font_reg_dtor(void); /* 005cbf04 */
@@ -2169,7 +2152,6 @@ void __cdecl dbg_logf_noret(const char *fmt,i32 arg); /* 005d233f */
 i8 __cdecl dbg_logf_str(const char *fmt,const char *str); /* 005d237d */
 void __cdecl dbg_logf_str_int(const char *fmt,const char *str,int value); /* 005d23bb */
 void * __thiscall dbg_log_file_ctor(void *self); /* 005d246f */
-void __thiscall dbg_log_file_dtor(void *self); /* 005d2498 */
 i8 __thiscall dbg_log_write(void *self,const char *text); /* 005d24b3 */
 void __cdecl ui_set_ctrl_text_color(i32 color_index); /* 005d2550 */
 void __cdecl ui_set_ctrl_text_shadow(i32 color_index,i32 dx,i32 dy); /* 005d2568 */
@@ -2220,7 +2202,6 @@ void __cdecl timer_wnd_destroy(HWND hwnd); /* 005d447c */
 i32 __cdecl timer_wnd_start_slot(HWND hwnd,UINT interval_ms,int slot); /* 005d44be */
 void __cdecl timer_wnd_kill_slot(HWND hwnd,int slot); /* 005d4664 */
 LRESULT __stdcall timer_wnd_proc(HWND hwnd,UINT msg,WPARAM wparam,LPARAM lparam); /* 005d4700 */
-void __cdecl snd_shutdown(void); /* 005d48d0 */
 int __cdecl snd_wave_open(i32 notify_hwnd,i32 buffer_bytes,i32 buffer_count); /* 005d48f0 */
 void __cdecl snd_wave_close_all(void); /* 005d4965 */
 void __cdecl snd_show_error(int error_code); /* 005d49a3 */
@@ -2260,10 +2241,7 @@ void __cdecl ui_set_button_font(GameFont *font); /* 005d8236 */
 i32 __cdecl file_obj_open_path(char *filename,FileObject *file_obj); /* 005d8270 */
 uint __cdecl file_obj_create_path(LPCSTR filename,FileObject *file_obj); /* 005d83d6 */
 i32 __cdecl file_obj_close_handle(FileObject *file_obj); /* 005d8476 */
-i32 __cdecl file_obj_read_bytes(FileObject *file_obj,LPVOID buf,DWORD size); /* 005d84f6 */
 i32 __cdecl file_obj_seek_rel(FileObject *file_obj,LONG offset); /* 005d8622 */
-i32 __cdecl file_obj_write_bytes(FileObject *file_obj,char *buf,DWORD size); /* 005d8721 */
-int __cdecl file_obj_read_line_impl(FileObject *file_obj,char *buf,int max_len); /* 005d881c */
 DWORD __cdecl file_obj_get_size_impl(FileObject *file_obj); /* 005d898e */
 i32 __cdecl file_obj_close_mapping(FileObject *file_obj); /* 005d8ab8 */
 int __cdecl radiogrp_item_height(GameFont *font); /* 005d8da1 */
@@ -2280,10 +2258,8 @@ void __cdecl err_report_ctx_static_init(void); /* 005dae1a */
 void __cdecl err_report_ctx_reg_atexit(void); /* 005dae34 */
 void __cdecl err_report_ctx_atexit_dtor(void); /* 005dae51 */
 HMODULE __cdecl res_dll_load_library(LPCSTR filename); /* 005db140 */
-void __cdecl res_free_impl(HGLOBAL handle); /* 005db1e0 */
 HGLOBAL __cdecl res_load_impl(CHAR *res_type,LPCSTR res_name); /* 005db1fa */
 LPVOID __cdecl res_lock_impl(HGLOBAL handle); /* 005db531 */
-void __cdecl res_unlock_impl(i32 handle); /* 005db54b */
 void __cdecl dll_unload(HMODULE hmodule); /* 005db55b */
 i32 __cdecl app_startup(i32 hinstance,i32 prev_instance); /* 005dbb20 */
 i32 __cdecl app_shutdown(void); /* 005dbb4f */
@@ -2294,13 +2270,11 @@ void __cdecl app_init_hook_nop(void); /* 005dbc3a */
 void __cdecl app_shutdown_hook_nop(void); /* 005dbc4a */
 void __cdecl app_register_wnd_classes(void); /* 005dbc5a */
 LRESULT __stdcall wnd_base_wndproc(HWND hwnd,uint msg,WPARAM wparam,uint lparam); /* 005dbe88, hand-written */
-void __cdecl mem_copy_src_dst(const void *src,void *dst,i32 size); /* 005dcb8c */
 void __cdecl mem_handle_clone(HGLOBAL *handle_ptr); /* 005dcd70 */
 LPVOID __cdecl mem_handle_lock(HGLOBAL handle); /* 005dcdf9 */
 i32 __cdecl mem_handle_unlock(HGLOBAL handle); /* 005dce29 */
 HGLOBAL __cdecl mem_handle_alloc(SIZE_T size); /* 005dce4f */
 HGLOBAL __cdecl mem_handle_free(HGLOBAL handle); /* 005dce96 */
-void __cdecl mem_move_src_dst(const void *src,void *dst,i32 size); /* 005dced3 */
 SIZE_T __cdecl mem_handle_size(HGLOBAL handle); /* 005dcef7 */
 void __cdecl snd_system_init(void); /* 005dd8a0 */
 LRESULT __stdcall snd_mci_notify_wndproc(HWND hwnd,UINT msg,WPARAM wparam,uint lparam); /* 005dd93f */

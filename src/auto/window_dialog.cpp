@@ -3882,7 +3882,7 @@ void Dialog::render()
         on_draw_sprite((i32)sprite->sprite,surf_wnd,sprite->id,sprite->field_04,sprite_x2,sprite_y2);
       }
       if (((style_flags & 0x20000) != 0) && ((i32 *)selected_sprite == ((i32 *)sprite))) {
-        rect_set(&rect,sprite_x2 - 1,sprite_y2 - 1,sprite_w + sprite_x2,
+        SetRect(&rect,sprite_x2 - 1,sprite_y2 - 1,sprite_w + sprite_x2,
                            sprite_h + sprite_y2);
         gfx_draw_rect_frame((DibSurface *)surf_wnd,(RECT *)(iptr)((i8 *)&rect.left),frame_color);
       }
@@ -4031,7 +4031,7 @@ u32 Dialog::run_modal(char *out_text,int timeout_secs)
       if (on_modal_poll == 0) {
         surf_wnd->window.run_modal_loop();
         while ((style_flags & 0x400) == 0) {
-          win_pump_one_message();
+          win_dispatch_one_message();
         }
       }
       else {
@@ -4091,10 +4091,10 @@ u32 Dialog::run_modal(char *out_text,int timeout_secs)
       }
       if ((style_flags & 0x800) == 0) {
         close();
-        input_flush_events();
-        win_flush_pending_msgs();
-        wnd_flush_paint();
-        win_flush_pending_msgs();
+        win_drain_input_msgs();
+        win_dispatch_custom_msgs();
+        win_dispatch_all_paints();
+        win_dispatch_custom_msgs();
       }
     }
   }

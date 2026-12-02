@@ -166,7 +166,7 @@ void PediaWindow::update_controls()
     text_back_button.show_and_redraw();
     text_close_button.show_and_redraw();
   }
-  ui_pump_messages();
+  win_dispatch_all_messages();
   return;
 }
 
@@ -1532,7 +1532,7 @@ void PediaWindow::clear_links()
     }
     link_list_head = next_link;
   }
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   return;
 }
 
@@ -3472,14 +3472,6 @@ void __cdecl pedia_modal_idle(void)
     pedia_wnd.window.window.end_modal_loop();
     pedia_wnd.modal_active = 0;
   }
-  return;
-}
-
-/* 004f8d51 auto */
-void __cdecl pedia_end_modal(void)
-
-{
-  pedia_wnd.window.window.end_modal_loop();
   return;
 }
 

@@ -1022,7 +1022,7 @@ void __cdecl unit_activate_next(i32 search_mode)
       unit_reveal_surroundings(unit,1);
     }
     if (net.mp_simultaneous_moves == '\0') {
-      input_flush_events();
+      win_drain_input_msgs();
     }
   }
   if ((unit < 0) || (units[unit].id == 0)) {

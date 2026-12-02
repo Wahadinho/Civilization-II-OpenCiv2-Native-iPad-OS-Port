@@ -335,7 +335,7 @@ void PictureWindow::advisor_add_close_button()
   rect_set_xywh((RECT *)button_rect,2,0,0x254,0x18);
   top_y = client_y;
   rect_h = rect_height((RECT *)button_rect);
-  rect_offset((RECT *)button_rect,client_x,(top_y - rect_h) + 0x18e);
+  OffsetRect((RECT *)button_rect,client_x,(top_y - rect_h) + 0x18e);
   if (this == (PictureWindow *)0x0) {
     parent_wnd2 = (u8 *)0x0;
   }
@@ -542,7 +542,7 @@ void __cdecl attitude_advisor_draw(void)
     row_index = next_row;
   }
   if (advisor_state.controls_created == 0) {
-    rect_set((RECT *)scroll_rect,(advisor_state.client_right - advisor_state.vscroll_width) - 2,y,advisor_state.client_right - 2,
+    SetRect((RECT *)scroll_rect,(advisor_state.client_right - advisor_state.vscroll_width) - 2,y,advisor_state.client_right - 2,
                        bottom);
     ((Scrollbar *)((i8 *)&advisor_state.scrollbar))->create((Wnd *)&advisor_state.wnd,200,(RECT *)scroll_rect,1);
     max_row = int_clamp(city_count - 1,0,999);
@@ -892,12 +892,12 @@ void __cdecl defense_minister_draw(void)
         row_index = next_row;
       }
       if ((advisor_state.report_param != 0) && (!bugfix_ui(17) || (lost_x != -0x8000))) {
-        rect_set((RECT *)frame_rect2,lost_x - 8,list_top,lost_x + 0x10,bottom);
+        SetRect((RECT *)frame_rect2,lost_x - 8,list_top,lost_x + 0x10,bottom);
         value = civ_color_primary(civ);
         gfx_draw_rect_frame(&advisor_state.window,(RECT *)frame_rect2,value);
       }
       if (advisor_state.controls_created == 0) {
-        rect_set((RECT *)frame_rect2,(advisor_state.client_right - advisor_state.vscroll_width) - 2,list_top,advisor_state.client_right - 2
+        SetRect((RECT *)frame_rect2,(advisor_state.client_right - advisor_state.vscroll_width) - 2,list_top,advisor_state.client_right - 2
                            ,bottom);
         ((Scrollbar *)((i8 *)&advisor_state.scrollbar))->create((Wnd *)&advisor_state.wnd,200,(RECT *)frame_rect2,1);
         ((Scrollbar *)((i8 *)&advisor_state.scrollbar))->set_callback(defense_minister_on_scroll);
@@ -990,14 +990,14 @@ void __cdecl defense_minister_show(int report_civ)
   rect_set_xywh((RECT *)button_rect,2,0,0x129,0x18);
   client_y = advisor_state.client_y;
   rect_h = rect_height((RECT *)button_rect);
-  rect_offset((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
-  rect_offset((RECT *)button_rect,299,0);
+  OffsetRect((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
+  OffsetRect((RECT *)button_rect,299,0);
   label = (iptr)label_string(label_table.string_ids[0x147]);
   ((Button *)((i8 *)&advisor_state.close_button))->create((Wnd *)&advisor_state.wnd,100,(RECT *)button_rect,(const char *)label);
   ((Button *)((i8 *)&advisor_state.close_button))->set_callback((CtrlNotifyFn)advisor_on_close_clicked);
   ((Button *)((i8 *)&advisor_state.close_button))->set_default_button();
   ((Button *)((i8 *)&advisor_state.close_button))->set_cancel_button();
-  rect_offset((RECT *)button_rect,0xfffffed5,0);
+  OffsetRect((RECT *)button_rect,0xfffffed5,0);
   label = (iptr)label_string(label_table.string_ids[0x159]);
   ((Button *)((i8 *)&advisor_state.toggle_button))->create((Wnd *)&advisor_state.wnd,0x65,(RECT *)button_rect,(const char *)label);
   ((Button *)((i8 *)&advisor_state.toggle_button))->set_callback((CtrlNotifyFn)defense_minister_on_toggle_view);
@@ -1338,7 +1338,7 @@ static void intel_draw_advances(iptr civ,int y2,int list_bottom,int scroll_heigh
     item_index = value;
   }
   if (advisor_state.controls_created == 0) {
-    rect_set((RECT *)scroll_rect,left_x,list_bottom,right_x,list_bottom + scroll_height);
+    SetRect((RECT *)scroll_rect,left_x,list_bottom,right_x,list_bottom + scroll_height);
     ((Scrollbar *)((i8 *)&advisor_state.scrollbar))->create((Wnd *)&advisor_state.wnd,200,(RECT *)scroll_rect,0);
     color = int_clamp((rows_per_page - 1 + advance_count) / rows_per_page - 1,0,999);
     ((Scrollbar *)((i8 *)&advisor_state.scrollbar))->set_range(0,color);
@@ -1522,14 +1522,14 @@ void __cdecl intel_report_show(int report_civ,int target_civ)
   rect_set_xywh((RECT *)button_rect,2,0,0x129,0x18);
   client_y = advisor_state.client_y;
   rect_h = rect_height((RECT *)button_rect);
-  rect_offset((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
-  rect_offset((RECT *)button_rect,299,0);
+  OffsetRect((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
+  OffsetRect((RECT *)button_rect,299,0);
   label = (iptr)label_string(label_table.string_ids[0x147]);
   ((Button *)((i8 *)&advisor_state.close_button))->create((Wnd *)&advisor_state.wnd,100,(RECT *)button_rect,(const char *)label);
   ((Button *)((i8 *)&advisor_state.close_button))->set_callback((CtrlNotifyFn)advisor_on_close_clicked);
   ((Button *)((i8 *)&advisor_state.close_button))->set_default_button();
   ((Button *)((i8 *)&advisor_state.close_button))->set_cancel_button();
-  rect_offset((RECT *)button_rect,0xfffffed5,0);
+  OffsetRect((RECT *)button_rect,0xfffffed5,0);
   label = (iptr)label_string(label_table.string_ids[0xc5]);
   ((Button *)((i8 *)&advisor_state.toggle_button))->create((Wnd *)&advisor_state.wnd,0x65,(RECT *)button_rect,(const char *)label);
   ((Button *)((i8 *)&advisor_state.toggle_button))->set_callback((CtrlNotifyFn)intel_report_on_cities_clicked);
@@ -2324,7 +2324,7 @@ void __cdecl top_cities_draw(void)
       }
       box_bottom = y2 + 0x20;
       y2 = box_bottom;
-      rect_set((RECT *)box_rect,advisor_state.client_x + 3,box_top,
+      SetRect((RECT *)box_rect,advisor_state.client_x + 3,box_top,
                          advisor_state.client_width + advisor_state.client_x - 3,box_bottom);
       color = civ_color_primary(cities[city].owner);
       gfx_draw_rect_frame(&advisor_state.window,(RECT *)box_rect,color);
@@ -2736,7 +2736,7 @@ void __cdecl demographics_draw(void)
     }
   }
   str_clear((char *)suffix_buf);
-  str_append((char *)suffix_buf,(const char *)&str_0_2);
+  crt_strcat((char *)suffix_buf,(const char *)&str_0_2);
   str_append_label(suffix_buf,0x184);
   demographics_draw_rank((i32 *)values,civ,-row_y,suffix_buf,rank_x,right_x);
   demographics_next_row(line_left,line_right,row_height,row_y);
@@ -3095,14 +3095,14 @@ int __cdecl hall_of_fame_show(int highlight)
     rect_set_xywh((RECT *)button_rect,2,0,0x129,0x18);
     client_y = advisor_state.client_y;
     rect_h = rect_height((RECT *)button_rect);
-    rect_offset((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
-    rect_offset((RECT *)button_rect,299,0);
+    OffsetRect((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
+    OffsetRect((RECT *)button_rect,299,0);
     label = (iptr)label_string(label_table.string_ids[0x147]);
     ((Button *)((i8 *)&advisor_state.close_button))->create((Wnd *)&advisor_state.wnd,100,(RECT *)button_rect,(const char *)label);
     ((Button *)((i8 *)&advisor_state.close_button))->set_callback((CtrlNotifyFn)advisor_on_close_clicked);
     ((Button *)((i8 *)&advisor_state.close_button))->set_default_button();
     ((Button *)((i8 *)&advisor_state.close_button))->set_cancel_button();
-    rect_offset((RECT *)button_rect,0xfffffed5,0);
+    OffsetRect((RECT *)button_rect,0xfffffed5,0);
     label = (iptr)label_string(label_table.string_ids[0x1be]);
     ((Button *)((i8 *)&advisor_state.toggle_button))->create((Wnd *)&advisor_state.wnd,0x65,(RECT *)button_rect,(const char *)label);
     ((Button *)((i8 *)&advisor_state.toggle_button))->set_callback((CtrlNotifyFn)hall_of_fame_on_clear_clicked);
@@ -3534,7 +3534,7 @@ void __cdecl credits_draw_scroll(int full_redraw)
     center_x = (advisor_state.client_width >> 1) + advisor_state.client_x;
     drawn_left = center_x - (max_width2 >> 1);
     drawn_right = max_width2 + drawn_left;
-    rect_set(&rect2,drawn_left,top,drawn_right,bottom);
+    SetRect(&rect2,drawn_left,top,drawn_right,bottom);
     advisor_button_font_block.credits_drawn_rect = rect2.left;
     advisor_button_font_block.credits_drawn_rect_top = rect2.top;
     advisor_button_font_block.credits_drawn_rect_right = rect2.right;
@@ -3826,7 +3826,7 @@ void __cdecl casualty_timeline_draw(void)
     }
   }
   if (casualty.controls_created == 0) {
-    rect_set((RECT *)scroll_rect,(casualty.client_right - casualty.vscroll_width) - 2,line_height,casualty.client_right - 2,
+    SetRect((RECT *)scroll_rect,(casualty.client_right - casualty.vscroll_width) - 2,line_height,casualty.client_right - 2,
                        bottom);
     ((Scrollbar *)((i8 *)&casualty.scrollbar))->create((Wnd *)&casualty.parent_wnd,200,(RECT *)scroll_rect,1);
     ((Scrollbar *)((i8 *)&casualty.scrollbar))->set_callback(casualty_scrollbar_on_scroll);
@@ -3863,7 +3863,7 @@ void __cdecl casualty_timeline_show(int civ)
     rect_set_xywh((RECT *)button_rect,2,0,0x254,0x18);
     client_y = casualty.client_y;
     rect_h = rect_height((RECT *)button_rect);
-    rect_offset((RECT *)button_rect,casualty.client_x,(client_y - rect_h) + 0x18e);
+    OffsetRect((RECT *)button_rect,casualty.client_x,(client_y - rect_h) + 0x18e);
     label = (iptr)label_string(label_table.string_ids[0x147]);
     ((Button *)((i8 *)&casualty.close_button))->create((Wnd *)&casualty.parent_wnd,100,(RECT *)button_rect,(const char *)label);
     ((Button *)((i8 *)&casualty.close_button))->set_callback((CtrlNotifyFn)advisor_on_close_clicked);
@@ -3968,7 +3968,7 @@ uint ThroneRoomWindow::create_windows()
   i8 path[128];
   
   str_clear((char *)path);
-  str_append((char *)path,(const char *)&str_pv_dll);
+  crt_strcat((char *)path,(const char *)&str_pv_dll);
   found = file_resolve_path((const char *)path);
   if (found != 0) {
     throne_dll.load((const char *)path);
@@ -4021,11 +4021,11 @@ void ThroneRoomWindow::run_upgrade()
     draw_click_prompt();
     choosing_item = 0;
     handle_show_raise();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     set_palette(&palette);
     throne_surface_wnd.SurfaceWindow::show();
-    wnd_flush_paint();
-    input_flush_events();
+    win_dispatch_all_paints();
+    win_drain_input_msgs();
     throne_surface_wnd.window.set_capture();
     if (2 < game.multiplayer) {
       throne_surface_wnd.window.set_modal_idle_callback(net_modal_idle_poll);
@@ -4058,7 +4058,7 @@ void ThroneRoomWindow::run_upgrade()
       SetRect(&rect,0,0,0x280,0x1e0);
       gfx_dissolve_blit(&throne_surface_wnd,&rect,8,4);
       throne_surface_wnd.wnd_blit_surface();
-      input_flush_events();
+      win_drain_input_msgs();
       throne_surface_wnd.window.set_capture();
       if (2 < game.multiplayer) {
         throne_surface_wnd.window.set_modal_idle_callback(net_modal_idle_poll);
@@ -4070,10 +4070,10 @@ void ThroneRoomWindow::run_upgrade()
       SetRect(&rect,0,0,0x280,0x1e0);
       throne_backbuffer.DibSurface::blit(&throne_surface_wnd,&rect,
                  &rect);
-      win_flush_pending_msgs();
+      win_dispatch_custom_msgs();
       gfx_dissolve_blit(&throne_surface_wnd,&rect,8,3);
       throne_surface_wnd.wnd_blit_surface();
-      wnd_flush_paint();
+      win_dispatch_all_paints();
       if (throne_complete == 0) {
         line = (char *)(chosen_item + (iptr)((u8 *)&civs + 1011) + throne_civ * 0x594);
         *line = *line + 1;
@@ -4098,11 +4098,11 @@ void ThroneRoomWindow::run_upgrade()
         throne_surface_wnd.window.set_modal_idle_callback(0);
         throne_surface_wnd.window.release_capture();
         throne_surface_wnd.window.hide();
-        wnd_flush_paint();
+        win_dispatch_all_paints();
       }
       set_palette((GamePalette *)&game_palette_block.game_palette);
       hide();
-      wnd_flush_paint();
+      win_dispatch_all_paints();
     }
   }
   return;
@@ -4119,20 +4119,20 @@ void ThroneRoomWindow::run_view()
     draw_click_prompt();
     choosing_item = 0;
     handle_show_raise();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     set_palette(&palette);
     throne_surface_wnd.SurfaceWindow::show();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     if (2 < game.multiplayer) {
       throne_surface_wnd.window.set_modal_idle_callback(net_modal_idle_poll);
     }
     throne_surface_wnd.window.run_modal_loop();
     throne_surface_wnd.window.set_modal_idle_callback(0);
     throne_surface_wnd.window.hide();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     set_palette((GamePalette *)&game_palette_block.game_palette);
     hide();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
   }
   return;
 }
@@ -4192,7 +4192,7 @@ i32 ThroneRoomWindow::render()
   sprite_init(&sprite);
   ON_SCOPE_EXIT(sprite_destroy(&sprite));
   for (slot = 0; slot < 3; slot++) {
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     if (*(char *)&civs[(throne_civ)].throne_room[slot] != '\0') {
       level = civs[(throne_civ)].throne_room[slot] - 1;
       loaded = surface.load_gif_resource(slot * 5 + level + 0x69,10,0xec,&palette);
@@ -4211,7 +4211,7 @@ i32 ThroneRoomWindow::render()
                  throneroom_piece_rects[slot][level].y - 1);
     }
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if ((throne_complete != 0) && ((civs[throne_civ].throne_room[8] & 1) != 0)) {
     loaded = surface.load_gif_resource(0xa0,10,0xec,&palette);
     if (loaded == 0) {
@@ -4223,7 +4223,7 @@ i32 ThroneRoomWindow::render()
     sprite.replace_color(7,9);
     sprite.draw((RECT *)draw_tmp2,&throne_surface_wnd,throneroom_piece4_rect_x_block.throneroom_bonus_rect_x[0] - 1,throneroom_piece4_rect_x_block.throneroom_bonus_rect_y[0] - 1);
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (civs[throne_civ].throne_room[3] != '\0') {
     level = civs[throne_civ].throne_room[3] - 1;
     loaded = surface.load_gif_resource(civs[throne_civ].throne_room[3] + 0x77,10,0xec,
@@ -4243,7 +4243,7 @@ i32 ThroneRoomWindow::render()
                throneroom_piece_rects[3][level].x - 1,
                throneroom_piece_rects[3][level].y - 1);
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (throne_complete != 0) {
     for (slot = 1; slot < 3; slot++) {
       if ((1 << ((byte)slot & 0x1f) & (uint)civs[throne_civ].throne_room[8]) != 0) {
@@ -4263,7 +4263,7 @@ i32 ThroneRoomWindow::render()
       }
     }
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (civs[throne_civ].throne_room[4] != '\0') {
     level = civs[throne_civ].throne_room[4] - 1;
     loaded = surface.load_gif_resource(civs[throne_civ].throne_room[4] + 0x7c,10,0xec,
@@ -4282,7 +4282,7 @@ i32 ThroneRoomWindow::render()
                throneroom_piece_rects[4][level].x - 1,
                throneroom_piece_rects[4][level].y - 1);
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if ((throne_complete != 0) && ((civs[throne_civ].throne_room[8] & 8) != 0)) {
     loaded = surface.load_gif_resource(0xa3,10,0xec,&palette);
     if (loaded == 0) {
@@ -4294,7 +4294,7 @@ i32 ThroneRoomWindow::render()
     sprite.replace_color(7,9);
     sprite.draw((RECT *)draw_tmp6,&throne_surface_wnd,throneroom_piece4_rect_x_block.throneroom_bonus3_rect_x - 1,throneroom_piece4_rect_x_block.throneroom_bonus3_rect_y - 1);
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   for (slot = 5; slot < 7; slot++) {
     if (*(char *)&civs[(throne_civ)].throne_room[slot] != '\0') {
       level = civs[(throne_civ)].throne_room[slot] - 1;
@@ -4315,7 +4315,7 @@ i32 ThroneRoomWindow::render()
                  throneroom_piece_rects[slot][level].y - 1);
     }
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (throne_complete != 0) {
     for (slot = 4; slot < 7; slot++) {
       if ((1 << ((byte)slot & 0x1f) & (uint)civs[throne_civ].throne_room[8]) != 0) {
@@ -4335,7 +4335,7 @@ i32 ThroneRoomWindow::render()
       }
     }
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (civs[throne_civ].throne_room[7] != '\0') {
     level = civs[throne_civ].throne_room[7] - 1;
     loaded = surface.load_gif_resource(civs[throne_civ].throne_room[7] + 0x8b,10,0xec,
@@ -4354,7 +4354,7 @@ i32 ThroneRoomWindow::render()
                throneroom_piece_rects[7][level].x - 1,
                throneroom_piece_rects[7][level].y - 1);
   }
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (hd_art) hd_throne_room(this,0);     /* (port) HD graphics: the pack's room */
   result = 1;
   return result;
@@ -4634,7 +4634,7 @@ i32 ThroneRoomWindow::render_choices()
   else {
     if (throne_complete == 0) {
       for (idx = 0; idx < 8; idx++) {
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         if (civs[(throne_civ)].throne_room[idx] < 4) {
           loaded = surface.load_gif_resource(idx + 0xaa,10,0xec,&palette);
           if (loaded == 0) {
@@ -4654,7 +4654,7 @@ i32 ThroneRoomWindow::render_choices()
     else {
       bonus_bits = civs[throne_civ].throne_room[8];
       for (idx = 0; idx < 7; idx++) {
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         if ((1 << ((byte)idx & 0x1f) & (uint)bonus_bits) == 0) {
           loaded = surface.load_gif_resource(idx + 0xb2,10,0xec,&palette);
           if (loaded == 0) {
@@ -4848,16 +4848,16 @@ i32 EndgameMovieWindow::defeat_movie_wnd_create(uint civ)
   
   gfx_get_screen_rect(&screen_bounds);
   str_clear((char *)avi_path);
-  str_append((char *)avi_path,(const char *)&game_dirs.home);
-  str_append((char *)avi_path,(const char *)&str_loser_avi);
+  crt_strcat((char *)avi_path,(const char *)&game_dirs.home);
+  crt_strcat((char *)avi_path,(const char *)&str_loser_avi);
   file_handle = OpenFile(avi_path,&of_struct,0x4000);
   if (file_handle == -1) {
     result = 0;
   }
   else {
     str_clear((char *)dll_path);
-    str_append((char *)dll_path,(const char *)&game_dirs.home);
-    str_append((char *)dll_path,(const char *)&str_civ2art_dll);
+    crt_strcat((char *)dll_path,(const char *)&game_dirs.home);
+    crt_strcat((char *)dll_path,(const char *)&str_civ2art_dll);
     file_handle = OpenFile(dll_path,&of_struct,0x4000);
     if (file_handle == -1) {
       result = 0;
@@ -4913,10 +4913,10 @@ void EndgameMovieWindow::defeat_movie_wnd_play()
   
   music_play_track(2,1);
   handle_show_raise();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   set_palette(&palette);
   media_wnd.SurfaceWindow::show();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   media_wnd.window.set_capture();
   gfx_set_text_color_index(0xff);
   advance = 0;
@@ -4967,10 +4967,10 @@ void EndgameMovieWindow::defeat_movie_wnd_play()
   media_wnd.window.set_modal_idle_callback(0);
   media_wnd.window.release_capture();
   media_wnd.window.hide();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   main_frame_wnd_block.main_frame_wnd.set_palette((GamePalette *)&game_palette_block.game_palette);
   hide();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   return;
 }
 
@@ -5131,14 +5131,14 @@ i32 EndgameMovieWindow::arrival_movie_wnd_create(int civ)
   gfx_get_screen_rect(&screen_bounds);
   file_require_cdrom((const char *)&str_civ2_civ2_exe);
   str_clear((char *)avi_path);
-  str_append((char *)avi_path,(const char *)&str_civ2_video_winwin_avi);
+  crt_strcat((char *)avi_path,(const char *)&str_civ2_video_winwin_avi);
   found = file_resolve_path((const char *)avi_path);
   if (found == 0) {
     result = 0;
   }
   else {
     str_clear((char *)dll_path);
-    str_append((char *)dll_path,(const char *)&str_civ2_civ2art_dll_2);
+    crt_strcat((char *)dll_path,(const char *)&str_civ2_civ2art_dll_2);
     found = file_resolve_path((const char *)dll_path);
     if (found == 0) {
       result = 0;
@@ -5187,10 +5187,10 @@ void EndgameMovieWindow::arrival_movie_wnd_play()
   int page;
   
   handle_show_raise();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   set_palette(&palette);
   media_wnd.SurfaceWindow::show();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   media_wnd.window.set_capture();
   gfx_set_text_color_index(0xff);
   str_clear((char *)movie_caption_text);
@@ -5247,10 +5247,10 @@ void EndgameMovieWindow::arrival_movie_wnd_play()
   media_wnd.window.set_modal_idle_callback(0);
   media_wnd.window.release_capture();
   media_wnd.window.hide();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   hide();
   main_frame_wnd_block.main_frame_wnd.set_palette((GamePalette *)&game_palette_block.game_palette);
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   return;
 }
 
@@ -5339,7 +5339,7 @@ void __cdecl endgame_show_centauri_beaten(uptr civ)
   }
   font2.set_styled(0,0x12,3);
   str_clear((char *)dll_path);
-  str_append((char *)dll_path,(const char *)&str_civ2_civ2art_dll_3);
+  crt_strcat((char *)dll_path,(const char *)&str_civ2_civ2art_dll_3);
   status = file_resolve_path((const char *)dll_path);
   if (status != 0) {
     dll.load((const char *)dll_path);
@@ -5356,10 +5356,10 @@ void __cdecl endgame_show_centauri_beaten(uptr civ)
     surface_wnd.DibSurface::blit(&backup_surface,&text_rect,&text_rect);
     backup_surface.set_palette(&palette);
     ((WndBase *)&frame_wnd)->handle_show_raise();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     ((WndBase *)&frame_wnd)->set_palette(&palette);
     surface_wnd.SurfaceWindow::show();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     surface_wnd.window.set_capture();
     gfx_set_text_color_index(0xff);
     text_clear();
@@ -5408,10 +5408,10 @@ void __cdecl endgame_show_centauri_beaten(uptr civ)
     }
     surface_wnd.window.release_capture();
     surface_wnd.window.hide();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     ((WndBase *)&frame_wnd)->set_palette((GamePalette *)&game_palette_block.game_palette);
     ((WndBase *)&frame_wnd)->hide();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     dll.dll_handle_free();
   }
   return;
@@ -6053,7 +6053,7 @@ i32 DestroyedCivsWindow::create(uint killer)
   
   gfx_get_screen_rect(&screen_bounds);
   str_clear((char *)dll_path);
-  str_append((char *)dll_path,(const char *)&str_civ2_mk_dll_2);
+  crt_strcat((char *)dll_path,(const char *)&str_civ2_mk_dll_2);
   found = file_resolve_path((const char *)dll_path);
   if (found == 0) {
     result = 0;
@@ -6110,10 +6110,10 @@ void DestroyedCivsWindow::run()
   font2.init_empty();
   ON_SCOPE_EXIT(font2.destroy());
   handle_show_raise();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   set_palette(&palette);
   surface_wnd.SurfaceWindow::show();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   surface_wnd.window.set_capture();
   for (entry = 0; entry < 0xc; entry++) {
     if (destroyed_civs.killers[entry] == (char)killer_civ) {
@@ -6126,7 +6126,7 @@ void DestroyedCivsWindow::run()
       slide_up();
       ui_delay_ticks(0x3c);
       do {
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         now = timeGetTime();
         if (2 < game.multiplayer) {
           net.process_messages(1,0);
@@ -6171,10 +6171,10 @@ void DestroyedCivsWindow::run()
   surface_wnd.window.set_modal_idle_callback(0);
   surface_wnd.window.release_capture();
   surface_wnd.window.hide();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   set_palette((GamePalette *)&game_palette_block.game_palette);
   hide();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   return;
 }
 
@@ -6313,7 +6313,7 @@ void DestroyedCivsWindow::slide_down()
   while (start_time = tick, (int)slide_y < 0x133) {
     slide_step(0xf);
     do {
-      win_flush_pending_msgs();
+      win_dispatch_custom_msgs();
       tick = timeGetTime();
       if (2 < game.multiplayer) {
         net.process_messages(1,0);
@@ -6328,7 +6328,7 @@ void DestroyedCivsWindow::slide_up()
 
 {
   while (-0xad < (int)slide_y) {
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     slide_step(0xfffffffc);
   }
   return;
@@ -6493,11 +6493,11 @@ i32 CouncilWindow::init(u32 civ,int cheat_mode)
     for (advisor = 0; advisor < 5; advisor++) {
       str_clear(advisor_codes[advisor]);
     }
-    str_append(advisor_codes[0],(const char *)&str_m_2);
-    str_append(advisor_codes[1],(const char *)&str_s);
-    str_append(advisor_codes[2],(const char *)&str_t);
-    str_append(advisor_codes[3],(const char *)&str_f);
-    str_append(advisor_codes[4],(const char *)&str_a_2);
+    crt_strcat(advisor_codes[0],(const char *)&str_m_2);
+    crt_strcat(advisor_codes[1],(const char *)&str_s);
+    crt_strcat(advisor_codes[2],(const char *)&str_t);
+    crt_strcat(advisor_codes[3],(const char *)&str_f);
+    crt_strcat(advisor_codes[4],(const char *)&str_a_2);
     for (advisor = 0; advisor < 5; advisor++) {
       str_append_int(advisor_codes[advisor],
                          council_settings[advisor + 1]);
@@ -6519,7 +6519,7 @@ i32 CouncilWindow::init(u32 civ,int cheat_mode)
     text_append((const char *)&str_anarchy);
   }
   text_append_int(council_era);
-  str_append((char *)council_text_file,(const char *)&textbuf.buf);
+  crt_strcat((char *)council_text_file,(const char *)&textbuf.buf);
   if ((council_active_2 == 0) &&
      (choice = load_speech(0), choice == 0)) {
     result = 0;
@@ -6529,9 +6529,9 @@ i32 CouncilWindow::init(u32 civ,int cheat_mode)
                (RECT *)(iptr)((u8 *)&speech_rect),0x84008);
     video.create_child((const char*)&str_empty_160,0x200,0,0,this);
     str_clear((char *)avi_path);
-    str_append((char *)avi_path,(const char *)&str_civ2_video);
-    str_append((char *)avi_path,(const char *)council_text_file);
-    str_append((char *)avi_path,(const char *)&str_avi_3);
+    crt_strcat((char *)avi_path,(const char *)&str_civ2_video);
+    crt_strcat((char *)avi_path,(const char *)council_text_file);
+    crt_strcat((char *)avi_path,(const char *)&str_avi_3);
     choice = file_resolve_path((const char *)avi_path);
     if (choice == 0) {
       result = 0;
@@ -6572,11 +6572,11 @@ void CouncilWindow::run_modal()
   council_close_button.show_and_redraw();
   dialog.show_modal(0);
   this->SurfaceWindow::show();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   if (council_active_2 != 0) {
     ((WndBase *)&video_window_head)->move_xy(ui_metrics.border_width + 1,ui_metrics.caption_height + 1);
     ((SurfaceWindow *)&video_head)->SurfaceWindow::show();
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     ((AviPlayer *)&video_head)->play();
   }
   if (2 < game.multiplayer) {
@@ -6587,7 +6587,7 @@ void CouncilWindow::run_modal()
   snd_wave_stop_all();
   draw_background();
   ((WndBase *)&window)->hide();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   dialog.close();
   main_frame_wnd_block.main_frame_wnd.set_palette((GamePalette *)&game_palette_block.game_palette);
   screen_fade_in();
@@ -6813,7 +6813,7 @@ i32 CouncilWindow::load_speech(uptr advisor)
     speech_line_params[0] = value;
     str_clear(speech_lines[0]);
     str_trim((*(char * *)&text_parse.line_cursor));
-    str_append(speech_lines[0],(const char *)(*(char * *)&text_parse.line_cursor));
+    crt_strcat(speech_lines[0],(const char *)(*(char * *)&text_parse.line_cursor));
     line_idx = 1;
     matched = true;
     skip_read = false;
@@ -6875,7 +6875,7 @@ i32 CouncilWindow::load_speech(uptr advisor)
           str_clear(speech_lines[line_idx]);
           str_trim((*(char * *)&text_parse.line_cursor));
           if (*(*(char * *)&text_parse.line_cursor) != '*') {
-            str_append(speech_lines[line_idx],(const char *)(*(char * *)&text_parse.line_cursor));
+            crt_strcat(speech_lines[line_idx],(const char *)(*(char * *)&text_parse.line_cursor));
           }
           line_idx++;
           matched = true;
@@ -6939,7 +6939,7 @@ void CouncilWindow::draw_speech(int mode)
         }
       }
       repaint();
-      wnd_flush_paint();
+      win_dispatch_all_paints();
     }
   }
   return;
@@ -6997,10 +6997,10 @@ void __cdecl council_on_advisor_button(uptr button_id)
   self = council_state.wnd;
   council_state.video_busy = 1;
   snd_wave_stop_all();
-  self->video.pause();
+  avi_play_pause(&self->video);
   if (button_id == 0xca) {
     self->draw_speech(0xffffffff);
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     self->window.end_modal_loop();
   }
   else if (self->council_active_2 == 0) {
@@ -7009,7 +7009,7 @@ void __cdecl council_on_advisor_button(uptr button_id)
     loaded = self->load_speech(button_id);
     if (loaded == 0) {
       self->draw_speech(0xffffffff);
-      wnd_flush_paint();
+      win_dispatch_all_paints();
       self->window.end_modal_loop();
     }
     else {
@@ -7100,7 +7100,7 @@ void __cdecl council_on_video_end(void)
       self->speech_advisor_index = self->speech_advisor_index + 1;
     }
   }
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   council_state.video_busy = 0;
   return;
 }

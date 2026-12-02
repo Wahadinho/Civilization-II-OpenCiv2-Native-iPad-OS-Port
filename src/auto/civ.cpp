@@ -835,7 +835,7 @@ void EditorWindow::tech_editor_dialog_run()
   this->SurfaceWindow::show();
   ((ModalMenuWindow *)&window)->run_modal_loop();
   while (editor_lists.running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   if (editor_ui.bg_surface != (DibSurface *)0x0) {
     editor_ui.bg_surface->surface_delete(1);
@@ -1713,7 +1713,7 @@ void __cdecl rules_load(i32 load_civ_data)
   }
   rules_parse_sections(load_civ_data);
   __chdir(((i8 *)&game_dirs.home));
-  input_flush_events();
+  win_drain_input_msgs();
   return;
 }
 
@@ -1859,7 +1859,7 @@ void __cdecl science_advisor_draw(void)
                        (int)civs[civ].research_progress,max_value,bar_height,value,bar_flag);
     box_bottom = cur_y + 0x20;
     cur_y = box_bottom;
-    rect_set((RECT *)frame_rect2,advisor_state.client_rect + 2,box_top,advisor_state.client_right - 2,box_bottom);
+    SetRect((RECT *)frame_rect2,advisor_state.client_rect + 2,box_top,advisor_state.client_right - 2,box_bottom);
     gfx_draw_rect_frame(&advisor_state.window,(RECT *)frame_rect2,0x29);
     cur_y += 6;
   }
@@ -1940,7 +1940,7 @@ void __cdecl science_advisor_draw(void)
     item_index = value;
   }
   if (advisor_state.controls_created == 0) {
-    rect_set((RECT *)frame_rect2,list_left,list_bottom,list_right,list_bottom + scrollbar_height);
+    SetRect((RECT *)frame_rect2,list_left,list_bottom,list_right,list_bottom + scrollbar_height);
     ((Scrollbar *)((i8 *)&advisor_state.scrollbar))->create((Wnd *)&advisor_state.wnd,200,(RECT *)frame_rect2,0);
     max_value = int_clamp((rows_per_page - 1 + known_count) / rows_per_page - 1,0,999);
     ((Scrollbar *)((i8 *)&advisor_state.scrollbar))->set_range(0,max_value);
@@ -2018,14 +2018,14 @@ void __cdecl science_advisor_show(int civ)
   rect_set_xywh((RECT *)button_rect,2,0,0x129,0x18);
   client_y = advisor_state.client_y;
   rect_h = rect_height((RECT *)button_rect);
-  rect_offset((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
-  rect_offset((RECT *)button_rect,299,0);
+  OffsetRect((RECT *)button_rect,advisor_state.client_x,(client_y - rect_h) + 0x18e);
+  OffsetRect((RECT *)button_rect,299,0);
   label = (iptr)label_string(label_table.string_ids[0x147]);
   ((Button *)((i8 *)&advisor_state.close_button))->create((Wnd *)&advisor_state.wnd,100,(RECT *)button_rect,(const char *)label);
   ((Button *)((i8 *)&advisor_state.close_button))->set_callback((CtrlNotifyFn)advisor_on_close_clicked);
   ((Button *)((i8 *)&advisor_state.close_button))->set_default_button();
   ((Button *)((i8 *)&advisor_state.close_button))->set_cancel_button();
-  rect_offset((RECT *)button_rect,0xfffffed5,0);
+  OffsetRect((RECT *)button_rect,0xfffffed5,0);
   label = (iptr)label_string(label_table.string_ids[0x173]);
   ((Button *)((i8 *)&advisor_state.toggle_button))->create((Wnd *)&advisor_state.wnd,0x65,(RECT *)button_rect,(const char *)label);
   ((Button *)((i8 *)&advisor_state.toggle_button))->set_callback((CtrlNotifyFn)science_advisor_on_goal_clicked);
@@ -8015,7 +8015,7 @@ void EditorWindow::cosmic_editor_dialog()
   this->SurfaceWindow::show();
   ((ModalMenuWindow *)&window)->run_modal_loop();
   while (editor_lists.running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   if (editor_ui.bg_surface != (DibSurface *)0x0) {
     editor_ui.bg_surface->surface_delete(1);

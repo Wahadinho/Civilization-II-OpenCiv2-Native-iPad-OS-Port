@@ -27,14 +27,6 @@ void DibSurface::release()
   return;
 }
 
-/* 00408680 auto */
-void __cdecl rect_set(RECT *rect,int left,int top,int right,int bottom)
-
-{
-  SetRect(rect,left,top,right,bottom);
-  return;
-}
-
 /* 004086c0 auto */
 void __cdecl rect_set_xywh(RECT *rect,int x,int y,int width,int height)
 
@@ -253,14 +245,6 @@ GamePalette *GamePalette::scalar_destruct(uint flags)
     operator_delete(this);
   }
   return this;
-}
-
-/* 0043c790 auto */
-void __cdecl rect_offset(RECT *rect,int dx,int dy)
-
-{
-  OffsetRect(rect,dx,dy);
-  return;
 }
 
 /* 0043c7c0 auto */
@@ -1515,7 +1499,7 @@ void __cdecl gfx_repaint_main_windows(void)
   ((SurfaceWindow *)((i8 *)&minimap_state.window))->repaint();
   ((SurfaceWindow *)((i8 *)&status_wnd.window))->repaint();
   ((SurfaceWindow *)((i8 *)&city_wnd.window))->repaint();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   return;
 }
 
@@ -2021,14 +2005,6 @@ void __cdecl gfx_reset_zoom_scale(void)
   return;
 }
 
-/* 0047df80 auto */
-void __cdecl rect_intersect_into(LPRECT dest,RECT *rect_a,RECT *rect_b)
-
-{
-  IntersectRect(dest,rect_a,rect_b);
-  return;
-}
-
 /* 0049621d auto */
 PortraitDialog::PortraitDialog()
 
@@ -2133,7 +2109,7 @@ void PortraitDialog::run()
   ((ModalMenuWindow *)&window)->run_modal_loop();
   ((ModalMenuWindow *)&window)->set_modal_idle_callback(0);
   ((WndBase *)&window)->hide();
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   ((Control *)cancel_button_bytes)->hide();
   ((Control *)ok_button_bytes)->hide();
   civs[civ].leader_portrait = (u8)result;
@@ -2692,15 +2668,7 @@ i32 Sprite::height()
 void __cdecl rect_deflate(RECT *rect,int dx,int dy)
 
 {
-  rect_inflate(rect,-dx,-dy);
-  return;
-}
-
-/* 004bb840 auto */
-void __cdecl rect_inflate(RECT *rect,int dx,int dy)
-
-{
-  InflateRect(rect,dx,dy);
+  InflateRect(rect,-dx,-dy);
   return;
 }
 
@@ -2880,7 +2848,7 @@ i32 __cdecl gfx_dissolve_blit(DibSurface *surface,RECT *rect,uint cell_size,int 
     case 1:
       for (col = 0; col < cols; col++) {
         for (row = 0; row < rows; row++) {
-          win_flush_pending_msgs();
+          win_dispatch_custom_msgs();
           cells[(col * rows + row)].x =
                ((cols - col) - 1) * cell_size;
           cells[(col * rows + row)].y = row * cell_size;
@@ -2891,7 +2859,7 @@ i32 __cdecl gfx_dissolve_blit(DibSurface *surface,RECT *rect,uint cell_size,int 
     case 5:
       for (col = 0; col < cols; col++) {
         for (row = 0; row < rows; row++) {
-          win_flush_pending_msgs();
+          win_dispatch_custom_msgs();
           cells[(col * rows + row)].x = col * cell_size;
           cells[(col * rows + row)].y = row * cell_size;
         }
@@ -2900,7 +2868,7 @@ i32 __cdecl gfx_dissolve_blit(DibSurface *surface,RECT *rect,uint cell_size,int 
     case 3:
       for (row = 0; row < rows; row++) {
         for (col = 0; col < cols; col++) {
-          win_flush_pending_msgs();
+          win_dispatch_custom_msgs();
           cells[(row * cols + col)].x = col * cell_size;
           cells[(row * cols + col)].y = row * cell_size;
         }
@@ -2909,7 +2877,7 @@ i32 __cdecl gfx_dissolve_blit(DibSurface *surface,RECT *rect,uint cell_size,int 
     case 4:
       for (row = 0; row < rows; row++) {
         for (col = 0; col < cols; col++) {
-          win_flush_pending_msgs();
+          win_dispatch_custom_msgs();
           cells[(row * cols + col)].x = col * cell_size;
           cells[(row * cols + col)].y =
                ((rows - row) - 1) * cell_size;
@@ -2918,7 +2886,7 @@ i32 __cdecl gfx_dissolve_blit(DibSurface *surface,RECT *rect,uint cell_size,int 
     }
     if (mode == 5) {
       while (remaining != 0) {
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         pick = rand_range(0,remaining - 1);
         cell_x = cells[pick].x + area2.left;
         cell_y = cells[pick].y + area2.top;
@@ -2941,7 +2909,7 @@ i32 __cdecl gfx_dissolve_blit(DibSurface *surface,RECT *rect,uint cell_size,int 
     }
     else {
       while (remaining != 0) {
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         lo = (remaining - 1) - (rows * 0x14) / cell_size;
         if (lo < 1) {
           lo = 0;
@@ -3078,11 +3046,11 @@ gfx_draw_unit(DibSurface *surface,int unit,uint draw_flags,int px,int py,int zoo
       hd_shield_begin(0xf);     /* (port) HD: the pack's shield in that colour */
       ((Sprite *)((i8 *)&unit_shield_sprite))->draw((RECT *)clip_stack_shadow,surface,
                  side + stack_dx + shield_x,stack_dy + shield_y + 1);
-      rect_offset(&shield_rect,side,1);
+      OffsetRect(&shield_rect,side,1);
       (surface)->replace_color((RECT *)&shield_rect.left,0x106,0xf);
       (surface)->replace_color((RECT *)&shield_rect.left,0x105,0xf);
       hd_shield_end(surface,&shield_rect);
-      rect_offset(&shield_rect,-side,0xffffffff);
+      OffsetRect(&shield_rect,-side,0xffffffff);
     }
     hd_shield_begin(color_mid);
     ((Sprite *)((i8 *)&unit_shield_sprite))->draw((RECT *)clip_stack,surface,stack_dx + shield_x,
@@ -3095,11 +3063,11 @@ gfx_draw_unit(DibSurface *surface,int unit,uint draw_flags,int px,int py,int zoo
   hd_shield_begin(0x10);
   ((Sprite *)((i8 *)&unit_shield_sprite))->draw((RECT *)clip_shield_shadow,surface,side + shield_x,shield_y + 1
             );
-  rect_offset(&shield_rect,side,1);
+  OffsetRect(&shield_rect,side,1);
   (surface)->replace_color((RECT *)&shield_rect.left,0x106,0x10);
   (surface)->replace_color((RECT *)&shield_rect.left,0x105,0x10);
   hd_shield_end(surface,&shield_rect);
-  rect_offset(&shield_rect,-side,0xffffffff);
+  OffsetRect(&shield_rect,-side,0xffffffff);
   hd_shield_begin(color_primary);
   ((Sprite *)((i8 *)&unit_shield_sprite))->draw((RECT *)clip_shield,surface,shield_x,shield_y);
   (surface)->replace_color((RECT *)&shield_rect.left,0x106,color_primary);
@@ -3439,7 +3407,7 @@ gfx_draw_city(DibSurface *surface,int city,uint draw_flags,int px,int py,int zoo
       tmp = py + tmp;
       box_dx = gfx_zoom_scale(road_sprites_block.city_size_box_x_offsets[style2 * 8 + walled + size_idx * 2],
                                  zoom);
-      rect_offset((RECT *)&label_rect.left,px + box_dx,tmp);
+      OffsetRect((RECT *)&label_rect.left,px + box_dx,tmp);
       gfx_draw_rect_frame(surface,(RECT *)&label_rect.left,10);
       rect_deflate((RECT *)&label_rect.left,1,1);
       gfx_fill_rect(surface,(RECT *)&label_rect.left,color_primary);
@@ -3494,7 +3462,7 @@ gfx_draw_hline(DibSurface *surface,i32 x1,int x2,int y,i32 color)
 {
   i8 rect[16];
   
-  rect_set((RECT *)rect,x1,y,x2 + 1,y + 1);
+  SetRect((RECT *)rect,x1,y,x2 + 1,y + 1);
   gfx_fill_rect(surface,(RECT *)rect,color);
   return;
 }
@@ -3506,7 +3474,7 @@ gfx_draw_vline(DibSurface *surface,int x,i32 y1,int y2,i32 color)
 {
   i8 rect[16];
   
-  rect_set((RECT *)rect,x,y1,x + 1,y2 + 1);
+  SetRect((RECT *)rect,x,y1,x + 1,y2 + 1);
   gfx_fill_rect(surface,(RECT *)rect,color);
   return;
 }

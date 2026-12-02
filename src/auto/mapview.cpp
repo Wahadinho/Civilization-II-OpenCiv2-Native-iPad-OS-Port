@@ -219,11 +219,11 @@ void __cdecl minimap_draw_view_rect(void)
     minimap_tile_to_screen(map_views_block.map_view_recs[0].origin_x,map_views_block.map_view_recs[0].origin_y,&left,&top);
     minimap_tile_to_screen(map_views_block.mapview_end_x,map_views_block.mapview_end_y,&right,&bottom);
     if (left < right) {
-      rect_set((RECT *)rect,left,top,right + 1,bottom + 1);
+      SetRect((RECT *)rect,left,top,right + 1,bottom + 1);
       gfx_target_frame_rect((RECT *)rect,0x29);
     }
     else {
-      rect_set((RECT *)rect,right,top,left + 1,bottom + 1);
+      SetRect((RECT *)rect,right,top,left + 1,bottom + 1);
       gfx_target_frame_rect((RECT *)rect,0x29);
     }
   }
@@ -278,11 +278,11 @@ void __cdecl minimap_redraw(void)
       }
       screen_y += minimap_layout.tile_height;
     }
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     minimap_draw_view_rect();
     ((FrameWindow *)((i8 *)&minimap_state.window))->FrameWindow::draw_caption();
     ((DibSurface *)((i8 *)&minimap_state.window))->wnd_blit_surface();
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
   }
   return;
 }
@@ -1313,11 +1313,11 @@ void __cdecl mapview_draw_tile_number(i32 x,i32 y,int number,i32 color)
     rect_set_xywh((RECT *)rect,screen_x,screen_y,width,height);
     __itoa(number,num_text,10);
     gfx_set_text_color_index(10);
-    rect_offset((RECT *)rect,0xffffffff,0xffffffff);
+    OffsetRect((RECT *)rect,0xffffffff,0xffffffff);
     ((DibSurface *)((i8 *)&map_views_block.map_views))->draw_text_in_rect((GameFont *)&map_views_block.tile_number_font,(const char *)num_text,(RECT *)rect,0);
-    rect_offset((RECT *)rect,3,3);
+    OffsetRect((RECT *)rect,3,3);
     ((DibSurface *)((i8 *)&map_views_block.map_views))->draw_text_in_rect((GameFont *)&map_views_block.tile_number_font,(const char *)num_text,(RECT *)rect,0);
-    rect_offset((RECT *)rect,0xfffffffe,0xfffffffe);
+    OffsetRect((RECT *)rect,0xfffffffe,0xfffffffe);
     gfx_set_text_color_index(color);
     ((DibSurface *)((i8 *)&map_views_block.map_views))->draw_text_in_rect((GameFont *)&map_views_block.tile_number_font,(const char *)num_text,(RECT *)rect,0);
     ((DibSurface *)((i8 *)&map_views_block.map_views))->wnd_blit_surface_rect((RECT *)rect);
@@ -2190,7 +2190,7 @@ void MapView::draw_tile(int x,int y,int civ)
   tile_to_screen(&screen_x,&screen_y,x,y);
   draw_tile_terrain(this,screen_x,screen_y,x,y,civ,
                      (int)(short)zoom_u,-1);
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (2 < game.multiplayer) {
     net.process_messages(1,0);
   }
@@ -2340,7 +2340,7 @@ void MapView::tile_radius_rect(i32 tile_x,i32 tile_y,int radius,RECT *out_rect)
   left += half_tile_width_u * radius * -2;
   width2 = (radius * 2 + 1) * tile_width_u;
   rect_set_xywh((RECT *)rect,left,top,width2,(radius * 4 + 3) * half_tile_height_u);
-  rect_intersect_into(out_rect,(RECT *)rect,(RECT *)&client_rect);
+  IntersectRect(out_rect,(RECT *)rect,(RECT *)&client_rect);
   return;
 }
 
@@ -2448,12 +2448,12 @@ void MapView::blit_tile(i32 tile_x,i32 tile_y)
 void DibSurface::mapview_blit_with_net_pump()
 
 {
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (2 < game.multiplayer) {
     net.process_messages(1,0);
   }
   wnd_blit_surface();
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   if (2 < game.multiplayer) {
     net.process_messages(1,0);
   }
@@ -2537,7 +2537,7 @@ void MapView::redraw(int viewer_civ,int do_blit)
       minimap_redraw();
     }
     if ((map_click_in_progress == 0) && (net.mp_simultaneous_moves == '\0')) {
-      input_flush_events();
+      win_drain_input_msgs();
     }
     net.map_redraw_busy = 0;
   }

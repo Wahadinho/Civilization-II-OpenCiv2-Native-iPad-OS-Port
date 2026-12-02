@@ -2,22 +2,6 @@
  * (tools/gen_c.py, now edited directly), in address order. */
 #include "auto_common.h"
 
-/* 00407ff0 auto */
-void __cdecl win_flush_pending_msgs(void)
-
-{
-  win_dispatch_custom_msgs();
-  return;
-}
-
-/* 0040ef50 auto */
-void __cdecl win_pump_one_message(void)
-
-{
-  win_dispatch_one_message();
-  return;
-}
-
 /* 00414f02 auto */
 void __cdecl int_pairs_bubble_sort(int count,i32 *values,i32 *keys)
 
@@ -324,7 +308,7 @@ i32 __stdcall win_main(i32 instance,i32 prev_instance,i32 cmd_line,i32 show_cmd)
   else {
     started = app_startup(instance,prev_instance);
     if (started != 0) {
-      game_main_entry();
+      game_main();
       app_shutdown();
     }
   }
@@ -642,7 +626,7 @@ i32 __cdecl win_dispatch_one_message(void)
   
   got_msg = PeekMessageA(&msg,(HWND)0x0,0,0,1);
   if (got_msg == 0) {
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
     if (wnd_modal_stack_below_block.avi_idle_update_enabled != 0) {
       avi_update_current_frame();
     }
@@ -771,7 +755,7 @@ void __cdecl dbg_log_file_reg_atexit(void)
 void __cdecl dbg_log_file_atexit_dtor(void)
 
 {
-  dbg_log_file_dtor(((i8 *)&default_draw_font_obj_block.dbg_log_file));
+  dbg_log_close();
   return;
 }
 
@@ -864,14 +848,6 @@ void * __thiscall dbg_log_file_ctor(void *self)
   tick_count = GetTickCount();
   *(DWORD *)self = tick_count;
   return self;
-}
-
-/* 005d2498 auto */
-void __thiscall dbg_log_file_dtor(void *self)
-
-{
-  dbg_log_close();
-  return;
 }
 
 /* 005d24b3 auto */
@@ -1030,14 +1006,6 @@ ErrorContext::~ErrorContext()
   return;
 }
 
-/* 005dcb8c auto */
-void __cdecl mem_copy_src_dst(const void *src,void *dst,i32 size)
-
-{
-  mem_move_src_dst(src,dst,size);
-  return;
-}
-
 /* 005dcd70 auto */
 void __cdecl mem_handle_clone(HGLOBAL *handle_ptr)
 
@@ -1114,14 +1082,6 @@ HGLOBAL __cdecl mem_handle_free(HGLOBAL handle)
   return result;
 }
 
-/* 005dced3 auto */
-void __cdecl mem_move_src_dst(const void *src,void *dst,i32 size)
-
-{
-  crt_memmove(dst,src,size);
-  return;
-}
-
 /* 005dcef7 auto */
 SIZE_T __cdecl mem_handle_size(HGLOBAL handle)
 
@@ -1155,7 +1115,7 @@ int __cdecl mem_rle_decompress(void **buf_ptr)
     out_size = 0;
   }
   else {
-    mem_move_src_dst((const void *)*(iptr *)buf_ptr,src_copy,src_size);
+    crt_memmove(src_copy,(const void *)*(iptr *)buf_ptr,src_size);
     capacity2 = src_size * 2;
     out = (byte *)crt_realloc((void *)*(i32 *)buf_ptr,capacity2);
     if (out == (byte *)0x0) {
@@ -1324,7 +1284,7 @@ uint __cdecl mem_rle_compress(void **buf_ptr,int size)
       operator_delete(*buf_ptr);
       new_buf = operator_new(out_size);
       *buf_ptr = new_buf;
-      mem_move_src_dst(out_buf,(void *)*(iptr *)buf_ptr,out_size);
+      crt_memmove((void *)*(iptr *)buf_ptr,out_buf,out_size);
       operator_delete(out_buf);
     }
   }
@@ -1646,7 +1606,10 @@ void PtrListNode::set_prev(PtrListNode *prev)
 void PtrList::clear()
 
 {
-  clear_impl();
+  first_impl();
+  while (iter_node != 0) {
+    remove_current();
+  }
   return;
 }
 
@@ -1739,17 +1702,6 @@ void PtrList::remove_current()
       }
       iter_node = (uptr)next_node;
     }
-  }
-  return;
-}
-
-/* 005f0e13 auto */
-void PtrList::clear_impl()
-
-{
-  first_impl();
-  while (iter_node != 0) {
-    remove_current();
   }
   return;
 }

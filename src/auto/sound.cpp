@@ -59,12 +59,12 @@ void __cdecl snd_play_effect(int effect,int play_mode,int loop,SoundDoneFn done_
     }
     crt_strcat(wav_name,((i8 *)&snd_wav_ext_str));
     str_clear((char *)wav_path);
-    str_append((char *)wav_path,(const char *)&str_civ2_sound);
-    str_append((char *)wav_path,(const char *)wav_name);
+    crt_strcat((char *)wav_path,(const char *)&str_civ2_sound);
+    crt_strcat((char *)wav_path,(const char *)wav_name);
     str_clear((char *)local_path);
-    str_append((char *)local_path,(const char *)&net_map_lock_slots_block.scenario_dir_path);
-    str_append((char *)local_path,(const char *)&str_sound);
-    str_append((char *)local_path,(const char *)wav_name);
+    crt_strcat((char *)local_path,(const char *)&net_map_lock_slots_block.scenario_dir_path);
+    crt_strcat((char *)local_path,(const char *)&str_sound);
+    crt_strcat((char *)local_path,(const char *)wav_name);
     result = file_exists((const char *)local_path);
     if (result == 0) {
       drive = file_get_fallback_drive();
@@ -92,7 +92,7 @@ void __cdecl snd_play_effect(int effect,int play_mode,int loop,SoundDoneFn done_
     else {
       snd_wave_play((const char *)wav_path,(loop == 0) - 1 & 8,effect,done_callback);
     }
-    win_flush_pending_msgs();
+    win_dispatch_custom_msgs();
   }
   return;
 }
@@ -268,14 +268,6 @@ AviPlayer *AviPlayer::scalar_destruct(uint flags)
     operator_delete(this);
   }
   return this;
-}
-
-/* 005d48d0 auto */
-void __cdecl snd_shutdown(void)
-
-{
-  snd_wave_close_all();
-  return;
 }
 
 /* 005d48f0 auto */
@@ -2334,14 +2326,6 @@ void AviPlayer::loop_range(u32 first_frame,u32 last_frame)
   end_frame_u = last_frame;
   loop_u = 1;
   avi_play_start(this);
-  return;
-}
-
-/* 005dd51d auto */
-void AviPlayer::pause()
-
-{
-  avi_play_pause(this);
   return;
 }
 

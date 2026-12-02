@@ -476,7 +476,7 @@ void __cdecl unit_sound_editor_run(const char *title,i32 unit_type)
   ((SurfaceWindow *)((i8 *)&unit_sound_editor.window))->SurfaceWindow::show();
   ((ModalMenuWindow *)((i8 *)&unit_sound_editor.wnd))->run_modal_loop();
   while (main_frame_bg_surface_block.unit_sound_editor_running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   dlg_set_parent_window(0);
   ((FrameWindow *)((i8 *)&unit_sound_editor.window))->FrameWindow::close();
@@ -1425,7 +1425,7 @@ void EditorWindow::unit_editor_window_run()
   this->SurfaceWindow::show();
   ((ModalMenuWindow *)&window)->run_modal_loop();
   while (editor_lists.running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   if (editor_ui.bg_surface != (DibSurface *)0x0) {
     editor_ui.bg_surface->surface_delete(1);

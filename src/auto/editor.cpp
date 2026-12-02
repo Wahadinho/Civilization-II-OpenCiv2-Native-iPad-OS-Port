@@ -1175,7 +1175,7 @@ void EditorWindow::tribe_editor_main()
   this->SurfaceWindow::show();
   ((ModalMenuWindow *)&window)->run_modal_loop();
   while (editor_lists.running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   if (editor_ui.bg_surface != (DibSurface *)0x0) {
     editor_ui.bg_surface->surface_delete(1);
@@ -1677,7 +1677,7 @@ i32 __cdecl editor_text_edit_dialog(i32 *lines,const char *title)
   ((SurfaceWindow *)((i8 *)&editor_text_dlg.wnd))->SurfaceWindow::show();
   ((ModalMenuWindow *)((i8 *)&editor_text_dlg.inner))->run_modal_loop();
   while (editor_font_block.editor_text_active != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   ((FrameWindow *)((i8 *)&editor_text_dlg.wnd))->FrameWindow::close();
   result = editor_font_block.editor_text_result;

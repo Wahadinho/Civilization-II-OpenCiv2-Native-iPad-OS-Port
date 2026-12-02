@@ -548,14 +548,6 @@ void ListBox::clear()
   return;
 }
 
-/* 00421bd0 auto */
-void __cdecl input_flush_events(void)
-
-{
-  win_drain_input_msgs();
-  return;
-}
-
 /* 00421ca0 auto */
 void RadioGroup::enable_item(int index)
 
@@ -823,7 +815,7 @@ void Control::set_focus()
 
 {
   if (hwnd != 0) {
-    ctrl_hwnd_set_focus(hwnd);
+    SetFocus(hwnd);
   }
   return;
 }
@@ -1361,14 +1353,6 @@ int Control::get_rect()
 
 {
   return (int)&rect_left;
-}
-
-/* 005c90b0 auto */
-void __cdecl ctrl_hwnd_set_focus(HWND hwnd)
-
-{
-  SetFocus(hwnd);
-  return;
 }
 
 /* 005c90ca auto */
@@ -1998,8 +1982,8 @@ void __cdecl button_press_animated(HWND hwnd)
       block->pressed = 1;
       wnd_redraw_client(hwnd);
       block->pressed = 0;
-      ui_pump_messages();
-      ui_wait_ticks(8);
+      win_dispatch_all_messages();
+      timer_busy_wait_ticks(8);
       wnd_redraw_client(hwnd);
       modal_wnd.active_child = self->get_parent();
       ctrl_id = self->get_id();

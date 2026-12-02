@@ -2097,7 +2097,7 @@ void EditorWindow::events_editor_run()
   this->SurfaceWindow::show();
   ((ModalMenuWindow *)&window)->run_modal_loop();
   while (editor_lists.running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   if ((*(ScenarioEvents * *)&events_editor_backup) != (ScenarioEvents *)0x0) {
     (*(ScenarioEvents * *)&events_editor_backup)->events_delete(1);

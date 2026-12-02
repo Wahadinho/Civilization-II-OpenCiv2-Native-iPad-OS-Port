@@ -2712,7 +2712,7 @@ void NetSession::process_messages(int max_msgs,int wait_mode)
         ((u8 *)&unit_stack_check_enabled)[3] = '\0';
       }
       if ((net.msgq_normal_count < 0x12d) && (net.msgq_priority_count < 0x22)) {
-        ui_pump_messages();
+        win_dispatch_all_messages();
         max_msgs--;
       }
       if (net.msgq_priority_count < 0x22) {

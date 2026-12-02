@@ -25,7 +25,7 @@ i32 __cdecl setup_hotseat_game(void)
     ((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface))->load_gif_resource(0x5a,10,0xc0,&palette);
     main_frame_wnd_block.main_frame_wnd.set_bg_surface((DibSurface *)&minimap_window_block.setup_backdrop_surface);
     main_frame_wnd_block.main_frame_wnd.set_bg_color(0x9e);
-    wnd_flush_paint();
+    win_dispatch_all_paints();
     setup_dlg.dialog_pos_state = 3;
     setup_show_side_picture(0xffffffff,0);
     dlg.load_game_section((const char *)&str_hotseat1,1);
@@ -127,7 +127,7 @@ i32 __cdecl setup_hotseat_game(void)
             ((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface))->load_gif_resource(0x5a,10,0xc0,&palette);
             main_frame_wnd_block.main_frame_wnd.set_bg_surface((DibSurface *)&minimap_window_block.setup_backdrop_surface);
             main_frame_wnd_block.main_frame_wnd.set_bg_color(0x9e);
-            wnd_flush_paint();
+            win_dispatch_all_paints();
             result = 0;
             return result;
           }
@@ -156,7 +156,7 @@ i32 __cdecl setup_hotseat_game(void)
         ((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface))->load_gif_resource(0x5a,10,0xc0,&palette);
         main_frame_wnd_block.main_frame_wnd.set_bg_surface((DibSurface *)&minimap_window_block.setup_backdrop_surface);
         main_frame_wnd_block.main_frame_wnd.set_bg_color(0x9e);
-        wnd_flush_paint();
+        win_dispatch_all_paints();
         result = 0;
         return result;
       }
@@ -925,7 +925,7 @@ static void setup_net_reset_game(int first_pass,GamePalette *palette)
     ((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface))->load_gif_resource(0x5a,10,0xc0,palette);
     main_frame_wnd_block.main_frame_wnd.set_bg_surface((DibSurface *)&minimap_window_block.setup_backdrop_surface);
     main_frame_wnd_block.main_frame_wnd.set_bg_color(0x9e);
-    wnd_flush_paint();
+    win_dispatch_all_paints();
   }
   for (i = 0; i < 8; i++) {
     civ_view.intro_shown[i] = 0;
@@ -1205,7 +1205,7 @@ i32 __cdecl setup_mp_load_scenario(i32 mp_mode)
       ((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface))->load_gif_resource(0x5a,10,0xc0,&palette);
       main_frame_wnd_block.main_frame_wnd.set_bg_surface((DibSurface *)&minimap_window_block.setup_backdrop_surface);
       main_frame_wnd_block.main_frame_wnd.set_bg_color(0x9e);
-      wnd_flush_paint();
+      win_dispatch_all_paints();
       value = 1;
       return value;
     }
@@ -2654,14 +2654,14 @@ i32 __cdecl scenario_start_dialog(int game_mode)
       ((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface))->load_gif_resource(0x5a,10,0xc0,&palette);
       main_frame_wnd_block.main_frame_wnd.set_bg_surface((DibSurface *)&minimap_window_block.setup_backdrop_surface);
       main_frame_wnd_block.main_frame_wnd.set_bg_color(0x9e);
-      wnd_flush_paint();
+      win_dispatch_all_paints();
       load_result = game_load_dialog(1,game_mode,1);
       if (load_result != 0) {
         snd_play_effect(SND_MENUOK,0,0,0);
         ((DibSurface *)((i8 *)&minimap_window_block.setup_backdrop_surface))->load_gif_resource(0x5a,10,0xc0,&palette);
         main_frame_wnd_block.main_frame_wnd.set_bg_surface((DibSurface *)&minimap_window_block.setup_backdrop_surface);
         main_frame_wnd_block.main_frame_wnd.set_bg_color(0x9e);
-        wnd_flush_paint();
+        win_dispatch_all_paints();
         value = 1;
         return value;
       }
@@ -3068,7 +3068,7 @@ void __cdecl game_join_dialog(void)
       ((WndBase *)&map_views_block.map_view_recs[view_idx].window)->hide();
     }
   }
-  wnd_flush_paint();
+  win_dispatch_all_paints();
   alive_count = 0;
   ai_count = 0;
   human_count = 0;
@@ -3455,9 +3455,9 @@ void __cdecl setup_picwnd_load_image(i32 width,i32 height)
   ON_SCOPE_EXIT(surface_dtor(&surface));
   palette.init();
   ON_SCOPE_EXIT(palette.destroy());
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   surface.load_gif_resource(setup_picwnd_state.image_id + 900,10,0xc0,&palette);
-  win_flush_pending_msgs();
+  win_dispatch_custom_msgs();
   ((DibSurface *)((i8 *)&setup_picwnd_state.surface))->DibSurface::create(width,height);
   gfx_copy_rect_same_pos(&surface,(DibSurface *)&setup_picwnd_state.surface,0,0,width,height);
   surface.release();

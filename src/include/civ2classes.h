@@ -1006,14 +1006,14 @@ typedef struct FileObject {
     /* methods */
     i32 create(const char *path);    /* 00421bf0 */
     i32 map_close();    /* 00421c30 */
-    void write(char *data,i32 size);    /* 00421c60 */
+    i32 write(char *buf,DWORD size);    /* 00421c60 */
     i32 open(const char *path);    /* 004929c0 */
     i32 get_size();    /* 00492a80 */
-    void read(char *buf,i32 size);    /* 004bb370 */
+    i32 read(LPVOID buf,DWORD size);    /* 004bb370 */
     FileObject *init();    /* 005d7c00 */
     i32 close();    /* 005d7c6e */
     i32 seek_cur(i32 offset);    /* 00492a00 */
-    void read_line(char *buf,i32 max_len);    /* 00492a40 */
+    int read_line(char *buf,int max_len);    /* 00492a40 */
 } FileObject;
 #ifdef __cplusplus
 static_assert(sizeof(FileObject) == 0x98, "");
@@ -1351,7 +1351,6 @@ typedef struct NetMsgQueue {
     u32 prio_count;                 /* 0x5dd4 */
     /* methods */
     NetMsgQueue *construct();    /* 00514220 */
-    void clear();    /* 00514254 */
     void reset();    /* 00514272 */
     i32 enqueue(int sender,NetMsg *msg,uint msg_size);    /* 0051438f */
     i32 dequeue(i32 *out_sender,i32 *out_msg,i32 *out_size,int priority_only);    /* 005149d6 */
@@ -1926,7 +1925,6 @@ typedef struct PtrList {
     i32 first_impl();    /* 005f0770 */
     i32 next_impl();    /* 005f0833 */
     void remove_current();    /* 005f0c69 */
-    void clear_impl();    /* 005f0e13 */
     void destruct();    /* 005f04c0 */
 } PtrList;
 
@@ -2305,7 +2303,6 @@ typedef struct AviPlayer : SurfaceWindow {
     void play();    /* 005dd3c2 */
     void play_range(u32 first_frame,u32 last_frame);    /* 005dd3f1 */
     void loop_range(u32 first_frame,u32 last_frame);    /* 005dd4c2 */
-    void pause();    /* 005dd51d */
     void set_double_size(i32 enable);    /* 005dd71e */
     void set_transparent(int enable);    /* 005dd761 */
     void call_end_callback();    /* 005e3550 */

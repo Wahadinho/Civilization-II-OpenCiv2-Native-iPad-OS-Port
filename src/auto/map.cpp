@@ -5794,7 +5794,7 @@ void EditorWindow::terrain_editor_run()
   this->SurfaceWindow::show();
   ((ModalMenuWindow *)&window)->run_modal_loop();
   while (editor_lists.running != 0) {
-    win_pump_one_message();
+    win_dispatch_one_message();
   }
   if (editor_ui.bg_surface != (DibSurface *)0x0) {
     editor_ui.bg_surface->surface_delete(1);
@@ -6046,7 +6046,7 @@ map_animate_unit_move(int unit,int from_x,int from_y,int dir,int sound_id,int so
       rect_bottom2[view] = map_views_block.map_view_recs[view].unit_sprite_height + tmp - 1;
       cur_sx[view] = from_sx;
       cur_sy[view] = from_sy;
-      rect_set((RECT *)rect,rect_left2[view],rect_top2[view],
+      SetRect((RECT *)rect,rect_left2[view],rect_top2[view],
                          rect_right2[view] + 1,rect_bottom2[view] + 1);
       dim = rect_width((RECT *)rect);
       save_w[view] = dim;
@@ -6146,7 +6146,7 @@ map_animate_unit_move(int unit,int from_x,int from_y,int dir,int sound_id,int so
       }
       if ((((*((char *)&game.game_options + 1)) & (OPT_FAST_PIECE_SLIDE >> 8)) == 0) && (frame2 < num_frames - 1)) {
         do {
-          win_flush_pending_msgs();
+          win_dispatch_custom_msgs();
           now = timeGetTime();
           if (2 < game.multiplayer) {
             net.process_messages(1,0);
@@ -6277,7 +6277,7 @@ i32 __cdecl map_animate_explosion(i32 x,i32 y,int sound_id)
         }
       }
       do {
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         now = timeGetTime();
         if ((2 < game.multiplayer) &&
            (net.process_messages(1,0), net.nm_abort_kaboom_count != 0))
@@ -6334,10 +6334,10 @@ void __cdecl map_animate_nuke(int x,int y)
     ui_flush_input();
     snd_play_effect(SND_NUKEXPLO,0,0,0);
     if (((byte)game.game_options & OPT_SOUND) != 0) {
-      win_flush_pending_msgs();
+      win_dispatch_custom_msgs();
       last_time = timeGetTime();
       do {
-        win_flush_pending_msgs();
+        win_dispatch_custom_msgs();
         if (2 < game.multiplayer) {
           net.process_messages(1,0);
         }
@@ -6368,7 +6368,7 @@ void __cdecl map_animate_nuke(int x,int y)
                    anim_x,anim_y);
         ((DibSurface *)((i8 *)&map_views_block.map_views))->wnd_blit_surface_rect(&dirty_rect);
         do {
-          win_flush_pending_msgs();
+          win_dispatch_custom_msgs();
           if (2 < game.multiplayer) {
             net.process_messages(1,0);
           }

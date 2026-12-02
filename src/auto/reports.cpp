@@ -4780,7 +4780,7 @@ void __cdecl endgame_defeat_movie(int civ)
     window = (EndgameMovieWindow *)0x0;
   }
   else {
-    window = self->defeat_movie_wnd_construct();
+    window = self->movie_wnd_construct();
   }
   endgame_movie_window = window;
   if (window != (EndgameMovieWindow *)0x0) {
@@ -4797,7 +4797,7 @@ void __cdecl endgame_defeat_movie(int civ)
 }
 
 /* 004703d4 auto */
-EndgameMovieWindow *EndgameMovieWindow::defeat_movie_wnd_construct()
+EndgameMovieWindow *EndgameMovieWindow::movie_wnd_construct()
 
 {
   
@@ -4812,7 +4812,7 @@ EndgameMovieWindow *EndgameMovieWindow::defeat_movie_wnd_construct()
 }
 
 /* 004704ec auto */
-void EndgameMovieWindow::defeat_movie_wnd_destruct()
+void EndgameMovieWindow::movie_wnd_destruct()
 
 {
   int try_level;
@@ -5010,7 +5010,7 @@ void __cdecl defeat_movie_on_video_end(void)
 EndgameMovieWindow *EndgameMovieWindow::defeat_movie_wnd_scalar_destruct(uint flags)
 
 {
-  defeat_movie_wnd_destruct();
+  movie_wnd_destruct();
   if ((flags & 1) != 0) {
     operator_delete(this);
   }
@@ -5036,7 +5036,7 @@ void __cdecl endgame_spaceship_arrival(int civ)
       window = (EndgameMovieWindow *)0x0;
     }
     else {
-      window = self->arrival_movie_wnd_construct();
+      window = self->movie_wnd_construct();
     }
     spaceship_arrival_window = (EndgameMovieWindow *)window;
     if (window != (EndgameMovieWindow *)0x0) {
@@ -5070,43 +5070,6 @@ void __cdecl endgame_spaceship_arrival(int civ)
       spaceship_arrival_window = 0;
     }
   }
-  return;
-}
-
-/* 00471362 auto */
-EndgameMovieWindow *EndgameMovieWindow::arrival_movie_wnd_construct()
-
-{
-  
-  this->ModalMenuWindow::construct();
-  palette.init();
-  media_wnd.construct();
-  movie_dll.init();
-  movie_caption_font.init_empty();
-  surface_ctor(&movie_frame_surface);
-  advance_civ = 0;
-  return this;
-}
-
-/* 0047147a auto */
-void EndgameMovieWindow::arrival_movie_wnd_destruct()
-
-{
-  int try_level;
-  
-  try_level = try_level & 0xff;
-  (*((char *)&try_level + 0)) = 4;
-  /* inlined unwind funclet 004714f9 */ { surface_dtor(&movie_frame_surface); }
-  (*((char *)&try_level + 0)) = 3;
-  /* inlined unwind funclet 00471508 */ { movie_caption_font.destroy(); }
-  (*((char *)&try_level + 0)) = 2;
-  /* inlined unwind funclet 00471517 */ { movie_dll.free(); }
-  (*((char *)&try_level + 0)) = 1;
-  /* inlined unwind funclet 00471526 */ { media_wnd.destruct(); }
-  try_level = try_level & 0xffffff00;
-  /* inlined unwind funclet 00471535 */ { palette.destroy(); }
-  try_level = 0xffffffff;
-  /* inlined unwind funclet 00471544 */ { destruct(); }
   return;
 }
 
@@ -5421,7 +5384,7 @@ void __cdecl endgame_show_centauri_beaten(uptr civ)
 void *EndgameMovieWindow::arrival_movie_wnd_scalar_destruct(uint flags)
 
 {
-  arrival_movie_wnd_destruct();
+  movie_wnd_destruct();
   if ((flags & 1) != 0) {
     operator_delete(this);
   }

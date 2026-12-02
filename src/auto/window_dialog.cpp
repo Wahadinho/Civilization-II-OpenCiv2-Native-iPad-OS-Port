@@ -181,7 +181,7 @@ void __cdecl active_dialog_static_init(void)
 /* 0059d37d auto */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void __cdecl dialog_edit_on_change(void)
+void __cdecl dialog_restart_timeout(void)
 
 {
   dialog_state.timeout_start = timer_ticks();
@@ -190,13 +190,6 @@ void __cdecl dialog_edit_on_change(void)
 
 /* 0059d397 auto */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void __cdecl dialog_radio_on_select(void)
-
-{
-  dialog_state.timeout_start = timer_ticks();
-  return;
-}
 
 /* 0059d3b1 auto */
 void __cdecl dlg_set_palette(iptr palette)
@@ -2323,7 +2316,7 @@ void Dialog::select_option(DialogOption *option,int redraw)
       scrolled = true;
     }
     top_option = column_start_index(option_count - 1);
-    top_option = int_clamp_b(top_index,0,top_option);
+    top_option = int_clamp(top_index,0,top_option);
     top_option = (i32)option_at(top_option);
     list_top_option[cur_pane] = (DialogOption *)top_option;
     prev_option = selected_option;
@@ -2382,7 +2375,7 @@ i32 Dialog::option_at_point(int x,int y)
     }
     else if (x < list_client_rect[cur_pane].right) {
       top_index = option_group_index(list_top_option[cur_pane]);
-      result = int_clamp_b(list_rows[cur_pane] *
+      result = int_clamp(list_rows[cur_pane] *
                            ((x - list_client_rect[cur_pane].left) /
                            (int)list_column_width[cur_pane]) +
                            (y - list_client_rect[cur_pane].top) /
@@ -2605,7 +2598,7 @@ void Dialog::create_radio_group(uint *labels)
     }
     item_index++;
   }
-  ((RadioGroup *)radio_group)->set_select_callback((RadioNotifyFn)dialog_radio_on_select);
+  ((RadioGroup *)radio_group)->set_select_callback((RadioNotifyFn)dialog_restart_timeout);
   ((RadioGroup *)radio_group)->set_dblclick_callback(dialog_radio_on_dblclick);
 }
 
@@ -2874,7 +2867,7 @@ void Dialog::create_edit_fields()
                  edit_x + edit_label_width,count * i + edit_y,text,(const char *)value)
       ;
       if (2 < game.multiplayer) {
-        ((EditControl *)(edit_controls + i * 0x48))->set_change_callback((CtrlNotifyFn)dialog_edit_on_change)
+        ((EditControl *)(edit_controls + i * 0x48))->set_change_callback((CtrlNotifyFn)dialog_restart_timeout)
         ;
       }
       ((EditControl *)(edit_controls + i * 0x48))->set_max_len(edit_field->max_len);
@@ -3602,7 +3595,7 @@ void __cdecl dialog_list_on_mousemove(i32 x,i32 y)
             hit = (int)dialog_state.active->list_rows[dialog_state.active->cur_pane];
             rows = (int)dialog_state.active->list_rows[dialog_state.active->cur_pane];
             last_col = dialog_state.active->column_of_index((int)dialog_state.active->option_count - 1);
-            hit = int_clamp_b(top_index + hit,0,rows * last_col);
+            hit = int_clamp(top_index + hit,0,rows * last_col);
             top_index = dialog_state.active->option_group_index(dialog_state.active->selected_option);
             for (sel_index = top_index % (int)dialog_state.active->list_rows[dialog_state.active->cur_pane] + hit;
                 (int)dialog_state.active->list_rows[dialog_state.active->cur_pane] + sel_index <
@@ -3610,7 +3603,7 @@ void __cdecl dialog_list_on_mousemove(i32 x,i32 y)
                 (int)dialog_state.active->columns + hit;
                 sel_index = sel_index + (int)dialog_state.active->list_rows[dialog_state.active->cur_pane]) {
             }
-            value = int_clamp_b(sel_index,0,(int)dialog_state.active->option_count - 1);
+            value = int_clamp(sel_index,0,(int)dialog_state.active->option_count - 1);
             value = (i32)dialog_state.active->option_at(value);
             dialog_state.active->selected_option = (DialogOption *)value;
             value = (i32)dialog_state.active->option_at(hit);
@@ -3638,7 +3631,7 @@ void __cdecl dialog_list_on_mousemove(i32 x,i32 y)
              ) {
             value = (i32)dialog_state.active->option_at(top_index + 1);
             dialog_state.active->list_top_option[dialog_state.active->cur_pane] = (DialogOption *)value;
-            value = int_clamp_b((int)dialog_state.active->list_rows[dialog_state.active->cur_pane]
+            value = int_clamp((int)dialog_state.active->list_rows[dialog_state.active->cur_pane]
                                  * (int)dialog_state.active->columns + top_index + 1 - 1,0,
                                  (int)dialog_state.active->option_count - 1);
             value = (i32)dialog_state.active->option_at(value);

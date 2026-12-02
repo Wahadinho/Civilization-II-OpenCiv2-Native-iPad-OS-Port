@@ -1819,7 +1819,7 @@ void __cdecl net_lock_wait_idle_cb(void)
 }
 
 /* 0051f17e auto */
-void __cdecl net_pump_idle_cb(void)
+void __cdecl net_modal_idle_poll(void)
 
 {
   net.process_messages(1,0);
@@ -2882,14 +2882,6 @@ void __cdecl net_reset_error_counts(void)
   for (i = 0; i < 7; i++) {
     net.lost_conn_by_player[i] = 0;
   }
-  return;
-}
-
-/* 0059c301 auto */
-void __cdecl net_modal_idle_poll(void)
-
-{
-  net.process_messages(1,0);
   return;
 }
 

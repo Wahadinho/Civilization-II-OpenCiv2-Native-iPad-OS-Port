@@ -17,8 +17,7 @@ void __cdecl minimap_redraw(void); /* 0040733c */
 void __cdecl minimap_on_lbuttonup(int mouse_x,int mouse_y); /* 004074dc */
 void __cdecl minimap_on_rbuttonup(int mouse_x,int mouse_y); /* 00407658 */
 void __cdecl minimap_calc_rect(void); /* 0040785b */
-void __cdecl minimap_on_size(void); /* 0040795a */
-void __cdecl minimap_on_move(void); /* 00407980 */
+void __cdecl minimap_save_rect(void); /* 0040795a */
 void __cdecl minimap_window_create(void); /* 004079a6 */
 void __cdecl minimap_window_destroy(void); /* 00407b31 */
 int __cdecl rect_width(RECT *rect); /* 00407f90 */
@@ -100,8 +99,7 @@ void __cdecl unit_blink_timer_tick(void); /* 004131c0 */
 void __cdecl eot_blink_timer_tick(void); /* 0041325d */
 void __cdecl mapview_calc_rect(void); /* 004132b7 */
 bool __cdecl mapview_on_close(void); /* 00413350 */
-void __cdecl mapview_on_size(void); /* 004133c2 */
-void __cdecl mapview_on_move(void); /* 0041341c */
+void __cdecl mapview_save_rect(void); /* 004133c2 */
 void __cdecl mapview_on_caption_button(i32 button); /* 004135ab */
 void __cdecl mapviews_create_all(void); /* 00413a90 */
 void __cdecl mapviews_destroy_all(void); /* 00413bd1 */
@@ -122,7 +120,6 @@ void __cdecl tech_editor_on_ok(void); /* 00415a40 */
 void __cdecl tech_editor_fill_usage_list(void); /* 00415b52 */
 void __cdecl tech_editor_on_rename(void); /* 00415e53 */
 void __cdecl tech_editor_on_help(void); /* 0041612e */
-void __cdecl tech_editor_on_cancel(void); /* 0041618d */
 void __cdecl tech_editor_on_edit_icon(void); /* 004161b5 */
 void __cdecl tech_editor_on_combo(int ctrl_id); /* 0041623d */
 void __cdecl tech_editor_run(void); /* 00417566 */
@@ -176,7 +173,6 @@ i32 __cdecl popup_game_flags(const char *section,i32 flags); /* 00421e70 */
 i32 __cdecl popup_game(const char *section); /* 00421ea0 */
 i32 __cdecl dlg_game_text_input(const char *section,i32 max_len,char *buf,const char *default_text); /* 00421ed0 */
 void __cdecl text_append_year(i32 year); /* 00421f10 */
-void __cdecl net_gamelist_poll_idle(void); /* 0042415c */
 void __cdecl net_join_wait_server_idle(void); /* 0042417a */
 void __cdecl net_join_wait_gamestate_idle(void); /* 004241f8 */
 void __cdecl net_join_wait_player_list_idle(void); /* 0042433c */
@@ -206,7 +202,6 @@ int __cdecl strpool_add_padded(const char *text,uint min_size); /* 00428b68 */
 void __cdecl city_editor_request_redraw(void); /* 00428d00 */
 void __cdecl city_editor_on_ok(void); /* 00428d1b */
 void __cdecl city_editor_on_help(void); /* 00428d48 */
-void __cdecl city_editor_on_cancel(void); /* 00428da7 */
 void __cdecl city_editor_on_edit_icon(void); /* 00428dcf */
 void __cdecl city_editor_on_edit_misc(void); /* 00428e50 */
 void __cdecl city_editor_on_combo_change(i32 unused); /* 00428fd2 */
@@ -925,14 +920,15 @@ void __cdecl tribe_editor_on_ok(void); /* 004a4249 */
 void __cdecl tribe_editor_rename_commodity(void); /* 004a4304 */
 void __cdecl tribe_editor_rename_govt(void); /* 004a44c6 */
 void __cdecl tribe_editor_rename_title(void); /* 004a468b */
+void __cdecl editor_popup_help(const char *file,const char *section);
 void __cdecl tribe_editor_on_help(void); /* 004a496c */
-void __cdecl tribe_editor_on_cancel(void); /* 004a49cb */
 void __cdecl tribe_editor_on_combo(int ctrl_id); /* 004a49f3 */
 void __cdecl tribe_editor_run(void); /* 004a5d92 */
 void __cdecl popup_text_with_advance(const char *filename,const char *section,i32 dlg_flags,int advance,i32 sprite_flags); /* 004a6b80 */
 i32 __cdecl popup_text_with_improvement(const char *filename,const char *section,i32 dlg_flags,int improvement,i32 sprite_flags); /* 004a6bdc */
 i32 __cdecl popup_text_with_unit_sprite(const char *filename,const char *section,i32 dlg_flags,int unit_type,i32 sprite_flags); /* 004a6c4b */
 void __cdecl popup_city_sprite_draw_cb(i32 dlg,DibSurface *surface,int city,i32 left,int x, i32 y); /* 004a6c85 */
+i32 __cdecl popup_text_one_sprite(const char *filename,const char *section,i32 dlg_flags,int id,DialogSpriteDrawFn draw);
 i32 __cdecl popup_text_with_city(const char *filename,const char *section,i32 dlg_flags,int city); /* 004a6cc5 */
 void __cdecl popup_unit_sprite_draw_cb(i32 dlg,DibSurface *surface,int unit,i32 left,int x, i32 y); /* 004a6df7 */
 i32 __cdecl popup_text_with_unit(const char *filename,const char *section,i32 dlg_flags,int unit); /* 004a6e39 */
@@ -1072,8 +1068,7 @@ i32 __cdecl chat_input_on_key(i32 control,int key); /* 004b968a */
 void __cdecl rect_deflate(RECT *rect,int dx,int dy); /* 004bb800 */
 int __cdecl mem_handle_alloc_tracked(i32 size); /* 004bb870 */
 void __cdecl wonder_show_movie(int wonder); /* 004bb8e0 */
-void __cdecl wonder_movie_on_video_end(void); /* 004bc193 */
-void __cdecl wonder_movie_on_lbuttonup(void); /* 004bc1b1 */
+void __cdecl wonder_movie_close(void); /* 004bc193 */
 void __cdecl wonder_movie_on_key(int key); /* 004bc1cf */
 i32 __cdecl council_military_advice(int civ,i32 era); /* 004bc480 */
 i32 __cdecl council_science_advice(int civ,int era); /* 004bc8aa */
@@ -1185,7 +1180,6 @@ i32 __cdecl impr_editor_write_endwonder(FILE *file); /* 004d91f8 */
 void __cdecl impr_editor_on_ok(void); /* 004d929a */
 void __cdecl impr_editor_on_rename(void); /* 004d93b9 */
 void __cdecl impr_editor_on_help(void); /* 004d953f */
-void __cdecl impr_editor_on_cancel(void); /* 004d959e */
 void __cdecl impr_editor_edit_icon(void); /* 004d95c6 */
 void __cdecl impr_editor_edit_misc_icon(void); /* 004d9619 */
 void __cdecl impr_editor_on_select(int ctrl_id); /* 004d9718 */
@@ -1357,8 +1351,7 @@ void __cdecl city_button_prev_city(i32 control_id); /* 0050bf72 */
 void __cdecl city_window_on_mouse(i32 x,i32 y,i32 button); /* 0050c1d1 */
 void __cdecl city_window_on_lbuttonup(i32 x,i32 y); /* 0050c405 */
 void __cdecl city_window_on_rbuttonup(i32 x,i32 y); /* 0050c427 */
-void __cdecl city_window_on_size(void); /* 0050db92 */
-void __cdecl city_window_on_move(void); /* 0050dbb8 */
+void __cdecl city_window_save_rect(void); /* 0050db92 */
 void __cdecl city_window_on_caption_button(int button); /* 0050dbde */
 int __cdecl int_clamp_c(int value,int lo,int hi); /* 00511350 */
 void __cdecl city_draw_hline(i32 x,i32 y,i32 length,i32 color); /* 005113b0 */
@@ -1401,7 +1394,7 @@ i32 __cdecl terrain_editor_write_section(FILE *file); /* 00519ab0 */
 void __cdecl terrain_editor_on_ok(void); /* 00519d67 */
 void __cdecl terrain_editor_on_rename(void); /* 00519e74 */
 void __cdecl terrain_editor_on_help(void); /* 0051a1e5 */
-void __cdecl terrain_editor_on_cancel(void); /* 0051a244 */
+void __cdecl editor_on_cancel(void); /* 0051a244 */
 void __cdecl terrain_editor_on_edit_icon(void); /* 0051a26c */
 void __cdecl terrain_editor_on_edit_river(void); /* 0051a678 */
 void __cdecl terrain_editor_on_edit_coast(void); /* 0051a797 */
@@ -1421,7 +1414,7 @@ i32 __cdecl setup_choose_game_options(int rules_mode,int mp_mode); /* 0051dd97 *
 void __cdecl net_vote_wait_idle_cb(void); /* 0051ea0c */
 i32 __cdecl setup_choose_game_timer(int in_game); /* 0051ea8e */
 void __cdecl net_lock_wait_idle_cb(void); /* 0051f11a */
-void __cdecl net_pump_idle_cb(void); /* 0051f17e */
+void __cdecl net_modal_idle_poll(void); /* 0051f17e */
 int __cdecl setup_choose_tribe(int player_slot,int game_mode,int in_game); /* 0051f19c */
 void __cdecl dialog_prepend_title_label(Dialog *dialog,i32 label_id); /* 0052182c */
 i32 __cdecl scenario_start_dialog(int game_mode); /* 005218cb */
@@ -1546,7 +1539,6 @@ void __cdecl setup_picwnd_load_image(i32 width,i32 height); /* 00559cf6 */
 i32 __cdecl setup_picwnd_on_close(void); /* 0055a0e1 */
 void __cdecl setup_picwnd_frame_rect(RECT *rect,i32 x,i32 y,int width,int height); /* 0055a10d */
 void __cdecl setup_picwnd_on_redraw(void); /* 0055a15e */
-void __cdecl setup_picwnd_on_restore(void); /* 0055a178 */
 int __cdecl setup_picwnd_position_coord(int position,int size); /* 0055a192 */
 i32 __cdecl setup_picwnd_image_size(int is_height,i32 image_id); /* 0055a329 */
 void __cdecl gfx_copy_rect_same_pos(DibSurface *src,DibSurface *dst,i32 x,i32 y,i32 width, i32 height); /* 0055a930 */
@@ -1626,8 +1618,7 @@ void __cdecl status_redraw(int blit); /* 0056a65e */
 void __cdecl status_wnd_repaint(void); /* 0056a787 */
 void __cdecl status_wnd_on_click(void); /* 0056a98b */
 void __cdecl status_calc_wnd_rect(void); /* 0056a9f4 */
-void __cdecl status_wnd_on_size(void); /* 0056aa7f */
-void __cdecl status_wnd_on_move(void); /* 0056aaa5 */
+void __cdecl status_wnd_save_rect(void); /* 0056aa7f */
 void __cdecl status_wnd_open(void); /* 0056aacb */
 void __cdecl status_wnd_close(void); /* 0056ac46 */
 void __cdecl status_draw_timer_bar(int percent,int color); /* 0056ac67 */
@@ -1646,7 +1637,6 @@ void __cdecl gfx_draw_city(DibSurface *surface,int city,uint draw_flags,int px,i
 int __cdecl gfx_zoom_scale_round(int value,int zoom); /* 0056e1c0 */
 i32 __cdecl civ_color_mid(int civ); /* 0056e1f0 */
 void __cdecl lobby_wait_civs_chosen_idle(void); /* 0056ec92 */
-void __cdecl lobby_dialog_idle(void); /* 0056ed62 */
 void __cdecl lobby_refresh_player_list(void); /* 0056f113 */
 void __cdecl sprite_sheet_surface_global_init(void); /* 0056f910 */
 void __cdecl sprite_sheet_surface_static_init(void); /* 0056f92a */
@@ -1737,7 +1727,6 @@ void __cdecl cosmic_editor_edit_value(void); /* 00586bb6 */
 i32 __cdecl cosmic_editor_write_section(FILE *out_file,FILE *in_file); /* 00586d0a */
 void __cdecl cosmic_editor_ok_clicked(void); /* 00586da1 */
 void __cdecl cosmic_editor_help_clicked(void); /* 00586e24 */
-void __cdecl cosmic_editor_cancel_clicked(void); /* 00586e88 */
 void __cdecl cosmic_editor_run(void); /* 0058760d */
 void __cdecl parley_city_list_scroll_local(i32 pos); /* 00587e05 */
 void __cdecl parley_reveal_city_info(void); /* 00587e41 */
@@ -1765,8 +1754,7 @@ void __cdecl unit_sound_editor_static_dtor(void); /* 0058a601 */
 void __cdecl unit_sound_editor_create_wnd(const char *title,uint style,int x,int y,int width,int height,int resize_border, int caption_height,int border_width); /* 0058a61b */
 void __cdecl file_copy(const char *src_path,const char *dest_path); /* 0058a80d */
 void __cdecl unit_sound_editor_pick_wav(int slot); /* 0058a905 */
-void __cdecl unit_sound_editor_ok_clicked(void); /* 0058abee */
-void __cdecl unit_sound_editor_cancel_clicked(void); /* 0058ac13 */
+void __cdecl unit_sound_editor_close(void); /* 0058abee */
 void __cdecl unit_sound_editor_redraw(void); /* 0058ac38 */
 i32 __cdecl point_in_rect_ltrb(int x,int y,int left,int top,int right,int bottom); /* 0058ae20 */
 void __cdecl unit_sound_editor_on_dblclick(int x,int y); /* 0058ae6c */
@@ -1830,7 +1818,6 @@ void __cdecl net_on_oversized_message(unsigned long size); /* 0059c0a4 */
 void * __cdecl net_msg_build_packet(i32 msg_type,const void *payload,i32 arg1,i32 arg2, i32 arg3,i32 arg4,i32 arg5,i32 arg6, size_t payload_len); /* 0059c0e1 */
 void __cdecl net_reset_msg_counts(void); /* 0059c276 */
 void __cdecl net_reset_error_counts(void); /* 0059c2b8 */
-void __cdecl net_modal_idle_poll(void); /* 0059c301 */
 void __cdecl net_fill_game_info(NetGameInfo *info); /* 0059c31f */
 void __cdecl casualty_log_add(int unit,int unit2,int year,int x,i32 y); /* 0059c575 */
 void __cdecl dialog_text_font_global_init(void); /* 0059d190 */
@@ -1851,8 +1838,7 @@ void __cdecl dialog_plain_font_reg_atexit(void); /* 0059d317 */
 void __cdecl dialog_plain_font_atexit_dtor(void); /* 0059d334 */
 void __cdecl active_dialog_global_init(void); /* 0059d34e */
 void __cdecl active_dialog_static_init(void); /* 0059d363 */
-void __cdecl dialog_edit_on_change(void); /* 0059d37d */
-void __cdecl dialog_radio_on_select(void); /* 0059d397 */
+void __cdecl dialog_restart_timeout(void); /* 0059d37d */
 void __cdecl dlg_set_palette(iptr palette); /* 0059d3b1 */
 void __cdecl dlg_set_parent_window(iptr window); /* 0059d3c9 */
 void __cdecl dialog_set_default_offset(i32 x,i32 y); /* 0059d3e1 */
@@ -1860,7 +1846,6 @@ void __cdecl dialog_load_button_labels(void); /* 0059d401 */
 void __cdecl dialog_set_colors(i32 text_color,i32 text_shadow,i32 frame_color,i32 highlight_color, i32 bg_color,i32 bevel_light,i32 bevel_dark,i32 title_color, i32 title_shadow); /* 0059d487 */
 void __cdecl dialog_set_list_colors(i32 bg_color,i32 text_color,i32 shadow_color,i32 sel_bg_color, i32 sel_text_color,i32 sel_shadow_color,i32 default_color); /* 0059d4df */
 void __cdecl dialog_set_frame_tile_surface(DibSurface *surface); /* 0059d59d */
-int __cdecl int_clamp_b(int value,int lo,int hi); /* 005a1a44 */
 void __cdecl dialog_list_on_vscroll(i32 scroll_pos); /* 005a1da3 */
 void __cdecl dialog_on_redraw(void); /* 005a20f4 */
 void __cdecl dialog_radio_on_dblclick(i32 ctrl_id,int item); /* 005a3bae */
@@ -1920,7 +1905,6 @@ i32 __cdecl unit_editor_write_units(FILE *file); /* 005af69d */
 void __cdecl unit_editor_on_ok(void); /* 005af9e3 */
 void __cdecl unit_editor_on_rename(void); /* 005afbca */
 void __cdecl unit_editor_on_help(void); /* 005afd3b */
-void __cdecl unit_editor_on_cancel(void); /* 005afd9a */
 void __cdecl unit_editor_edit_sprite(void); /* 005afdc2 */
 void __cdecl unit_editor_edit_sound(void); /* 005afe15 */
 void __cdecl unit_editor_set_flag_check(i32 index,int checked); /* 005afe84 */
@@ -2174,18 +2158,16 @@ uint __cdecl edit_ctl_get_sel_end(HWND hwnd); /* 005d2f47 */
 int __cdecl edit_hwnd_get_text_end(i32 hwnd); /* 005d2f7e */
 void __cdecl edit_hwnd_replace_sel(HWND hwnd,LPARAM text); /* 005d3035 */
 HWND __cdecl combo_create_window(int *rect,Control *ctrl,int visible); /* 005d3130 */
-LRESULT __stdcall combo_subclass_wndproc(HWND hwnd,uint msg,uint wparam,LPARAM lparam); /* 005d3310 */
+LRESULT __stdcall list_ctrl_subclass_wndproc(HWND hwnd,uint msg,uint wparam,LPARAM lparam); /* 005d3310 */
 void __cdecl combo_hwnd_cleanup_stub(i32 hwnd); /* 005d356e */
 void __cdecl combo_hwnd_add_string(HWND hwnd,LPARAM text); /* 005d357e */
-void __cdecl combo_hwnd_set_font(HWND hwnd,i32 font_handle); /* 005d35c8 */
+void __cdecl ctrl_hwnd_set_font(HWND hwnd,i32 font_handle); /* 005d35c8 */
 void __cdecl combo_hwnd_clear(HWND hwnd); /* 005d360a */
 LRESULT __cdecl combo_hwnd_get_cur_sel(HWND hwnd); /* 005d36b1 */
 void __cdecl combo_hwnd_set_cur_sel(HWND hwnd,WPARAM index); /* 005d36f6 */
 HWND __cdecl listbox_create_hwnd(int *rect,Control *ctrl,int visible,int multi_column,GameFont *font); /* 005d37a0 */
-LRESULT __stdcall listbox_subclass_wndproc(HWND hwnd,uint msg,uint wparam,LPARAM lparam); /* 005d39e2 */
 void __cdecl listbox_hwnd_cleanup_stub(i32 hwnd); /* 005d3c40 */
 void __cdecl listbox_hwnd_add_string(HWND hwnd,LPARAM text); /* 005d3c50 */
-void __cdecl listbox_hwnd_set_font(HWND hwnd,i32 font_handle); /* 005d3c9a */
 void __cdecl listbox_hwnd_clear(HWND hwnd); /* 005d3cdc */
 void __cdecl listbox_hwnd_get_text(HWND hwnd,WPARAM index,LPARAM buffer); /* 005d3cff */
 void __cdecl listbox_hwnd_get_sel_text(HWND hwnd,char *buffer); /* 005d3d62 */

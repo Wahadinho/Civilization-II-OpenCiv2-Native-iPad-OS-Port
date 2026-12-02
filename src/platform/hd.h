@@ -82,6 +82,7 @@ void hd_wonder_caption(const char *name, const char *effect);
    max into out: their number; a caption's line in Uncial Antiqua, px pixels
    to the em: its coverage, *w x *h (free it; NULL: nothing). */
 int plat_text_unicode(const char *s, int n, unsigned *out, int max);
+double plat_seg_dist2(double px, double py, double ax, double ay, double bx, double by);
 unsigned char *plat_text_caption(const unsigned *cp, int n, float px, int *w, int *h);
 
 /* The game's side (src/auto/graphics*.cpp).  Surfaces are named by their

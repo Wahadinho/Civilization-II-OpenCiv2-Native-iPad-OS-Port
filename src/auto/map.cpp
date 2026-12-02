@@ -4953,22 +4953,12 @@ void __cdecl terrain_editor_on_rename(void)
 void __cdecl terrain_editor_on_help(void)
 
 {
-  i32 parent_wnd2;
-  
-  if (editor_active.wnd == 0) {
-    parent_wnd2 = 0;
-  }
-  else {
-    parent_wnd2 = (iptr)&editor_active.wnd->window;
-  }
-  dlg_set_parent_window(parent_wnd2);
-  popup_text((const char *)&str_help_5,(const char *)&str_terrain_3);
-  dlg_set_parent_window(0);
+  editor_popup_help((const char *)&str_help_5,(const char *)&str_terrain_3);
   return;
 }
 
 /* 0051a244 auto */
-void __cdecl terrain_editor_on_cancel(void)
+void __cdecl editor_on_cancel(void)
 
 {
   editor_lists.running = 0;
@@ -5729,7 +5719,7 @@ void EditorWindow::terrain_editor_run()
   }
   btn_label = (iptr)label_string(label_table.string_ids[0xff]);
   cancel_button.create((Wnd *)cancel_parent,0x66,(RECT *)btn_rect,(const char *)btn_label);
-  cancel_button.set_callback((CtrlNotifyFn)terrain_editor_on_cancel);
+  cancel_button.set_callback((CtrlNotifyFn)editor_on_cancel);
   cancel_button.set_cancel_button();
   btn_x = terrain_base_sprites_block.terrain_base_sprites[item_uptr].width();
   button_width_u = btn_x + 0xd;

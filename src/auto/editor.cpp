@@ -790,8 +790,9 @@ void __cdecl tribe_editor_rename_title(void)
   return;
 }
 
-/* 004a496c auto */
-void __cdecl tribe_editor_on_help(void)
+/* (port) What the editors' Help buttons did alike: SECTION of FILE shown
+   over the editor. */
+void __cdecl editor_popup_help(const char *file,const char *section)
 
 {
   i32 parent_wnd2;
@@ -803,17 +804,16 @@ void __cdecl tribe_editor_on_help(void)
     parent_wnd2 = (iptr)&editor_active.wnd->window;
   }
   dlg_set_parent_window(parent_wnd2);
-  popup_text((const char *)&str_help_3,(const char *)&str_tribes);
+  popup_text(file,section);
   dlg_set_parent_window(0);
   return;
 }
 
-/* 004a49cb auto */
-void __cdecl tribe_editor_on_cancel(void)
+/* 004a496c auto */
+void __cdecl tribe_editor_on_help(void)
 
 {
-  editor_lists.running = 0;
-  editor_active.wnd->window.end_modal_loop();
+  editor_popup_help((const char *)&str_help_3,(const char *)&str_tribes);
   return;
 }
 
@@ -1163,7 +1163,7 @@ void EditorWindow::tribe_editor_main()
   }
   label = (iptr)(label_string(label_table.string_ids[0xff]));
   cancel_button.create((Wnd *)parent_wnd6,0x66,(RECT *)rect,(const char *)label);
-  cancel_button.set_callback((CtrlNotifyFn)tribe_editor_on_cancel);
+  cancel_button.set_callback((CtrlNotifyFn)editor_on_cancel);
   cancel_button.set_cancel_button();
   window.set_keyboard_nav(0);
   ((ComboBox *)&combos_u)->set_cur_sel(item_uptr);

@@ -302,10 +302,13 @@ naming the function, the call and the first byte that differs (`cities+0x1a2`).
   build does (CI runs them).  `tools/unit_coverage.py` lists the functions with
   cases by file (`tests/unit/cases.tsv`).
 * **When the code changes**.  Renamed or removed functions are skipped (named in the report: the
-  16 cases of `rules_from_scenario`, removed when the rules were built in, of the 11,119 recorded); a change of the
+  16 cases of `rules_from_scenario`, removed when the rules were built in, and the 8 of
+  `pedia_end_modal`, gone into its callers, of the 11,119 recorded); a change of the
   game data's size or layout needs a new recording (`make unit-record`, about an hour), as does a
   function whose arguments change (a free function whose parameter types change but whose argument
-  words mean the same, `int` -> `RECT *`, is still found by its name).  A failing case after an intended change of behaviour: check it
+  words mean the same, `int` -> `RECT *`, is still found by its name).  A function merged into
+  another that does the same keeps its cases: `python3 tools/unit_rename.py OLD=NEW` (ELF symbols)
+  gives them to the one that's left.  A failing case after an intended change of behaviour: check it
   against the replays (which compare with the original), then record again.
 
 ## Browser version

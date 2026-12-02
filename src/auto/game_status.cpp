@@ -990,15 +990,7 @@ void __cdecl status_calc_wnd_rect(void)
 }
 
 /* 0056aa7f auto */
-void __cdecl status_wnd_on_size(void)
-
-{
-  ((WndBase *)((i8 *)&status_wnd.wnd))->get_rect_in_parent((RECT *)&minimap_wnd_rect_block.status_wnd_rect);
-  return;
-}
-
-/* 0056aaa5 auto */
-void __cdecl status_wnd_on_move(void)
+void __cdecl status_wnd_save_rect(void)
 
 {
   ((WndBase *)((i8 *)&status_wnd.wnd))->get_rect_in_parent((RECT *)&minimap_wnd_rect_block.status_wnd_rect);
@@ -1045,8 +1037,8 @@ void __cdecl status_wnd_open(void)
   ((WndHandlers *)((i8 *)&status_wnd.wnd_events))->set_keydown_handler(map_window_key);
   ((WndHandlers *)((i8 *)&status_wnd.wnd_events))->set_char_handler((WndKeyFn)map_window_ascii);
   ((SurfaceWindow *)((i8 *)&status_wnd.window))->set_redraw_callback(status_wnd_repaint);
-  ((WndHandlers *)((i8 *)&status_wnd.wnd_events))->set_size_handler((WndSizeFn)status_wnd_on_size);
-  ((WndHandlers *)((i8 *)&status_wnd.wnd_events))->set_move_handler((WndMouseFn)status_wnd_on_move);
+  ((WndHandlers *)((i8 *)&status_wnd.wnd_events))->set_size_handler((WndSizeFn)status_wnd_save_rect);
+  ((WndHandlers *)((i8 *)&status_wnd.wnd_events))->set_move_handler((WndMouseFn)status_wnd_save_rect);
   ((SurfaceWindow *)((i8 *)&status_wnd.window))->repaint();
   if (game.multiplayer != 1) {
     ((SurfaceWindow *)((i8 *)&status_wnd.window))->SurfaceWindow::show();

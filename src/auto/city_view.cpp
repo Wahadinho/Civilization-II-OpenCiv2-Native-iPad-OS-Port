@@ -980,7 +980,7 @@ void WonderMovieWindow::create(int wonder)
   draw_caption();
   repaint();
   ((WndBase *)&window)->center();
-  window.wnd_handlers.set_lbuttonup_handler((WndMouseFn)wonder_movie_on_lbuttonup);
+  window.wnd_handlers.set_lbuttonup_handler((WndMouseFn)wonder_movie_close);
   return;
 }
 
@@ -1034,14 +1034,14 @@ void WonderMovieWindow::play()
       }
     }
     if (found != 0) {
-      window.wnd_handlers.set_lbuttonup_handler((WndMouseFn)wonder_movie_on_lbuttonup);
+      window.wnd_handlers.set_lbuttonup_handler((WndMouseFn)wonder_movie_close);
       window.wnd_handlers.set_keydown_handler(wonder_movie_on_key);
       player.create_child((const char*)&str_empty_116,0x200,border_width,caption_height,
                  this);
       open_result = ((AviPlayer *)&player_head)->open((const char *)path);
       if (open_result == 0) {
-        ((AviPlayer *)&player_head)->set_end_callback(wonder_movie_on_video_end);
-        ((WndHandlers *)&player_field_58)->set_lbuttonup_handler((WndMouseFn)wonder_movie_on_lbuttonup);
+        ((AviPlayer *)&player_head)->set_end_callback(wonder_movie_close);
+        ((WndHandlers *)&player_field_58)->set_lbuttonup_handler((WndMouseFn)wonder_movie_close);
         ((DibSurface *)&player_head)->avi_player_set_palette(((GamePalette *)palette_bytes))
         ;
         ((WndBase *)&player_field_48)->set_palette(((GamePalette *)palette_bytes));
@@ -1102,15 +1102,7 @@ void WonderMovieWindow::resize()
 }
 
 /* 004bc193 auto */
-void __cdecl wonder_movie_on_video_end(void)
-
-{
-  font_size16_bold_block.wonder_movie_wnd->window.end_modal_loop();
-  return;
-}
-
-/* 004bc1b1 auto */
-void __cdecl wonder_movie_on_lbuttonup(void)
+void __cdecl wonder_movie_close(void)
 
 {
   font_size16_bold_block.wonder_movie_wnd->window.end_modal_loop();

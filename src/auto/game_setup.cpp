@@ -2114,7 +2114,7 @@ static TribeStep setup_tribe_leader_name(Dialog *dlg,char *input_text,int *resul
                   + 1));
     }
     if (2 < game_mode) {
-      dlg_style.pending_idle_callback = net_pump_idle_cb;
+      dlg_style.pending_idle_callback = net_modal_idle_poll;
     }
     cancelled = dlg->run_modal(input_text,0);
   } while (input_text[0] == '\0');
@@ -2196,7 +2196,7 @@ static TribeStep setup_tribe_custom_names(Dialog *dlg,int *choice,int *result,ip
                   + 1));
     }
     if (2 < game_mode) {
-      dlg_style.pending_idle_callback = net_pump_idle_cb;
+      dlg_style.pending_idle_callback = net_modal_idle_poll;
     }
     *choice = dlg->show_modal(0);
     snd_play_effect(SND_MENUOK,0,0,0);
@@ -2250,7 +2250,7 @@ static TribeStep setup_tribe_custom_names(Dialog *dlg,int *choice,int *result,ip
                   + 1));
     }
     if (2 < game_mode) {
-      dlg_style.pending_idle_callback = net_pump_idle_cb;
+      dlg_style.pending_idle_callback = net_modal_idle_poll;
     }
     *choice = dlg->show_modal(0);
     if (*choice == 0) {
@@ -2312,7 +2312,7 @@ static TribeStep setup_tribe_city_style(Dialog *dlg,char *input_text,int *choice
                    ));
     }
     if (2 < game_mode) {
-      dlg_style.pending_idle_callback = net_pump_idle_cb;
+      dlg_style.pending_idle_callback = net_modal_idle_poll;
     }
     *choice = dlg->show_modal(0);
     if ((net.nm_server_canceled_count != 0) || (net.nm_lost_server_on_join_count != 0)) {
@@ -2424,7 +2424,7 @@ int __cdecl setup_choose_tribe(int player_slot,int game_mode,int in_game)
                  -(((int)(caption_font_block.screen_height - 0x1e0 + (caption_font_block.screen_height - 0x1e0 >> 0x1f & 7U)) >> 3) + 1));
     }
     if (2 < game_mode) {
-      dlg_style.pending_idle_callback = net_pump_idle_cb;
+      dlg_style.pending_idle_callback = net_modal_idle_poll;
     }
     choice = dlg.show_modal(0);
     /* BF-113 */
@@ -3584,14 +3584,6 @@ void __cdecl setup_picwnd_on_redraw(void)
   return;
 }
 
-/* 0055a178 auto */
-void __cdecl setup_picwnd_on_restore(void)
-
-{
-  ((SetupPicWindow *)((i8 *)&setup_picwnd_state.window))->redraw();
-  return;
-}
-
 /* 0055a192 auto */
 int __cdecl setup_picwnd_position_coord(int position,int size)
 
@@ -3729,7 +3721,7 @@ void SetupPicWindow::show(i32 x_pos,i32 y_pos,u32 image_id)
                style);
     window.wnd_handlers.set_close_handler(setup_picwnd_on_close);
     set_redraw_callback(setup_picwnd_on_redraw);
-    window.wnd_handlers.set_restore_handler(setup_picwnd_on_restore);
+    window.wnd_handlers.set_restore_handler(setup_picwnd_on_redraw);
     repaint();
     SurfaceWindow::show();
   }

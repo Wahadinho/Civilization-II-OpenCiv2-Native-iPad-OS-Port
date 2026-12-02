@@ -423,15 +423,7 @@ void __cdecl minimap_calc_rect(void)
 }
 
 /* 0040795a auto */
-void __cdecl minimap_on_size(void)
-
-{
-  ((WndBase *)((i8 *)&minimap_state.wnd))->get_rect_in_parent((RECT *)&minimap_wnd_rect_block.minimap_wnd_rect);
-  return;
-}
-
-/* 00407980 auto */
-void __cdecl minimap_on_move(void)
+void __cdecl minimap_save_rect(void)
 
 {
   ((WndBase *)((i8 *)&minimap_state.wnd))->get_rect_in_parent((RECT *)&minimap_wnd_rect_block.minimap_wnd_rect);
@@ -479,8 +471,8 @@ void __cdecl minimap_window_create(void)
   ((WndHandlers *)((i8 *)&minimap_state.wnd_handlers))->set_minimize_handler(minimap_on_minimize);
   ((WndHandlers *)((i8 *)&minimap_state.wnd_handlers))->set_restore_handler(minimap_on_restore);
   ((WndHandlers *)((i8 *)&minimap_state.wnd_handlers))->set_close_handler(minimap_on_close);
-  ((WndHandlers *)((i8 *)&minimap_state.wnd_handlers))->set_size_handler((WndSizeFn)minimap_on_size);
-  ((WndHandlers *)((i8 *)&minimap_state.wnd_handlers))->set_move_handler((WndMouseFn)minimap_on_move);
+  ((WndHandlers *)((i8 *)&minimap_state.wnd_handlers))->set_size_handler((WndSizeFn)minimap_save_rect);
+  ((WndHandlers *)((i8 *)&minimap_state.wnd_handlers))->set_move_handler((WndMouseFn)minimap_save_rect);
   ((SurfaceWindow *)((i8 *)&minimap_state.window))->repaint();
   if (game.multiplayer != 1) {
     ((SurfaceWindow *)((i8 *)&minimap_state.window))->SurfaceWindow::show();
@@ -927,26 +919,7 @@ bool __cdecl mapview_on_close(void)
 }
 
 /* 004133c2 auto */
-void __cdecl mapview_on_size(void)
-
-{
-  iptr child_wnd;
-  MapView *view;
-  
-  child_wnd = wnd_get_active_child();
-  if (child_wnd == 0) {
-    view = 0;
-  }
-  else {
-    view = (MapView *)(child_wnd - 0x48);
-  }
-  view->window.get_rect_in_parent(
-             (&map_view_saved_rects_block.map_view_saved_rects[(int)view->map_view_index]));
-  return;
-}
-
-/* 0041341c auto */
-void __cdecl mapview_on_move(void)
+void __cdecl mapview_save_rect(void)
 
 {
   iptr child_wnd;
@@ -1117,8 +1090,8 @@ void MapView::create()
   window.wnd_handlers.set_char_handler((WndKeyFn)map_window_ascii);
   window.wnd_handlers.set_keydown_handler(map_window_key);
   window.wnd_handlers.set_close_handler((WndCloseFn)mapview_on_close);
-  window.wnd_handlers.set_size_handler((WndSizeFn)mapview_on_size);
-  window.wnd_handlers.set_move_handler((WndMouseFn)mapview_on_move);
+  window.wnd_handlers.set_size_handler((WndSizeFn)mapview_save_rect);
+  window.wnd_handlers.set_move_handler((WndMouseFn)mapview_save_rect);
   update_title();
   if (map_view_index != 0) {
     add_caption_button((Sprite *)&caption_close_button_sprite_block.caption_close_button_sprite,1);

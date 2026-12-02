@@ -181,16 +181,7 @@ void __cdecl unit_sound_editor_pick_wav(int slot)
 }
 
 /* 0058abee auto */
-void __cdecl unit_sound_editor_ok_clicked(void)
-
-{
-  main_frame_bg_surface_block.unit_sound_editor_running = 0;
-  ((ModalMenuWindow *)((i8 *)&unit_sound_editor.wnd))->end_modal_loop();
-  return;
-}
-
-/* 0058ac13 auto */
-void __cdecl unit_sound_editor_cancel_clicked(void)
+void __cdecl unit_sound_editor_close(void)
 
 {
   main_frame_bg_surface_block.unit_sound_editor_running = 0;
@@ -463,12 +454,12 @@ void __cdecl unit_sound_editor_run(const char *title,i32 unit_type)
   rect_set_xywh((RECT *)rect,btn_x,btn_y,btn_width,btn_height);
   label = (iptr)label_string(label_table.string_ids[0xfe]);
   ok_btn.create((Wnd *)&unit_sound_editor.wnd,0x65,(RECT *)rect,(const char *)label);
-  ok_btn.set_callback((CtrlNotifyFn)unit_sound_editor_ok_clicked);
+  ok_btn.set_callback((CtrlNotifyFn)unit_sound_editor_close);
   btn_x = btn_x + btn_width + 2;
   rect_set_xywh((RECT *)rect,btn_x,btn_y,btn_width,btn_height);
   label = (iptr)label_string(label_table.string_ids[0xff]);
   cancel_btn.create((Wnd *)&unit_sound_editor.wnd,0x66,(RECT *)rect,(const char *)label);
-  cancel_btn.set_callback((CtrlNotifyFn)unit_sound_editor_cancel_clicked);
+  cancel_btn.set_callback((CtrlNotifyFn)unit_sound_editor_close);
   cancel_btn.set_cancel_button();
   ((WndHandlers *)((i8 *)&unit_sound_editor.wnd_handlers))->set_dblclick_handler(unit_sound_editor_on_dblclick);
   ((SurfaceWindow *)((i8 *)&unit_sound_editor.window))->set_redraw_callback(unit_sound_editor_redraw);
@@ -810,26 +801,7 @@ void __cdecl unit_editor_on_rename(void)
 void __cdecl unit_editor_on_help(void)
 
 {
-  i32 parent_wnd2;
-  
-  if (editor_active.wnd == 0) {
-    parent_wnd2 = 0;
-  }
-  else {
-    parent_wnd2 = (iptr)&editor_active.wnd->window;
-  }
-  dlg_set_parent_window(parent_wnd2);
-  popup_text((const char *)&str_help_19,(const char *)&str_units_4);
-  dlg_set_parent_window(0);
-  return;
-}
-
-/* 005afd9a auto */
-void __cdecl unit_editor_on_cancel(void)
-
-{
-  editor_lists.running = 0;
-  editor_active.wnd->window.end_modal_loop();
+  editor_popup_help((const char *)&str_help_19,(const char *)&str_units_4);
   return;
 }
 
@@ -1370,7 +1342,7 @@ void EditorWindow::unit_editor_window_run()
   }
   label = (iptr)label_string(label_table.string_ids[0xff]);
   cancel_button.create((Wnd *)cancel_parent,0x66,(RECT *)rect,(const char *)label);
-  cancel_button.set_callback((CtrlNotifyFn)unit_editor_on_cancel);
+  cancel_button.set_callback((CtrlNotifyFn)editor_on_cancel);
   cancel_button.set_cancel_button();
   btn_x = terrain_base_sprites_block.terrain_base_sprites[item_uptr].width();
   button_width_u = btn_x + 0xd;

@@ -503,19 +503,6 @@ int __cdecl rng_set_seed(int seed)
 
 /* 0059a791: written by hand in src/game/random.cpp */
 
-/* 005a1a44 auto */
-int __cdecl int_clamp_b(int value,int lo,int hi)
-
-{
-  if (lo <= value) {
-    lo = value;
-  }
-  if (lo <= hi) {
-    hi = lo;
-  }
-  return hi;
-}
-
 /* 005adfa0 auto */
 int __cdecl int_clamp(int value,int lo,int hi)
 
@@ -1413,66 +1400,7 @@ void __cdecl dbg_stack_trace_stub(char *buf)
 i32 __cdecl sys_msgbox_potentially_fatal(LPCSTR text,i32 severity,i32 buttons)
 
 {
-  int choice;
-  i32 result;
-  uint style2;
-  
-  style2 = 0;
-  switch(severity) {
-  case 0:
-    style2 = 0x40;
-    break;
-  case 1:
-    style2 = 0x20;
-    break;
-  case 2:
-    style2 = 0x30;
-    break;
-  case 3:
-    style2 = 0x10;
-  }
-  switch(buttons) {
-  case 1:
-    break;
-  case 2:
-    style2 = style2 | 1;
-    break;
-  case 4:
-    style2 = style2 | 4;
-    break;
-  case 8:
-    style2 = style2 | 3;
-    break;
-  case 0x10:
-    style2 = style2 | 2;
-    break;
-  case 0x20:
-    style2 = style2 | 5;
-  }
-  choice = MessageBoxA((HWND)0x0,text,str_potentially_fatal_error,style2 | 0x2000);
-  switch(choice) {
-  case 1:
-    result = 0;
-    break;
-  case 2:
-    result = 1;
-    break;
-  case 3:
-    result = 4;
-    break;
-  case 4:
-    result = 5;
-    break;
-  case 5:
-    result = 6;
-    break;
-  case 6:
-    result = 2;
-    break;
-  case 7:
-    result = 3;
-  }
-  return result;
+  return sys_msgbox_mapped(str_potentially_fatal_error,text,severity,buttons);
 }
 
 /* 005ef0b9 auto */

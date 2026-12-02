@@ -1864,8 +1864,9 @@ popup_city_sprite_draw_cb(i32 dlg,DibSurface *surface,int city,i32 left,int x,
   return;
 }
 
-/* 004a6cc5 auto */
-i32 __cdecl popup_text_with_city(const char *filename,const char *section,i32 dlg_flags,int city)
+/* (port) What popup_text_with_city and popup_text_with_unit did alike: the
+   text with one sprite (ID) that DRAW draws. */
+i32 __cdecl popup_text_one_sprite(const char *filename,const char *section,i32 dlg_flags,int id,DialogSpriteDrawFn draw)
 
 {
   i32 result;
@@ -1878,12 +1879,19 @@ i32 __cdecl popup_text_with_city(const char *filename,const char *section,i32 dl
   sprite.create_solid((2 - (uint)(ui_metrics.large_screen == 0)) * 0x40,(2 - (uint)(ui_metrics.large_screen == 0)) * 0x30
              ,0);
   dialog2.load_text(filename,section,dlg_flags);
-  dialog2.set_sprite_draw_fn((DialogSpriteDrawFn)popup_city_sprite_draw_cb);
+  dialog2.set_sprite_draw_fn(draw);
   dialog2.set_image_zoom(0);
-  dialog2.add_sprite(&sprite,city,0);
+  dialog2.add_sprite(&sprite,id,0);
   result = dialog2.show_modal(0);
   (*(u32 *)&dlg_input.help_pressed) = dialog2.result_extra;
   return result;
+}
+
+/* 004a6cc5 auto */
+i32 __cdecl popup_text_with_city(const char *filename,const char *section,i32 dlg_flags,int city)
+
+{
+  return popup_text_one_sprite(filename,section,dlg_flags,city,(DialogSpriteDrawFn)popup_city_sprite_draw_cb);
 }
 
 /* 004a6df7 auto */
@@ -1900,22 +1908,7 @@ popup_unit_sprite_draw_cb(i32 dlg,DibSurface *surface,int unit,i32 left,int x,
 i32 __cdecl popup_text_with_unit(const char *filename,const char *section,i32 dlg_flags,int unit)
 
 {
-  i32 result;
-  Sprite sprite;
-  i8 *seh_scope;
-  
-  Dialog dialog2(0x4000);
-  sprite_init(&sprite);
-  ON_SCOPE_EXIT(sprite_destroy(&sprite));
-  sprite.create_solid((2 - (uint)(ui_metrics.large_screen == 0)) * 0x40,(2 - (uint)(ui_metrics.large_screen == 0)) * 0x30
-             ,0);
-  dialog2.load_text(filename,section,dlg_flags);
-  dialog2.set_sprite_draw_fn((DialogSpriteDrawFn)popup_unit_sprite_draw_cb);
-  dialog2.set_image_zoom(0);
-  dialog2.add_sprite(&sprite,unit,0);
-  result = dialog2.show_modal(0);
-  (*(u32 *)&dlg_input.help_pressed) = dialog2.result_extra;
-  return result;
+  return popup_text_one_sprite(filename,section,dlg_flags,unit,(DialogSpriteDrawFn)popup_unit_sprite_draw_cb);
 }
 
 /* 004a93b3 auto */

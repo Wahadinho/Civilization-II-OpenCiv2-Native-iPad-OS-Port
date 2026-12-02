@@ -424,26 +424,7 @@ void __cdecl tech_editor_on_rename(void)
 void __cdecl tech_editor_on_help(void)
 
 {
-  i32 parent_wnd2;
-  
-  if (editor_active.wnd == 0) {
-    parent_wnd2 = 0;
-  }
-  else {
-    parent_wnd2 = (iptr)&editor_active.wnd->window;
-  }
-  dlg_set_parent_window(parent_wnd2);
-  popup_text((const char *)&str_help,(const char *)&str_advances);
-  dlg_set_parent_window(0);
-  return;
-}
-
-/* 0041618d auto */
-void __cdecl tech_editor_on_cancel(void)
-
-{
-  editor_lists.running = 0;
-  editor_active.wnd->window.end_modal_loop();
+  editor_popup_help((const char *)&str_help,(const char *)&str_advances);
   return;
 }
 
@@ -807,7 +788,7 @@ void EditorWindow::tech_editor_dialog_run()
   }
   label = (iptr)label_string(label_table.string_ids[0xff]);
   cancel_button.create((Wnd *)cancel_parent,0x66,(RECT *)rect,(const char *)label);
-  cancel_button.set_callback((CtrlNotifyFn)tech_editor_on_cancel);
+  cancel_button.set_callback((CtrlNotifyFn)editor_on_cancel);
   cancel_button.set_cancel_button();
   button_width_u = 0x55;
   pos = ((GameFont *)(*(i8 * *)(dlg_style.default_text_font_rest + 8)))->line_spacing();
@@ -4057,7 +4038,7 @@ i32 __cdecl civ_password_prompt(int civ)
   dialog2.load_text_section((const char *)&str_game_7,(const char *)&str_password1_4,0x1f,(const char*)&str_empty_113,0,0,0,1);
   password_dialog_set_title(&dialog2,civ,0x26b);
   entered[0] = '\0';
-  dlg_style.pending_idle_callback = net_pump_idle_cb;
+  dlg_style.pending_idle_callback = net_modal_idle_poll;
   result = dialog2.run_modal(entered,0);
   if (result < 0) {
     status = 2;
@@ -4070,7 +4051,7 @@ i32 __cdecl civ_password_prompt(int civ)
       status = 0;
     }
     else {
-      dlg_style.pending_idle_callback = net_pump_idle_cb;
+      dlg_style.pending_idle_callback = net_modal_idle_poll;
       popup_game((const char *)&str_password0_2);
       status = 1;
     }
@@ -7859,15 +7840,6 @@ void __cdecl cosmic_editor_help_clicked(void)
   return;
 }
 
-/* 00586e88 auto */
-void __cdecl cosmic_editor_cancel_clicked(void)
-
-{
-  editor_lists.running = 0;
-  editor_active.wnd->window.end_modal_loop();
-  return;
-}
-
 /* 00586eb0 auto */
 void EditorWindow::cosmic_editor_draw_bg()
 
@@ -8007,7 +7979,7 @@ void EditorWindow::cosmic_editor_dialog()
   }
   label = (iptr)label_string(label_table.string_ids[0xff]);
   cancel_button.create((Wnd *)cancel_parent,0x66,(RECT *)rect,(const char *)label);
-  cancel_button.set_callback((CtrlNotifyFn)cosmic_editor_cancel_clicked);
+  cancel_button.set_callback((CtrlNotifyFn)editor_on_cancel);
   cancel_button.set_cancel_button();
   window.set_keyboard_nav(0);
   set_redraw_callback(cosmic_editor_focus_redraw);

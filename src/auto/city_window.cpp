@@ -5398,15 +5398,7 @@ void CityWindow::end_notice()
 }
 
 /* 0050db92 auto */
-void __cdecl city_window_on_size(void)
-
-{
-  ((WndBase *)((i8 *)&city_wnd.wnd))->get_rect_in_parent((RECT *)&minimap_wnd_rect_block.city_wnd_rect);
-  return;
-}
-
-/* 0050dbb8 auto */
-void __cdecl city_window_on_move(void)
+void __cdecl city_window_save_rect(void)
 
 {
   ((WndBase *)((i8 *)&city_wnd.wnd))->get_rect_in_parent((RECT *)&minimap_wnd_rect_block.city_wnd_rect);
@@ -5498,8 +5490,8 @@ void CityWindow::create()
   window.wnd_handlers.set_rbuttonup_handler(city_window_on_rbuttonup);
   window.wnd_handlers.set_keydown_handler(map_window_key);
   window.wnd_handlers.set_char_handler((WndKeyFn)map_window_ascii);
-  window.wnd_handlers.set_size_handler((WndSizeFn)city_window_on_size);
-  window.wnd_handlers.set_move_handler((WndMouseFn)city_window_on_move);
+  window.wnd_handlers.set_size_handler((WndSizeFn)city_window_save_rect);
+  window.wnd_handlers.set_move_handler((WndMouseFn)city_window_save_rect);
   return;
 }
 

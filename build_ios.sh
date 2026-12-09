@@ -4,7 +4,7 @@ ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 if [ ! -d "$ROOT_DIR/src" ]; then
     echo "==> Preuzimanje izvornog OpenCiv2 koda..."
     TMP_UP=$(mktemp -d)
-    git clone --depth 1 "https://github.com" "$TMP_UP"
+    gh repo clone openciv2/openciv2 "$TMP_UP" -- --depth 1
     rsync -a --exclude='.git' "$TMP_UP/" "$ROOT_DIR/"
     rm -rf "$TMP_UP"
 fi

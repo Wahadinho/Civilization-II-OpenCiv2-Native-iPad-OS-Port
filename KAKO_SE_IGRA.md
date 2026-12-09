@@ -5,7 +5,7 @@
 * **Dupli dodir (1 prst):** Otvara ekran grada (kada klikneš na grad) ili budi jedinicu u gradu.
 * **Zadrži prst (`0.07s`) i prevuci:** Pomera aktivnu jedinicu u željenom pravcu (pojavljuje se linija kretanja; pusti prst da jedinica krene).
 * **Dodir sa 2 prsta:** Desni klik (pregled resursa na polju mape ili zatvaranje/otkazivanje).
-* **Povlačenje sa 2 prsta gore / dole:** Zumiranje mape (`Zoom In / Out`).
+* **Širenje / skupljanje 2 prsta (Pinch Out / Pinch In):** Zumiranje mape (`Zoom In / Out`).
 * **Dodir sa 3 prsta:** Otvara ili zatvara iPad tastaturu (za upis imena vladara i gradova).
 
 ---

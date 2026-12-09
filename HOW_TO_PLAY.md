@@ -5,7 +5,7 @@
 * **Double-Tap (1 Finger):** Open a City screen (when tapping a city) or wake a fortified/sentry unit.
 * **Press & Drag (`0.07s`, 1 Finger):** Move the active unit in any direction (draws the movement/Go-To line; lift your finger to move).
 * **2-Finger Tap:** Right-click (inspect terrain tile resources or cancel/close).
-* **2-Finger Drag Up / Down:** Zoom map In / Out.
+* **2-Finger Pinch Out / Pinch In:** Zoom map In / Out.
 * **2-Finger Swipe Right / Left:** Wait / Next Unit (`W`) or Skip Turn (`Space`).
 * **3-Finger Tap:** Toggle the on-screen iPad keyboard (for naming your leader and cities).
 

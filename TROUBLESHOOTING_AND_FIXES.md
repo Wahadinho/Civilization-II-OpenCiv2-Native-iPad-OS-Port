@@ -21,7 +21,7 @@ This document summarizes the technical challenges encountered while porting **Op
   * **1-Finger Double-Tap (`<= 340 ms`):** Double-click (opens City screen).
   * **1-Finger Press & Drag (`>= 75 ms`):** Holds left mouse button down and tracks finger motion to draw the Go-To movement line.
   * **2-Finger Tap:** Right mouse click (inspect terrain tile / cancel).
-  * **2-Finger Drag Up/Down & Left/Right:** Map zoom (`Z`/`X`) and Wait/Skip (`W`/`Space`).
+  * **2-Finger Pinch Out/In & Swipe Left/Right:** Map zoom (`Z`/`X`) and Wait/Skip (`W`/`Space`).
   * **3-Finger Tap:** Toggles the native iOS software keyboard (`SDL_StartTextInput`).
 
 ### 4. Custom Civilization II Marble Top Menu Bar (`IOS_BAR_H`)

@@ -25,7 +25,7 @@ Native iOS/iPadOS port of **OpenCiv2** (Civilization II Multiplayer Gold Edition
 | **1-Finger Double-Tap** | Open City screen / activate stacked unit |
 | **1-Finger Press & Drag (`75 ms`)** | Move unit / draw Go-To path line (`Left Mouse Hold + Drag`) |
 | **2-Finger Tap** | Right-click (inspect terrain tile / cancel action) |
-| **2-Finger Drag Up / Down** | Zoom map In (`Z`) / Out (`X`) |
+| **2-Finger Pinch Out / Pinch In** | Zoom map In (`Z`) / Out (`X`) |
 | **2-Finger Swipe Right / Left** | Wait / Next Unit (`W`) / Skip Turn (`Space`) |
 | **3-Finger Tap** | Toggle on-screen iOS Keyboard (for naming cities & leader) |
 

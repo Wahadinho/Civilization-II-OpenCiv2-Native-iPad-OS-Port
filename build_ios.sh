@@ -515,7 +515,7 @@ static IosFinger ios_fingers[8];
 static int ios_multi_max_fingers = 0, ios_multi_moved = 0;
 static Uint32 ios_multi_start_ms = 0;
 static float ios_prev_cx = 0, ios_prev_cy = 0;
-static float ios_swipe_accum_x = 0, ios_zoom_accum_y = 0;
+static float ios_swipe_accum_x = 0, ios_pinch_accum = 0, ios_prev_dist = 0;
 static Uint32 ios_last_tap_ms = 0;
 static float ios_last_tap_x = -999.0f, ios_last_tap_y = -999.0f;
 
@@ -597,12 +597,12 @@ static void ios_handle_touch(const SDL_Event *s) {
             ios_single_active = 0;
             ios_multi_active = 1; ios_multi_moved = 0;
             ios_multi_start_ms = SDL_GetTicks();
-            ios_swipe_accum_x = ios_zoom_accum_y = 0;
+            ios_swipe_accum_x = ios_pinch_accum = 0;
             float xs[2], ys[2]; int k = 0;
             for (int i = 0; i < 8 && k < 2; i++)
                 if (ios_fingers[i].active) { xs[k] = ios_fingers[i].x; ys[k] = ios_fingers[i].y; k++; }
             if (k == 2) {
-                ios_prev_cx = 0.5f * (xs[0] + xs[1]); ios_prev_cy = 0.5f * (ys[0] + ys[1]);
+                ios_prev_cx = 0.5f * (xs[0] + xs[1]); ios_prev_cy = 0.5f * (ys[0] + ys[1]); ios_prev_dist = hypotf(xs[0] - xs[1], ys[0] - ys[1]);
             }
         }
     } else if (s->type == SDL_FINGERMOTION) {
@@ -634,16 +634,18 @@ static void ios_handle_touch(const SDL_Event *s) {
             if (k == 2) {
                 float cx = 0.5f * (xs[0] + xs[1]), cy = 0.5f * (ys[0] + ys[1]);
                 float dcx = cx - ios_prev_cx, dcy = cy - ios_prev_cy;
-                if (fabsf(dcx) > 45.0f || fabsf(dcy) > 45.0f) ios_multi_moved = 1;
+                float dist = hypotf(xs[0] - xs[1], ys[0] - ys[1]);
+                float ddist = dist - ios_prev_dist;
+                if (fabsf(ddist) > 10.0f || fabsf(dcx) > 45.0f) ios_multi_moved = 1;
                 if (ios_multi_moved) {
-                    ios_zoom_accum_y += dcy;
-                    while (ios_zoom_accum_y <= -55.0f) {
-                        ios_zoom_accum_y += 55.0f;
+                    ios_pinch_accum += ddist;
+                    while (ios_pinch_accum >= 42.0f) {
+                        ios_pinch_accum -= 42.0f;
                         ios_push_event(HOST_EV_KEYDOWN, 0, 0, 0, 'Z');
                         ios_push_event(HOST_EV_KEYUP, 0, 0, 0, 'Z');
                     }
-                    while (ios_zoom_accum_y >= 55.0f) {
-                        ios_zoom_accum_y -= 55.0f;
+                    while (ios_pinch_accum <= -42.0f) {
+                        ios_pinch_accum += 42.0f;
                         ios_push_event(HOST_EV_KEYDOWN, 0, 0, 0, 'X');
                         ios_push_event(HOST_EV_KEYUP, 0, 0, 0, 'X');
                     }
@@ -658,7 +660,7 @@ static void ios_handle_touch(const SDL_Event *s) {
                         ios_push_event(HOST_EV_KEYUP, 0, 0, 0, VK_SPACE);
                     }
                 }
-                ios_prev_cx = cx; ios_prev_cy = cy;
+                ios_prev_cx = cx; ios_prev_cy = cy; ios_prev_dist = dist;
             }
         }
     } else if (s->type == SDL_FINGERUP) {

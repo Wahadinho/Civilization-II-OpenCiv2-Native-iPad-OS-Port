@@ -1,6 +1,7 @@
 # Civilization II — OpenCiv2 for iOS / iPadOS
 
 Native iOS/iPadOS port of **OpenCiv2** (Civilization II Multiplayer Gold Edition reimplementation) with a custom Civilization II marble top menu bar, full multi-touch gesture support, landscape fullscreen rendering, HD graphics, audio, and iPadOS Game Mode (`https://vrkutak.com.civ2`).
+<a href="https://ko-fi.com/wahadinho"><img src="https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" /></a>
 
 ---
 

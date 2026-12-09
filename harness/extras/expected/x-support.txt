@@ -1,4 +1,0 @@
-# harness/extras_suite.py --bless: CIV2_TEST_EXTRAS=1 CIV2_TEST_FULL=640x480
-x11-a-support 640x480 b8c4abe85ffa593b50a47daa9c075ae0e53795f96f58504b71aa4defe71c6fd2
-x11-b-wheel 640x480 7549ef82c7e024c7736e2f016d75ba3a44f442ce0ddb3a976f29e3442e78ddf3
-rand 1041 331490a7fb453ade59d122ac8b9c50f8a162571af9ebec71a1845900eddaa788

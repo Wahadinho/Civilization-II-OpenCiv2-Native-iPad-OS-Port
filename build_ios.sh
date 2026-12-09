@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+set -e
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ ! -d "$ROOT_DIR/src" ]; then
+    echo "==> Preuzimanje izvornog OpenCiv2 koda..."
+    TMP_UP=$(mktemp -d)
+    git clone --depth 1 "https://github.com" "$TMP_UP"
+    rsync -a --exclude='.git' "$TMP_UP/" "$ROOT_DIR/"
+    rm -rf "$TMP_UP"
+fi
+
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
